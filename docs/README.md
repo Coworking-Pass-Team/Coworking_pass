@@ -27,3 +27,5 @@ Documentation for Coworking Pass Version 2.0. Every file here has an Arabic copy
 ## Reports
 * [Coworking_Pass_Final_Report_EN.docx](Coworking_Pass_Final_Report_EN.docx): the submitted project report. It is a
   snapshot and is not regenerated from these files.
+* [security/](security/): archived security patch summary (`SECURITY_PATCH.md`) and security audit Word reports
+  (`Security_Remediation_Report.docx`, `Security_Fixes_Verification_Report.docx`).
