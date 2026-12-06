@@ -118,7 +118,7 @@ export function LoginScreen() {
     setLoading(true);
     const result = await login(email, password);
     if (!result.success) {
-      setError(result.error || 'Login failed.');
+      setError(translateMessage(result.error || 'Login failed.'));
       setLoading(false);
     }
   };

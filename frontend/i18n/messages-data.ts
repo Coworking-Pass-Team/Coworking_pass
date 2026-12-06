@@ -28,6 +28,8 @@ registerMessages({
   'User not found.': 'المستخدم غير موجود.',
   'Network error': 'خطأ في الاتصال بالشبكة',
   'Internal server error.': 'حدث خطأ داخلي في الخادم.',
+  'The sign-in service is temporarily unavailable. Please try again in a moment.': 'خدمة تسجيل الدخول غير متاحة مؤقتاً. يرجى المحاولة مرة أخرى بعد لحظات.',
+  'Login failed.': 'فشل تسجيل الدخول.',
   'Unauthorized access. Please log in first.': 'وصول غير مصرح به. يرجى تسجيل الدخول أولاً.',
   'This account has been suspended. Please contact platform support.': 'تم تعليق هذا الحساب. يرجى التواصل مع دعم المنصة.',
   'This account has been suspended by the platform administration. Please contact platform support.': 'تم تعليق هذا الحساب من قِبل إدارة المنصة. يرجى التواصل مع دعم المنصة.',

@@ -174,6 +174,7 @@ export async function verifyEmailApi(payload: VerifyEmailPayload): Promise<Verif
   try {
     const response = await fetchWithRetry(url, {
       method: 'POST',
+      timeoutMs: 25_000,
       headers: {
         'Content-Type': 'application/json',
       },
@@ -215,6 +216,7 @@ export async function loginUserApi(payload: LoginPayload): Promise<LoginResponse
   try {
     const response = await fetchWithRetry(url, {
       method: 'POST',
+      timeoutMs: 25_000,
       headers: {
         'Content-Type': 'application/json',
       },
@@ -259,6 +261,7 @@ export async function verifyLoginApi(payload: VerifyLoginPayload): Promise<Verif
   try {
     const response = await fetchWithRetry(url, {
       method: 'POST',
+      timeoutMs: 25_000,
       headers: {
         'Content-Type': 'application/json',
       },
