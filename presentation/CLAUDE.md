@@ -1,6 +1,6 @@
 # Maintaining the Muttaka defense
 
-Open index.html directly from disk. Keep all runtime assets in this folder and use classic scripts. The screen is a scaled 1920 × 1080 stage. The quiet opening is page 0. Edit the four js/scenes-act files for the scene copy and speaker notes. Each beat supplies a headline, emphasis, caption, English notes and Arabic notes. js/forms.js defines the particle targets, and js/visuals.js draws the booking, audit and chart details.
+Open index.html directly from disk. Keep all runtime assets in this folder and use classic scripts. The screen is a scaled 1920 × 1080 RTL stage matching the Muttaka web brand (warm plaster, soot ink, emerald accent, Tajawal + Geist typography, Muttaka top-right and Wadi Makkah top-left header logos). The quiet opening is page 0. Edit the four js/scenes-act files for the scene copy and speaker notes. Each beat supplies a headline, emphasis, caption (string or chip array), English notes and Arabic notes. js/forms.js defines the particle targets, js/media.js maps real Muttaka website captures to left-column beats, and js/visuals.js draws the booking, audit and chart details.
 
 ## Add a click
 
