@@ -77,6 +77,7 @@ def screenshots():
         "mobile-home.jpg": ("screens/mobile/01-home.png", None),
         "mobile-spaces.jpg": ("screens/mobile/02-spaces.png", None),
         "mobile-pricing.jpg": ("screens/mobile/03-pricing.png", None),
+        "mobile-contact.jpg": ("screens/mobile/04-contact.png", None),
         "workspace-hero.jpg": ("frontend/public/landing-hero.jpg", 1600),
     }
     for name, (src, width) in jobs.items():

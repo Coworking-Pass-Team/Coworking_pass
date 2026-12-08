@@ -7,14 +7,17 @@ window.Deck = (function () {
   let current=0, moving=null, blank='', presenter=null, started=0, digits='', digitTimeout, cursorTimeout, flashTimeout;
   let ready=false, progress=false, tester=false;
   const controls=[
-    ['next','Next beat','→ ↓ PgDn Space N Enter · left click'],
-    ['back','Previous beat','← ↑ PgUp Backspace · right click'],
-    ['fullscreen','Full screen','F / F5'],['black','Black screen','B / .'],['white','White screen','W / ,'],
-    ['presenter','Presenter window','P'],['overview','Click overview','G / O'],['jump','Go to page','Digits then Enter'],
-    ['first','First beat','Home'],['last','Last beat','End'],['help','Help','H / ?'],['tester','Key tester','D'],
-    ['progress','Progress line','L'],['close','Close overlay','Esc']
+    ['next','النقرة التالية','→ ↓ PgDn Space N Enter · left click'],
+    ['back','النقرة السابقة','← ↑ PgUp Backspace · right click'],
+    ['fullscreen','ملء الشاشة','F / F5'],['black','شاشة سوداء','B / .'],['white','شاشة بيضاء','W / ,'],
+    ['presenter','نافذة المقدّم','P'],['overview','نظرة عامة على النقرات','G / O'],['jump','الانتقال إلى صفحة','Digits + Enter'],
+    ['first','النقرة الأولى','Home'],['last','النقرة الأخيرة','End'],['help','المساعدة','H / ?'],['tester','اختبار المفاتيح','D'],
+    ['progress','شريط التقدم','L'],['close','إغلاق النافذة','Esc']
   ];
+  const labels=Object.fromEntries(controls.map(([name,title])=>[name,title]));labels['page digit']='رقم صفحة';
   const bindings={ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',n:'next',Enter:'next',ArrowLeft:'back',ArrowUp:'back',PageUp:'back',Backspace:'back',f:'fullscreen',F5:'fullscreen',b:'black','.':'black',w:'white',',':'white',p:'presenter',g:'overview',o:'overview',Home:'first',End:'last',h:'help','?':'help',d:'tester',l:'progress',Escape:'close'};
+  // Physical key codes keep shortcuts active even when an Arabic keyboard layout is selected
+  const codeBindings={KeyN:'next',KeyF:'fullscreen',KeyB:'black',KeyW:'white',KeyP:'presenter',KeyG:'overview',KeyO:'overview',KeyH:'help',KeyD:'tester',KeyL:'progress'};
   const B={timeline,t:()=>timeline.duration(),slot(name){slots[name]?.(B)},scene(title){pages.push({title,first:beats.length})},beat(name,notes){beats.push({name,notes,page:pages.length-1,time:B.t()})}};
   function watch(obj,draw){const keys=Object.keys(obj).filter(k=>k!=='_gsap');let values=[];const update=()=>{if(keys.some((k,i)=>obj[k]!==values[i])){values=keys.map(k=>obj[k]);draw(obj)}};watchers.push(update);update();return obj}
   function split(el){const words=el.textContent.split(/(\s+)/u),chars=[];el.setAttribute('aria-label',el.textContent);el.replaceChildren();for(const w of words){if(!w.trim()){el.append(w);continue}const word=document.createElement('span');word.style.display='inline-block';word.setAttribute('aria-hidden','true');for(const c of Array.from(w)){const char=document.createElement('span');char.style.display='inline-block';char.textContent=c;word.append(char);chars.push(char)}el.append(word)}return chars}
@@ -42,7 +45,7 @@ window.Deck = (function () {
   }
   function clearDigits(){digits='';clearTimeout(digitTimeout);$('digits').hidden=true}
   function close(){document.querySelector('dialog[open]')?.close();clearDigits()}
-  function grid(){const cards=$('cards');cards.replaceChildren();pages.forEach((page,p)=>{const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=p+' · '+page.title;section.append(heading);beats.forEach((beat,i)=>{if(beat.page!==p)return;const btn=document.createElement('button'),src=window.DeckThumbs?.[i];if(src){const img=new Image();img.src=src;img.alt='';btn.append(img)}btn.append(document.createTextNode('Click '+(i+1)+' · '+beat.name));btn.setAttribute('aria-current',String(i===current));btn.onclick=()=>{close();go(i)};section.append(btn)});cards.append(section)})}
+  function grid(){const cards=$('cards');cards.replaceChildren();pages.forEach((page,p)=>{const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=(p?String(p).padStart(2,'0')+' · ':'')+page.title;section.append(heading);beats.forEach((beat,i)=>{if(beat.page!==p)return;const btn=document.createElement('button'),src=window.DeckThumbs?.[i];if(src){const img=new Image();img.src=src;img.alt='';btn.append(img)}btn.append(document.createTextNode('النقرة '+(i+1)+' · '+beat.name));btn.setAttribute('aria-current',String(i===current));btn.onclick=()=>{close();go(i)};section.append(btn)});cards.append(section)})}
   function action(name){
     if(!ready)return;
     if(name==='help'||name==='overview'){const open=$(name).open;close();if(!open){if(name==='overview')grid();$(name).showModal()}return}
@@ -57,7 +60,7 @@ window.Deck = (function () {
       case 'fullscreen':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{});break;
       case 'tester':tester=!tester;$('tester').hidden=!tester;break;
       case 'progress':progress=!progress;break;
-      case 'jump':$('digits').hidden=false;$('digits').textContent='Type a page number, then Enter';break;
+      case 'jump':$('digits').hidden=false;$('digits').textContent='اكتب رقم الصفحة ثم اضغط Enter';break;
       case 'reset':started=Date.now();break;
     }
     updateHud();post();
@@ -65,12 +68,12 @@ window.Deck = (function () {
   function key(e){
     if(preview||!ready||e.ctrlKey||e.altKey||e.metaKey)return;
     const k=e.key.length===1?e.key.toLowerCase():e.key;
-    const number=/^\d$/.test(k), mapped=number?'page digit':digits&&k==='Enter'?'jump':bindings[k];
-    if(tester||mapped==='tester')$('tester').textContent=JSON.stringify(e.key)+' · '+e.code+' → '+(mapped||'unmapped');
+    const number=/^\d$/.test(k), mapped=number?'page digit':digits&&k==='Enter'?'jump':bindings[k]||codeBindings[e.code];
+    if(tester||mapped==='tester')$('tester').textContent=JSON.stringify(e.key)+' · '+e.code+' ← '+(mapped?labels[mapped]+' ('+mapped+')':'غير مرتبط');
     const modal=document.querySelector('dialog[open]');
     if(modal&&(k==='Enter'||k===' ')&&document.activeElement?.tagName==='BUTTON')return;
     if(!mapped)return;e.preventDefault();if(e.repeat)return;
-    if(number){digits=(digits+k).slice(-6);$('digits').textContent='Page '+digits;$('digits').hidden=false;clearTimeout(digitTimeout);digitTimeout=setTimeout(clearDigits,5000);return}
+    if(number){digits=(digits+k).slice(-6);$('digits').textContent='الصفحة '+digits;$('digits').hidden=false;clearTimeout(digitTimeout);digitTimeout=setTimeout(clearDigits,5000);return}
     if(mapped==='jump'){const page=pages[Number(digits)];close();if(page)go(page.first);return}
     clearDigits();if(modal&&['next','back'].includes(mapped))return;action(mapped);
   }
@@ -93,7 +96,7 @@ window.Deck = (function () {
   async function start(build){
     fit();addEventListener('resize',fit);build(B);extras.forEach(fn=>fn(B));timeline.pause(0);
     controls.forEach(([name,title,keys])=>{const b=document.createElement('button'),k=document.createElement('kbd');k.textContent=keys;b.dataset.action=name;b.append(title,k);$('keys').append(b)});
-    const fonts=Promise.all([document.fonts.load('16px Tight'),document.fonts.load('italic 16px Instrument'),document.fonts.load('16px Jet')]);
+    const fonts=Promise.all([...[400,500,700,800].map(w=>document.fonts.load(w+' 16px Tajawal','مُتَّكَأ')),document.fonts.load('600 16px Geist','Muttaka'),document.fonts.load('16px Jet','F-01')]);
     await Promise.all([durationLimit(fonts.then(()=>document.fonts.ready),5000),durationLimit(Promise.all(Array.from(document.images,img=>img.decode())),8000)]);
     ready=true;const initial=Number(location.hash.slice(1));go(Number.isInteger(initial)&&beats[initial]?initial:0,true);$('loader').hidden=true;
     document.body.classList.add('idle');gsap.ticker.add(()=>{watchers.forEach(draw=>draw());post()});

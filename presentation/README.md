@@ -1,6 +1,15 @@
 # Muttaka · Coworking Pass
 
-Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting map. Click once to introduce Muttaka. The defense has 14 scenes and 33 stops, including the opening.
+Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 14 clicks total:
+
+1. **اسم المشروع** — مُتَّكَأ · Muttaka
+2. **المشكلة** — Vendor Lock-in & unused off-peak capacity
+3. **الحل** — Universal Pass, direct bookings & B2B2C ecosystem
+4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model
+5. **تجربة المستخدم** — Customer 4-step QR journey & Partner operations
+6. **التصاميم** — Live Arabic/English web & 4 mobile screens
+7. **رابط المنصة** — Scannable QR & live URL (`https://coworking-pass-sa.vercel.app`)
+8. **الفريق** — Engineering team & Q&A
 
 ## Pace the defense
 

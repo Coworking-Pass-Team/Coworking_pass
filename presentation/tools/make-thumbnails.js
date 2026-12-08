@@ -2,9 +2,11 @@ const fs=require('node:fs');
 const path=require('node:path');
 require('./browser')(async ({evaluate,call,root,delay})=>{
   const total=await evaluate('Deck.beats.length'),files=[];
+  const dir=path.join(root,'assets/thumbs');
+  for(const name of fs.readdirSync(dir))if(/^beat-\d+\.jpg$/.test(name))fs.unlinkSync(path.join(dir,name));
   for(let i=0;i<total;i++){
-    await evaluate('Deck.go('+i+',true)');await delay(320);
-    const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:84,fromSurface:true});
+    await evaluate('Deck.go('+i+',true)');await delay(360);
+    const {data}=await call('Page.captureScreenshot',{format:'jpeg',quality:86,fromSurface:true});
     const file='assets/thumbs/beat-'+String(i).padStart(3,'0')+'.jpg';
     fs.writeFileSync(path.join(root,file),Buffer.from(data,'base64'));files.push(file);
   }
