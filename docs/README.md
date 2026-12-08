@@ -8,6 +8,8 @@ Documentation for Coworking Pass Version 2.0. Every file here has an Arabic copy
 * [SRS.md](SRS.md): roles, user stories and functional requirements with IDs, acceptance criteria and status.
 
 ## Design
+* [Muttaka_Brand_Identity_Guide_EN.pdf](Muttaka_Brand_Identity_Guide_EN.pdf): visual brand identity, logo anatomy, color psychology, WCAG 2.1 contrast proofs, typography, and brand governance (Arabic edition in `docs/ar/Muttaka_Brand_Identity_Guide_AR.pdf`).
+* [UI_UX_Specification.md](UI_UX_Specification.md): UI/UX specifications and interaction patterns.
 * [System_Architecture.md](System_Architecture.md): stack, request flows, i18n, security and deployment.
 * [ERD.md](ERD.md): entity-relationship diagram, tables and data integrity rules.
 * [Notifications_and_Emails.md](Notifications_and_Emails.md): every in-app notification and email, with its trigger,
