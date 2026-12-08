@@ -3,6 +3,36 @@ import { provisionSuperAdmin } from "@/lib/auth/super-admin";
 import { errorMessage } from "@/lib/errors";
 
 let isSchemaEnsured = false;
+let inFlightSync: Promise<{ success: boolean; message: string; details?: unknown }> | null = null;
+
+/**
+ * Single fast catalog check for the most recent schema additions.
+ * Avoids running ~50 sequential ALTER/CREATE DDL round-trips on every serverless cold start
+ * when the database schema is already up to date.
+ */
+async function isSchemaUpToDate(): Promise<boolean> {
+  try {
+    const rows = await prisma.$queryRawUnsafe<Array<{ count: number }>>(`
+      SELECT COUNT(*)::int AS count
+      FROM information_schema.columns
+      WHERE table_schema = 'public'
+        AND (
+          (table_name = 'WalletTransaction' AND column_name = 'companyAmount')
+          OR (table_name = 'Wallet' AND column_name = 'companyCreditCompanyId')
+          OR (table_name = 'User' AND column_name IN ('sessionsRevokedAt', 'locale', 'companySpendLimit'))
+          OR (table_name = 'LoginAttempt' AND column_name = 'windowStart')
+          OR (table_name = 'RevokedToken' AND column_name = 'tokenHash')
+          OR (table_name = 'CompanyJoinRequest' AND column_name = 'decidedAt')
+          OR (table_name = 'OtpCode' AND column_name = 'attempts')
+          OR (table_name = 'DirectBooking' AND column_name = 'rescheduledFrom')
+          OR (table_name = 'HourlyBooking' AND column_name = 'rescheduledFrom')
+        );
+    `);
+    return Number(rows?.[0]?.count ?? 0) >= 11;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Idempotent database schema self-healing and admin account synchronization.
@@ -14,9 +44,33 @@ export async function ensureDatabaseSchema(force = false): Promise<{ success: bo
     return { success: true, message: "Database schema already synchronized." };
   }
 
+  if (inFlightSync && !force) {
+    return inFlightSync;
+  }
+
+  const run = runEnsureDatabaseSchema(force);
+  if (!force) {
+    inFlightSync = run.finally(() => {
+      inFlightSync = null;
+    });
+    return inFlightSync;
+  }
+  return run;
+}
+
+async function runEnsureDatabaseSchema(force: boolean): Promise<{ success: boolean; message: string; details?: unknown }> {
   const executedStatements: string[] = [];
 
   try {
+    if (!force && (await isSchemaUpToDate())) {
+      executedStatements.push(...(await provisionSuperAdmin()));
+      isSchemaEnsured = true;
+      return {
+        success: true,
+        message: "Database schema verified up to date.",
+        details: executedStatements,
+      };
+    }
     // 1. Ensure Partner table has status and createdAt
     await prisma.$executeRawUnsafe(`
       DO $$

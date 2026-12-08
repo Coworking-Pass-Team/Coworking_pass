@@ -1,6 +1,7 @@
 'use client';
 
 import { useI18n } from '@/i18n';
+import LandingFaq from '@/components/landing/LandingFaq';
 import { useSpaceText } from '@/i18n/space-text';
 import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, MapPin, Star, Zap, Headphones, Shield, ChevronDown, Check, Building2, Presentation, Clapperboard } from 'lucide-react';
@@ -583,6 +584,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <LandingFaq />
 
       {/* Footer */}
       <Footer />
