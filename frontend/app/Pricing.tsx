@@ -347,7 +347,7 @@ export default function Pricing() {
           </p>
 
           {isInd && currentUser?.companyId && (
-            <div className="mt-5 flex items-start gap-2.5 text-start p-4 rounded-2xl bg-[#E5ECE9]/70 border border-eucalyptus/40 text-xs text-soot leading-relaxed">
+            <div className="mt-5 flex items-start gap-2.5 text-start p-4 rounded-2xl bg-[#EAF3F5]/70 border border-eucalyptus/40 text-xs text-soot leading-relaxed">
               <Building2 size={16} className="text-moss shrink-0 mt-0.5" />
               <span>{t('pricing.companyMemberNotice', { company: (companyData?.id === currentUser.companyId ? companyData?.companyName : currentUser.orgName) || t('companyMember.yourCompany') })}</span>
             </div>
@@ -401,7 +401,7 @@ export default function Pricing() {
 
         {/* Active Subscription Banner (Visible if user has an active pass) */}
         {hasActiveSubscription && (
-          <div className="mb-10 bg-gradient-to-r from-emerald-900/10 via-[#DDE6DF]/60 to-emerald-900/10 border border-emerald-700/20 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xs">
+          <div className="mb-10 bg-gradient-to-r from-emerald-900/10 via-[#E4F4F2]/60 to-emerald-900/10 border border-emerald-700/20 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xs">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-md">
                 <Sparkles size={24} />
@@ -472,8 +472,8 @@ export default function Pricing() {
                   </div>
                 ) : isFeatured ? (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
-                    <span className="bg-soot text-plaster text-[11px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                      <Sparkles size={11} className="text-eucalyptus shrink-0" />
+                    <span className="bg-soot text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                      <Sparkles size={11} className="text-brand-gold shrink-0" />
                       <span>{translateMessage(plan.badge || 'Recommended')}</span>
                     </span>
                   </div>
@@ -539,12 +539,12 @@ export default function Pricing() {
                       isCurrent
                         ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
                         : isUpgrade
-                        ? 'bg-soot text-plaster hover:bg-moss'
+                        ? 'bg-soot text-white hover:bg-soot-light'
                         : isSwitch
-                        ? 'bg-plaster-dark/50 text-soot border border-soot/15 hover:bg-soot hover:text-plaster'
+                        ? 'bg-plaster-dark/50 text-soot border border-soot/15 hover:bg-soot hover:text-white'
                         : isFeatured
-                        ? 'bg-soot text-plaster hover:bg-moss'
-                        : 'bg-plaster-dark/40 text-soot hover:bg-soot hover:text-plaster'
+                        ? 'bg-soot text-white hover:bg-soot-light'
+                        : 'bg-plaster-dark/50 text-soot hover:bg-soot hover:text-white'
                     }`}
                   >
                     {isCurrent ? (

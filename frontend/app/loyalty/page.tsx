@@ -106,7 +106,7 @@ export default function LoyaltyPage() {
             <span className="text-xs font-bold tracking-wider uppercase text-moss block">
               {t('loyalty.memberRewardsProgram')}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2E8E4] border border-[#2D3536]/15 text-soot text-xs font-semibold shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0F5] border border-[#132B47]/15 text-soot text-xs font-semibold shadow-2xs">
               <Sparkles size={13} className="text-moss" />
               <span>{translateMessage(tier.name)}</span>
             </span>

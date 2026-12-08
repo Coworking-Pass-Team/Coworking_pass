@@ -234,7 +234,7 @@ export default function OrgProfile() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'profile'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -249,7 +249,7 @@ export default function OrgProfile() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'settings'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -264,11 +264,11 @@ export default function OrgProfile() {
           {/* Card 1: Main Organization Header Card */}
           <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#E5ECE9] via-[#E2EBE5] to-[#D9E5E0] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
-                  backgroundImage: `radial-gradient(#2D3536 1px, transparent 1px)`,
+                  backgroundImage: `radial-gradient(#132B47 1px, transparent 1px)`,
                   backgroundSize: '16px 16px',
                 }}
               />
@@ -309,7 +309,7 @@ export default function OrgProfile() {
                   </h2>
 
                   {/* Account Role Badge */}
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#DDE6DF] text-soot border border-soot/6">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6">
                     {t('org.op.organizationAccount')}
                   </span>
 
@@ -369,7 +369,7 @@ export default function OrgProfile() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('org.op.editProfile')}</span>
@@ -379,7 +379,7 @@ export default function OrgProfile() {
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Organization Name */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Building2 size={13} className="text-moss/80" />
                   {t('org.op.organizationCompanyName')}
@@ -390,21 +390,21 @@ export default function OrgProfile() {
               </div>
 
               {/* Account Owner / Representative */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Shield size={13} className="text-moss/80" />
                   {t('org.op.companyOwnerRepresentative')}
                 </div>
                 <div className="text-sm sm:text-base font-normal text-soot flex items-center justify-between">
                   <span>{currentUser.name}</span>
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#DDE6DF] text-soot">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#E4F4F2] text-soot">
                     {t('org.op.hrAdmin')}
                   </span>
                 </div>
               </div>
 
               {/* Industry & Sector */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Briefcase size={13} className="text-moss/80" />
                   {t('org.op.industrySector')}
@@ -415,7 +415,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('org.op.corporateBillingEmail')}
@@ -426,7 +426,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Contact Phone Number */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('org.op.contactPhoneNumber')}
@@ -437,7 +437,7 @@ export default function OrgProfile() {
               </div>
 
               {/* CR Number */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('org.op.commercialRegistrationCr')}
@@ -448,7 +448,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Organization Size */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Users size={13} className="text-moss/80" />
                   {t('org.op.totalCompanySize')}
@@ -459,7 +459,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Headquarters Location */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('org.op.headquartersCity')}
@@ -470,7 +470,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Official Website */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Globe size={13} className="text-moss/80" />
                   {t('org.op.officialWebsiteUrl')}
@@ -481,7 +481,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Company Overview */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('org.op.companyDescriptionOverview')}
@@ -492,7 +492,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Account Member Since */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('org.op.corporateAccountMemberSince')}
@@ -516,7 +516,7 @@ export default function OrgProfile() {
               <button
                 type="button"
                 onClick={() => setAddEmpModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Plus size={15} />
                 <span>{t('org.op.addTeamMember')}</span>
@@ -532,7 +532,7 @@ export default function OrgProfile() {
                 {employees.map(emp => (
                   <div
                     key={emp.id}
-                    className="flex items-center justify-between p-4 rounded-2xl bg-[#F9F8F5] border border-soot/6 hover:border-soot/12 transition-all"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-[#F6F8FA] border border-soot/6 hover:border-soot/12 transition-all"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className="w-10 h-10 rounded-2xl bg-white border border-soot/8 flex items-center justify-center font-bold text-xs text-soot shadow-2xs shrink-0">
@@ -682,7 +682,7 @@ export default function OrgProfile() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
                 >
                   <Lock size={14} />
                   <span>{t('org.op.updatePassword')}</span>
@@ -770,7 +770,7 @@ export default function OrgProfile() {
       >
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar Section */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
             <div className="relative shrink-0">
               <UserAvatar
                 src={editAvatar}
@@ -801,7 +801,7 @@ export default function OrgProfile() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 px-5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="h-10 px-5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <Upload size={14} className="shrink-0" />
                   <span>{t('org.op.uploadLogo')}</span>
@@ -987,7 +987,7 @@ export default function OrgProfile() {
             <button
               type="submit"
               disabled={isSaving}
-              className="px-7 py-3 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
+              className="px-7 py-3 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
             >
               {isSaving ? t('org.op.saving') : t('org.op.saveChanges')}
             </button>
@@ -1070,7 +1070,7 @@ export default function OrgProfile() {
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('org.op.addMember')}
             </button>

@@ -216,7 +216,7 @@ export default function MembershipPlansAdmin() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FBF9F5] p-3 rounded-2xl border border-soot/8">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F8FAFC] p-3 rounded-2xl border border-soot/8">
         <div className="flex items-center gap-1.5 w-full sm:w-auto">
           {(['ALL', 'B2C', 'B2B'] as const).map(t => (
             <button

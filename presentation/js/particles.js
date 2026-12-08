@@ -1,4 +1,7 @@
-/* Stylized lon/lat Saudi Arabia opening map + WebGL 3D morphing particle engine. */
+/* WebGL 3D morphing particle engine:
+   Form 0 = True 3D extruded Muttaka Logo (Opening hero),
+   Form 1 = 3D Saudi Arabia Map + 4 Cities (Project intro),
+   Forms 2..8 = Domain-relevant 3D sculptures from MuttakaForms. */
 window.Particles = (function () {
   const canvas = document.querySelector('#world');
   const lite = new URLSearchParams(location.search).has('lite');
@@ -16,20 +19,34 @@ window.Particles = (function () {
     const r=rand();
     if(r<.03){x=(rand()-.5)*4;y=(rand()-.5)*2.2;z=rand()*.3;kind=3}
     else{
-      if(r<.055){const c=cities[i%4],angle=rand()*Math.PI*2,rad=rand()**2*.28;x=c[0]+Math.cos(angle)*rad;y=c[1]+Math.sin(angle)*rad;kind=2}
+      if(r<.058){const c=cities[i%4],angle=rand()*Math.PI*2,rad=rand()**2*.28;x=c[0]+Math.cos(angle)*rad;y=c[1]+Math.sin(angle)*rad;kind=2}
       else if(r<.14){const n=Math.floor(rand()*border.length),a=border[n],b=border[(n+1)%border.length],t=rand();x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t;kind=1}
       else{do{x=34+rand()*22;y=16+Math.floor(rand()*124)*.135+rand()*.024}while(!inside(x,y))}
       z=terrain(x,y);x=(x-45)*.082;y=(y-24.1)*.093;
     }
     data.set([x,y,z,kind,rand(),rand()],i*6);
   }
+  const logoPts=window.MuttakaLogo3D||[];
   const cache=new Map();
   function form(id){
     if(cache.has(id))return cache.get(id);
     const points=new Float32Array(count*4);
     for(let i=0;i<count;i++){
       const k=i*6, stars=data[k+3]===3;
-      const p=id===0||stars?data.subarray(k,k+4):MuttakaForms.sample(id,i,data[k+4],data[k+5],((i+1)*.61803398875)%1);
+      let p;
+      if(id===0&&!stars&&logoPts.length){
+        // Extrude our real Muttaka Logo into true 3D volume (front face + back face + solid depth layers)
+        const src=logoPts[i%logoPts.length];
+        const w=((i+1)*.61803398875)%1;
+        const depth=src[1]>-0.06?0.13:0.08; // Arch mark slightly deeper than the wordmark below it
+        const z=(i%5===0)?depth:(i%5===1?-depth:(w*2-1)*depth);
+        // Scale nicely so the centered hero 3D logo fills the opening stage with crisp presence
+        p=[src[0]*1.18,src[1]*1.18-0.02,z,src[2]];
+      }else if(id===1||stars){
+        p=data.subarray(k,k+4);
+      }else{
+        p=MuttakaForms.sample(id,i,data[k+4],data[k+5],((i+1)*.61803398875)%1);
+      }
       points.set(p,i*4);
     }
     cache.set(id,points);return points;
@@ -38,14 +55,14 @@ window.Particles = (function () {
   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'});
   if(!gl){
     const flat=document.createElement('canvas');flat.id='world';flat.width=1280;flat.height=720;canvas.replaceWith(flat);
-    const ctx=flat.getContext('2d'),colors=['#4D7A63','#C98A1B','#047857','#B8C7BE','#B83B2A','#143A60','#059669','#A8A397'];
+    const ctx=flat.getContext('2d'),colors=['#3E746C','#F2B03F','#18867D','#B8CBD6','#B83B2A','#18456E','#0D6D69','#A4B5C4'];
     let last=-100;
     function fallback(ms){
       requestAnimationFrame(fallback);if(ms-last<60)return;last=ms;
       const [a,b,f]=frame(),src=form(a),dst=form(b),drift=Math.sin(ms*.00014)*.02;
-      ctx.clearRect(0,0,1280,720);ctx.globalAlpha=.72*(1-state.fade);
+      ctx.clearRect(0,0,1280,720);ctx.globalAlpha=.78*(1-state.fade);
       for(let i=0;i<count;i+=3){const j=i*4,k=src[j+3],star=k===3;const x=src[j]+(dst[j]-src[j])*f,y=src[j+1]+(dst[j+1]-src[j+1])*f,z=src[j+2]+(dst[j+2]-src[j+2])*f;
-        ctx.fillStyle=colors[Math.round(k+(dst[j+3]-k)*f)];const size=k===6?3:1.8;ctx.fillRect(640+(x*(star?640:350)+z*40)-(star?0:state.focus*300),360-(y+z*.3+drift*x)*320,size,size)}
+        ctx.fillStyle=colors[Math.round(k+(dst[j+3]-k)*f)];const size=k===6?3:2;ctx.fillRect(640+(x*(star?640:350)+z*40)-(star?0:state.focus*300),360-(y+z*.3+drift*x)*320,size,size)}
     }requestAnimationFrame(fallback);return {state,count,renderer:'canvas'};
   }
   const vertex=`
@@ -54,44 +71,46 @@ window.Particles = (function () {
     uniform float t,focus,pixel,blend,shape,fade;
     varying vec4 tint;
     vec3 color(float k,float z){
-      if(k==1.)return vec3(.79,.54,.11);
-      if(k==2.)return vec3(.02,.47,.34);
+      if(k==1.)return vec3(.93,.64,.16);
+      if(k==2.)return vec3(.09,.53,.49);
       if(k==4.)return vec3(.72,.23,.16);
-      if(k==5.)return vec3(.08,.23,.38);
-      if(k==6.)return vec3(.02,.59,.41);
-      if(k==7.)return vec3(.66,.64,.59);
-      return mix(vec3(.34,.54,.44),vec3(.14,.33,.25),smoothstep(-.04,.065,z));
+      if(k==5.)return vec3(.08,.22,.39);
+      if(k==6.)return vec3(.05,.48,.45);
+      if(k==7.)return vec3(.64,.71,.77);
+      return mix(vec3(.24,.53,.49),vec3(.09,.27,.38),smoothstep(-.04,.065,z));
     }
     void main(){
       vec3 p=mix(origin.xyz,target.xyz,blend);
       float ambient=step(2.9,origin.w)*(1.-step(3.1,origin.w));
-      // Gentle continuous 3D turntable rotation & subtle pitch so every sculpture reads in true 3D
-      float yaw=(.14+.22*sin(t*.32))*(1.-ambient);
-      float pitch=(-.09+.05*cos(t*.24))*focus*(1.-ambient);
+      // Smooth continuous 3D showcase rotation; hero logo (form 0) turns gently around center
+      float hero=1.-min(1.,shape);
+      float yaw=mix(.14+.22*sin(t*.32),.32*sin(t*.42),hero)*(1.-ambient);
+      float pitch=mix((-.09+.05*cos(t*.24))*focus,.09*cos(t*.34),hero)*(1.-ambient);
       p.yz=mat2(cos(pitch),sin(pitch),-sin(pitch),cos(pitch))*p.yz;
       p.xz=mat2(cos(yaw),sin(yaw),-sin(yaw),cos(yaw))*p.xz;
-      // Subtle lock-in tension pulse on Padlock (form 2)
       float locked=1.-min(1.,abs(shape-2.));
       p.xy*=1.+locked*.014*sin(t*2.4+seed.x*4.);
-      // Subtle floating hover on Universal Key (form 3) & Phone+QR (form 6)
-      float hover=(1.-min(1.,abs(shape-3.)))+(1.-min(1.,abs(shape-6.)));
-      p.y+=hover*.016*sin(t*1.4)*(1.-ambient);
-      float wave=.006*sin(p.x*5.+p.y*4.+t*.6)*(1.-focus*.6);
-      vec2 xy=vec2(p.x*(.78-.22*focus),(p.y+p.z*.24+wave)*.94)/(1.-p.z*.16);
+      float hover=(1.-min(1.,abs(shape-3.)))+(1.-min(1.,abs(shape-6.)))+hero*.6;
+      p.y+=hover*.016*sin(t*1.35)*(1.-ambient);
+      float wave=.005*sin(p.x*5.+p.y*4.+t*.6)*(1.-focus*.6)*(1.-hero);
+      vec2 xy=vec2(p.x*(.78-.22*focus),(p.y+p.z*.24+wave)*.94)/(1.-p.z*.18);
       xy.x-=focus*.46;
       xy.y=xy.y*(1.-.08*focus)-.04*focus;
       xy=mix(xy,p.xy,ambient);
       gl_Position=vec4(xy,0.,1.);
       vec3 rgb=mix(color(origin.w,origin.z),color(target.w,target.z),blend);
-      // Glowing emerald scan sweep across the QR code on form 6
+      // Subtle depth shading on extruded 3D hero logo so front pops warmer and back recedes slightly
+      rgb=mix(rgb,rgb*1.12,hero*smoothstep(-.12,.12,p.z)*.35);
+      // Glowing teal scan sweep across the QR code on form 6
       float scan=1.-min(1.,abs(shape-6.));
       float scanY=.28*sin(t*1.8);
       float scanGlow=scan*exp(-abs(p.y-scanY)*26.)*step(.10,p.z);
-      rgb=mix(rgb,vec3(.02,.68,.46),scanGlow*.85);
-      float pulse=.88+.12*sin(t*.9+seed.x*5.);
-      float a=(.28+.66*seed.x)*pulse*(1.-ambient*.78)*(1.-fade);
+      rgb=mix(rgb,vec3(.09,.65,.58),scanGlow*.85);
+      float pulse=.90+.10*sin(t*.9+seed.x*5.);
+      float baseA=mix(.30+.64*seed.x,.55+.42*seed.x,hero);
+      float a=baseA*pulse*(1.-ambient*.80)*(1.-fade);
       float brightNode=mix(float(origin.w==6.),float(target.w==6.),blend);
-      gl_PointSize=max(1.2,pixel*(2.1+seed.y*2.3+(target.w==2.?.9:0.)+brightNode*2.2+scanGlow*3.2));
+      gl_PointSize=max(1.3,pixel*(2.1+seed.y*2.3+hero*1.4+(target.w==2.?.8:0.)+brightNode*2.2+scanGlow*3.2));
       tint=vec4(rgb,min(1.,a+scanGlow*.4));
     }`;
   const fragment=`precision mediump float;varying vec4 tint;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(tint.rgb,tint.a*(1.-smoothstep(.15,1.,d)));}`;

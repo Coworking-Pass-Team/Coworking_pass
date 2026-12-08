@@ -165,9 +165,9 @@ function ProviderSpaceBookingsContent() {
           {
             label: t('admin.bk.completedVisits'),
             count: previousCount,
-            badge: 'bg-[#40534C]/15 text-[#40534C] border border-[#40534C]/30',
+            badge: 'bg-[#18456E]/15 text-[#18456E] border border-[#18456E]/30',
             icon: Clock,
-            iconBg: 'bg-[#40534C]/15 text-[#40534C] border border-[#40534C]/30',
+            iconBg: 'bg-[#18456E]/15 text-[#18456E] border border-[#18456E]/30',
           },
           {
             label: t('admin.bk.cancelled'),

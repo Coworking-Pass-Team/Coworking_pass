@@ -455,7 +455,7 @@ export default function SpacesAdmin() {
           onClick={openAdd}
           className="btn-primary"
         >
-          <Plus size={17} className="text-[#FAF8F5]/80" />
+          <Plus size={17} className="text-[#FFFFFF]/80" />
           <span>{t('mySpaces.addSpace')}</span>
         </button>
       </div>
@@ -891,7 +891,7 @@ export default function SpacesAdmin() {
                             ? 'bg-red-500'
                             : space.availableCapacity <= 5
                             ? 'bg-amber-500'
-                            : 'bg-[#40534C]'
+                            : 'bg-[#18456E]'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(0, occupancyRatio))}%` }}
                       />
@@ -1420,7 +1420,7 @@ export default function SpacesAdmin() {
                       ? t('admin.spaces.ratesHall')
                       : t('admin.spaces.ratesOffice')}
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E5ECE9] text-soot">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF3F5] text-soot">
                     {isHourlyAllowed(form.type)
                       ? t('admin.spaces.ratesHallBadge')
                       : t('admin.spaces.ratesOfficeBadge')}
@@ -1610,7 +1610,7 @@ export default function SpacesAdmin() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs font-semibold border border-soot/8 cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs font-semibold border border-soot/8 cursor-pointer shadow-2xs"
                   >
                     <Upload size={13} />
                     <span>{t('admin.spaces.uploadPhoto')}</span>

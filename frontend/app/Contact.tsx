@@ -191,10 +191,10 @@ export default function Contact() {
           {submitted ? (
             <div className="text-center py-12 space-y-4 my-auto">
               <div
-                style={{ backgroundColor: 'var(--eucalyptus, #98AA9D)' }}
+                style={{ backgroundColor: 'var(--eucalyptus, #648099)' }}
                 className="w-16 h-16 rounded-full bg-opacity-20 mx-auto flex items-center justify-center"
               >
-                <CheckCircle2 size={36} style={{ color: 'var(--soot, #2D3536)' }} />
+                <CheckCircle2 size={36} style={{ color: 'var(--soot, #132B47)' }} />
               </div>
               <h2 className="text-2xl text-soot font-normal font-serif-display">{t('contact.ticketSubmitted')}</h2>
               <p className="text-moss text-sm max-w-md mx-auto leading-relaxed">

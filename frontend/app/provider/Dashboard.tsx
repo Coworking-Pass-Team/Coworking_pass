@@ -244,7 +244,7 @@ export default function ProviderDashboard() {
       </div>
 
       {/* Loyalty Proposals Quick Section */}
-      <div className="bg-gradient-to-r from-[#E2EBE5] via-[#EAF0EC] to-[#FAF8F5] rounded-3xl border border-soot/12 p-6 sm:p-7 shadow-xs">
+      <div className="bg-gradient-to-r from-[#E4F2F0] via-[#EAF0EC] to-[#FFFFFF] rounded-3xl border border-soot/12 p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-xl">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 text-xs font-semibold">

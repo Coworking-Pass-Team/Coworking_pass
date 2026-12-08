@@ -38,9 +38,9 @@ export default function SpaceCard({ space, distance, onSelect }: SpaceCardProps)
     occupancyPercentage: 50,
     level: 'Moderate' as const,
     badgeClass: 'bg-amber-100/90 text-amber-900 border-amber-200/90',
-    barColor: 'bg-[#D97706]',
-    textColor: 'text-[#D97706]',
-    trackColor: 'bg-[#E5EBE7]',
+    barColor: 'bg-[#C0720E]',
+    textColor: 'text-[#C0720E]',
+    trackColor: 'bg-[#EAF2F4]',
   };
 
   const isAlmostFull = crowding.availableCapacity > 0 && crowding.availableCapacity <= 5;
@@ -93,8 +93,8 @@ export default function SpaceCard({ space, distance, onSelect }: SpaceCardProps)
           >
             <Heart
               size={15}
-              fill={isFav ? '#047857' : 'none'}
-              stroke={isFav ? '#047857' : '#18181B'}
+              fill={isFav ? '#18867D' : 'none'}
+              stroke={isFav ? '#18867D' : '#132B47'}
               className="transition-colors"
             />
           </button>

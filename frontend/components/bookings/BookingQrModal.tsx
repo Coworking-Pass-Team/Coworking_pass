@@ -49,7 +49,7 @@ export default function BookingQrModal({
       margin: 1,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#181C1B',
+        dark: '#132B47',
         light: '#FFFFFF',
       },
     })
@@ -81,7 +81,7 @@ export default function BookingQrModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm sm:max-w-md bg-[#FAF7F2] rounded-3xl sm:rounded-[32px] p-4 sm:p-5 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 text-soot space-y-3 sm:space-y-3.5 border border-soot/10 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-sm sm:max-w-md bg-[#F8FAFC] rounded-3xl sm:rounded-[32px] p-4 sm:p-5 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 text-soot space-y-3 sm:space-y-3.5 border border-soot/10 max-h-[90vh] overflow-y-auto"
         style={{ fontFamily: 'var(--font-sans, system-ui, -apple-system, sans-serif)' }}
       >
         {/* Header with Close */}

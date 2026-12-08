@@ -203,7 +203,7 @@ export default function Landing() {
             aria-label={t('landing.categoryAria', { title: t('landing.category.hall.title'), count: hallCount })}
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#E5ECE9] text-soot border border-eucalyptus/40 flex items-center justify-center mb-5 shadow-xs group-hover:bg-eucalyptus transition-colors">
+              <div className="w-12 h-12 rounded-2xl bg-[#EAF3F5] text-soot border border-eucalyptus/40 flex items-center justify-center mb-5 shadow-xs group-hover:bg-eucalyptus transition-colors">
                 <Presentation size={24} className="text-moss" />
               </div>
               <div className="flex items-center justify-between mb-1.5">

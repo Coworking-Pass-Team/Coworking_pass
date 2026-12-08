@@ -11,7 +11,7 @@ const PERIODS = ['Today', 'This week', 'This month', 'This year'];
 // Simple bar chart using CSS (أحجام خطوط أكبر للرسم البياني)
 function BarChart({
   data,
-  color = '#98AA9D',
+  color = '#648099',
 }: {
   data: { label: string; value: number }[];
   color?: string;
@@ -167,7 +167,7 @@ export default function Reports() {
             <h2 className="font-bold text-soot text-base">{t('reports.revenueByCity')}</h2>
           </div>
           <p className="text-sm text-moss mb-2">{translateMessage(period)}</p>
-          <BarChart data={revenueData} color="#98AA9D" />
+          <BarChart data={revenueData} color="#648099" />
         </div>
 
         {/* Bookings by plan */}
@@ -177,7 +177,7 @@ export default function Reports() {
             <h2 className="font-bold text-soot text-base">{t('reports.bookingsByPlan')}</h2>
           </div>
           <p className="text-sm text-moss mb-2">{translateMessage(period)}</p>
-          <BarChart data={bookingsByPlan} color="#697C70" />
+          <BarChart data={bookingsByPlan} color="#4E677E" />
         </div>
 
         {/* Space occupancy */}
@@ -197,7 +197,7 @@ export default function Reports() {
             <h2 className="font-bold text-soot text-base">{t('reports.usersByType')}</h2>
           </div>
           <p className="text-sm text-moss mb-2">{t('reports.currentTotals')}</p>
-          <BarChart data={userGrowth} color="#2D3536" />
+          <BarChart data={userGrowth} color="#132B47" />
         </div>
       </div>
 

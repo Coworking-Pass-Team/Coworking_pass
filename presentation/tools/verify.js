@@ -6,24 +6,32 @@ require('./browser')(async ({call,evaluate,send,attach,until,url})=>{
   assert.equal(await evaluate('Deck.pages.length'),9);assert.equal(total,14);
   assert.equal(await evaluate('document.documentElement.dir'),'rtl');
   assert.equal(await evaluate('document.documentElement.lang'),'ar');
-  const brandCheck=await evaluate(`(() => {
+  // Slide 0: Wadi Makkah top-left is visible, while Muttaka header mark is hidden until Slide 1 fly-up
+  const openingBrand=await evaluate(`(() => {
     const m=document.querySelector('#brand-muttaka'), w=document.querySelector('#brand-wadi');
     const mi=m?.querySelector('img'), wi=w?.querySelector('img');
-    const mr=m?.getBoundingClientRect(), wr=w?.getBoundingClientRect();
+    const wr=w?.getBoundingClientRect();
     return {
       mLoaded:Boolean(mi?.complete&&mi.naturalWidth>0),
       wLoaded:Boolean(wi?.complete&&wi.naturalWidth>0),
-      mTopRight:Boolean(mr&&mr.left>innerWidth*0.5&&mr.top>=0&&mr.right<=innerWidth),
+      mHiddenOnOpening:getComputedStyle(m).visibility==='hidden'||Number(getComputedStyle(m).opacity)<0.05,
       wTopLeft:Boolean(wr&&wr.right<innerWidth*0.5&&wr.top>=0&&wr.left>=0)
     };
   })()`);
-  assert.deepEqual(brandCheck,{mLoaded:true,wLoaded:true,mTopRight:true,wTopLeft:true});
+  assert.deepEqual(openingBrand,{mLoaded:true,wLoaded:true,mHiddenOnOpening:true,wTopLeft:true});
+  await evaluate('Deck.go(1,true)');
+  const dockedBrand=await evaluate(`(() => {
+    const m=document.querySelector('#brand-muttaka'), mr=m.getBoundingClientRect();
+    return {
+      mVisible:getComputedStyle(m).visibility==='visible'&&Number(getComputedStyle(m).opacity)>0.95,
+      mTopRight:mr.left>innerWidth*0.5&&mr.top>=0&&mr.right<=innerWidth
+    };
+  })()`);
+  assert.deepEqual(dockedBrand,{mVisible:true,mTopRight:true});
+  await evaluate('Deck.go(0,true)');
   const audit=await evaluate(`(() => {
     const issues=[];
-    const headerBottom=Math.max(
-      document.querySelector('#brand-muttaka').getBoundingClientRect().bottom,
-      document.querySelector('#brand-wadi').getBoundingClientRect().bottom
-    );
+    const headerBottom=document.querySelector('.brand-rule').getBoundingClientRect().bottom;
     for(const beat of [...Deck.beats].reverse()){
       const i=Deck.beats.indexOf(beat);Deck.go(i,true);
       const visible=[...document.querySelectorAll('.sequence')].filter(el=>getComputedStyle(el).visibility==='visible');

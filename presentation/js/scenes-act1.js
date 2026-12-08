@@ -3,35 +3,50 @@ Deck.slots.act1 = function (B) {
   [
     "اسم المشروع · مُتَّكَأ",
     [
-      [
-        "مُتَّكَأ · Muttaka",
-        "استأجر مكتبك في أي مكان في السعودية",
-        ["Universal Pass", "منصة B2B2C لمساحات العمل", "مفتاحك لجميع مكاتب المملكة"],
-        1,
-        "Welcome everyone. Introduce Muttaka (Coworking Pass): Saudi Arabia's unified B2B2C platform connecting individuals and teams with flexible coworking spaces across the Kingdom through one account and Universal Pass.",
-        "نرحب بكم في عرض مشروع مُتَّكَأ (Coworking Pass): المنصة السعودية الموحّدة بنموذج B2B2C التي تربط الأفراد والشركات بمساحات العمل المشتركة في أنحاء المملكة عبر حساب واحد وبطاقة عضوية شاملة (Universal Pass)."
-      ]
+      {
+        headline: "مُتَّكَأ · Muttaka",
+        accent: "استأجر مكتبك في أي مكان في السعودية",
+        lead: "منصة سعودية موحّدة بنموذج B2B2C تجمع مساحات العمل المشتركة في أنحاء المملكة داخل حساب واحد وبطاقة عضوية شاملة.",
+        points: [
+          ["مفتاح واحد للشبكة (Universal Pass)", "تنقّل بين مساحات العمل الشريكة في مدن المملكة باشتراك موحّد دون عقود منفصلة."],
+          ["مرونة للأفراد والشركات", "خيارات حجز يومي أو شهري أو سنوي للمكاتب، وبالساعات لقاعات الاجتماعات والمسارح."],
+          ["تجربة متكاملة للطرفين", "اكتشاف وحجز فوري للعميل، مع بوابة تشغيل وإدارة سعة وإيرادات لمزودي المساحات."]
+        ],
+        form: 1,
+        en: "Welcome everyone. Introduce Muttaka (Coworking Pass): Saudi Arabia's unified B2B2C workspace aggregator connecting individuals and companies to partner workspaces across the Kingdom through one account and Universal Pass.",
+        ar: "نرحب بكم في عرض مشروع مُتَّكَأ (Coworking Pass) التابع لشركة وادي مكة للتقنية: المنصة السعودية الموحّدة بنموذج B2B2C التي تجمع مساحات العمل المشتركة في أنحاء المملكة ضمن حساب واحد وبطاقة عضوية شاملة."
+      }
     ]
   ],
   [
     "المشكلة",
     [
-      [
-        "تقييد في مكان واحد",
-        "عقود طويلة واشتراكات منفصلة",
-        ["Vendor Lock-in", "تعدد المزوّدين والأسعار", "تكاليف مكاتب دائمة للشركات"],
-        2,
-        "Start with the customer and company side of the problem. Today, freelancers and teams face vendor lock-in: separate subscriptions per provider, long rigid leases, and fragmented availability across cities.",
-        "نبدأ بالمشكلة من جانب الأفراد والشركات: يعاني السوق من تقييد العميل في مقر واحد (Vendor Lock-in)، واضطرار المستخدم لشراء اشتراكات منفصلة لكل مزوّد أو الالتزام بعقود إيجار طويلة ومكلفة."
-      ],
-      [
-        "مقاعد شاغرة بلا ظهور",
-        "انخفاض الإشغال خارج الذروة",
-        ["سعة غير مستغلة", "حجز وتواصل يدوي", "غياب قناة حجز موحّدة"],
-        2,
-        "Now show the workspace provider's side. Valuable desks and meeting rooms sit empty during off-peak hours while nearby customers search for space, because there is no unified booking channel connecting supply and demand.",
-        "وعلى الجانب الآخر يعاني أصحاب مساحات العمل من بقاء مقاعد وقاعات شاغرة خارج أوقات الذروة رغم وجود عملاء يبحثون عنها، بسبب غياب منصة تجميعية موحّدة تعرض التوافر اللحظي."
-      ]
+      {
+        headline: "تقييد في مكان واحد",
+        accent: "عقود طويلة واشتراكات منفصلة للعملاء والشركات",
+        lead: "يواجه المستقلون والفرق اليوم صعوبة كبيرة في الوصول إلى مكاتب وقاعات مرنة دون التزامات طويلة أو تعقيدات تعاقدية.",
+        points: [
+          ["احتكار المزوّد الواحد (Vendor Lock-in)", "يُضطر العميل لشراء اشتراك مستقل لكل علامة تجارية ولكل فرع يرغب بالعمل منه."],
+          ["تكاليف عالية على الشركات", "استئجار مكاتب دائمة أو التفاوض مع عدة مزودين يرفع المصاريف التشغيلية دون مرونة."],
+          ["تشتّت البحث والمقارنة", "غياب دليل موحّد يضطر الفريق للتواصل اليدوي مع كل مساحة لمعرفة التوافر والأسعار."]
+        ],
+        form: 2,
+        en: "Explain the demand-side pain point: freelancers and teams face vendor lock-in, expensive long-term leases, separate vendor contracts, and manual searching across fragmented listings.",
+        ar: "تبدأ المشكلة من جانب الأفراد والشركات: يعاني العميل من التقييد بمقر واحد (Vendor Lock-in)، واضطرار الشركات لتحمّل تكاليف عقود طويلة أو التفاوض المنفصل مع عدة مزودين مع صعوبة مقارنة الأسعار والتوافر."
+      },
+      {
+        headline: "مقاعد شاغرة بلا ظهور",
+        accent: "انخفاض الإشغال خارج أوقات الذروة لملاك المساحات",
+        lead: "في المقابل، تمتلك مساحات العمل سعة جاهزة ومجهّزة بالكامل، لكنها تبقى غير مستغلة لغياب قناة حجز موحّدة تصل بها للعملاء.",
+        points: [
+          ["إيراد ضائع في غير أوقات الذروة", "المكاتب والقاعات الفارغة لا تحقق عائداً رغم وجود عملاء قريبين يبحثون عنها في اللحظة نفسها."],
+          ["حجوزات يدوية غير متزامنة", "الاعتماد على المكالمات والرسائل يبطّئ تأكيد الحجز ويرفع احتمالية تضارب المواعيد."],
+          ["غياب التحليلات والتسوية الآلية", "يحتاج المشغّل إلى لوحة واضحة تتابع الإشغال الفعلي وتنظّم العوائد المالية بسهولة."]
+        ],
+        form: 2,
+        en: "Now show the provider's perspective: equipped desks and meeting halls sit unused during off-peak hours due to limited discovery, slow manual bookings, and lack of real-time capacity sync.",
+        ar: "وعلى الجانب الآخر، يعاني أصحاب مساحات العمل من بقاء مقاعد وقاعات جاهزة شاغرة خارج أوقات الذروة لغياب قناة عرض وحجز موحّدة، مما يؤدي لفقدان إيرادات يومية وبطء إدارة الحجوزات."
+      }
     ]
   ]
 ];

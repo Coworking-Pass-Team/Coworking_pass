@@ -301,7 +301,7 @@ export default function ProviderLoyaltyProposals() {
       {/* Proposals List */}
       {filteredProposals.length === 0 ? (
         <div className="bg-plaster-surface rounded-3xl border border-soot/10 p-12 text-center shadow-2xs space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#DDE6DF] text-soot flex items-center justify-center mx-auto shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs">
             <Sparkles size={26} className="text-moss" />
           </div>
           <div className="max-w-md mx-auto">
@@ -483,7 +483,7 @@ export default function ProviderLoyaltyProposals() {
                 onClick={() => setRuleType('EARNING')}
                 className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   ruleType === 'EARNING'
-                    ? 'bg-[#E2EBE5] border-emerald-700/40 text-soot shadow-xs'
+                    ? 'bg-[#E4F2F0] border-emerald-700/40 text-soot shadow-xs'
                     : 'bg-white border-soot/12 text-moss hover:bg-soot/5'
                 }`}
               >
@@ -501,7 +501,7 @@ export default function ProviderLoyaltyProposals() {
                 onClick={() => setRuleType('REDEMPTION')}
                 className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   ruleType === 'REDEMPTION'
-                    ? 'bg-[#E2EBE5] border-emerald-700/40 text-soot shadow-xs'
+                    ? 'bg-[#E4F2F0] border-emerald-700/40 text-soot shadow-xs'
                     : 'bg-white border-soot/12 text-moss hover:bg-soot/5'
                 }`}
               >

@@ -246,7 +246,7 @@ export default function WaitlistPage() {
       {waitlistItems.length === 0 ? (
         /* Empty State */
         <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-12 text-center shadow-xs max-w-2xl mx-auto space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#DDE6DF] text-soot flex items-center justify-center mx-auto shadow-2xs border border-soot/10">
+          <div className="w-16 h-16 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs border border-soot/10">
             <Clock size={32} className="text-emerald-800" />
           </div>
           <div>
@@ -380,7 +380,7 @@ export default function WaitlistPage() {
       )}
 
       {/* How Priority Waitlist Works Info Box */}
-      <div className="bg-[#FAF8F5] rounded-3xl border border-soot/12 p-6 sm:p-8 space-y-6">
+      <div className="bg-[#FFFFFF] rounded-3xl border border-soot/12 p-6 sm:p-8 space-y-6">
         <div>
           <span className="text-xs font-bold text-moss uppercase tracking-wider block mb-1">
             {t('waitlist.fairTransparentAccess')}

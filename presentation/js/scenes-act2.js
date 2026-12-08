@@ -3,43 +3,63 @@ Deck.slots.act2 = function (B) {
   [
     "الحل",
     [
-      [
-        "مفتاح واحد لكل المساحات",
-        "Universal Pass وحجز مباشر",
-        ["عضوية شاملة موحّدة", "حجز يومي · شهري · سنوي", "مكاتب · قاعات · مسارح"],
-        3,
-        "Present Muttaka's dual-model solution: users either book a specific desk, office, or meeting room directly (daily, monthly, annual) or subscribe to the Universal Pass to move seamlessly across partner venues.",
-        "يقدّم مُتَّكَأ حلاً مزدوجاً: إمّا الحجز المباشر لمساحة محددة (يومي، شهري، أو سنوي) للمكاتب والقاعات، أو الاشتراك في العضوية الشاملة (Universal Pass) للتنقل بحرية بين جميع المساحات الشريكة بمفتاح واحد."
-      ],
-      [
-        "منظومة واحدة للطرفين",
-        "B2B → Muttaka → B2C",
-        ["محفظة رقمية فورية", "تحديث لحظي للسعة", "بوابة شركاء وإدارة حجوزات"],
-        4,
-        "Highlight how both sides stay in sync: customers and companies pay via a unified digital wallet with atomic transactions, while partners manage sections, pricing, live capacity, and automated monthly payouts.",
-        "تربط المنصة الطرفين في سجل واحد متزامن: يحصل الأفراد والشركات على محفظة رقمية آمنة واسترداد فوري، بينما يدير الشركاء أقسامهم وسعتهم وأسعارهم وتسوياتهم الشهرية من بوابة واحدة."
-      ]
+      {
+        headline: "مفتاح واحد لكل المساحات",
+        accent: "نموذج مزدوج: العضوية الشاملة والحجز المباشر",
+        lead: "تقدّم مُتَّكَأ حلاً عملياً يجمع بين حرية الاشتراك الموحّد ووضوح الحجز المباشر في منصة واحدة سهلة الاستخدام.",
+        points: [
+          ["العضوية الشاملة (Universal Pass)", "باقة يومية أو شهرية أو سنوية تتيح دخول أي مساحة شريكة في الشبكة مع سياسة استخدام عادل."],
+          ["الحجز المباشر حسب الحاجة", "حجز مكاتب مشتركة أو خاصة (يومي/شهري/سنوي) وحجز قاعات الاجتماعات والمسارح بجلسات ساعتين."],
+          ["حسابات مؤسسية مرنة (B2B)", "باقات Team Pass وBusiness Pass تمنح فرق العمل وصولاً مشتركاً تحت إدارة الموارد البشرية."]
+        ],
+        form: 3,
+        en: "Present Muttaka's dual-model solution: Universal Pass memberships for multi-venue mobility plus direct bookings for desks, private offices, and 2-hour meeting room sessions, alongside corporate team passes.",
+        ar: "يقدّم مُتَّكَأ نموذجاً مزدوجاً يلبّي جميع الاحتياجات: العضوية الشاملة (Universal Pass) للتنقل بين الشركاء باشتراك واحد، والحجز المباشر للمكاتب والقاعات، مع باقات مؤسسية مرنة للشركات والفرق."
+      },
+      {
+        headline: "منظومة واحدة للطرفين",
+        accent: "B2B → Muttaka → B2C بتزامن مالي وتشغيلي لحظي",
+        lead: "تربط المنصة العميل بالشريك عبر سجل واحد متزامن يضمن دقة السعة وأمان المدفوعات وسرعة التسوية المالية.",
+        points: [
+          ["محفظة رقمية واسترداد فوري", "خصم ذرّي آمن مع مفاتيح منع التكرار (Idempotency) واسترداد فوري للمحفظة خلال 0 ثانية."],
+          ["تحديث لحظي للسعة والتوافر", "كل حجز مؤكد يحدّث المقاعد والجلسات المتاحة فوراً لدى العميل ولوحة الشريك في وقت واحد."],
+          ["بوابة شركاء وتسويات شهرية", "إدارة الفروع والأقسام ومسح رموز QR للزوار، مع تقارير إشغال وتسوية شهرية منظّمة."]
+        ],
+        form: 4,
+        en: "Explain how both sides stay synced: atomic wallet payments with instant refunds, real-time room and session capacity updates, and a full partner portal with QR check-in and monthly payouts.",
+        ar: "تربط مُتَّكَأ العميل والشريك في سجل واحد متزامن: محفظة رقمية بعمليات ذرية آمنة واسترداد فوري، تحديث لحظي للسعة عند كل حجز، وبوابة شركاء متكاملة لإدارة المساحات ومسح الـ QR والتسويات الشهرية."
+      }
     ]
   ],
   [
     "دراسة السوق",
     [
-      [
-        "سوق العمل المرن بالمملكة",
-        "رؤية السعودية 2030 والعمل الهجين",
-        ["الرياض · جدة · مكة · الدمام", "الأفراد والمستقلون (B2C)", "الشركات والفرق (B2B)"],
-        5,
-        "Frame the Saudi market opportunity under Vision 2030: rapid growth in startups, freelancers, and hybrid teams across Riyadh, Jeddah, Makkah, and Dammam creates strong demand for flexible multi-city workspace access.",
-        "يشهد السوق السعودي تحولاً متسارعاً نحو العمل المرن والهجين بدعم من رؤية السعودية 2030 وتوسّع الشركات الناشئة والمستقلين في المدن الكبرى: الرياض، جدة، مكة المكرمة، والدمام."
-      ],
-      [
-        "الميزة التنافسية ونموذج الإيراد",
-        "شبكة تجميعية Aggregator",
-        ["عمولة حجز مباشر 15%", "اشتراكات Universal Pass", "استرداد فوري للمحفظة 0 ثانية"],
-        5,
-        "Walk through the competitive edge and revenue model: unlike single-brand providers with long leases and 5-14 day bank refunds, Muttaka aggregates partners, retains liquidity via instant wallet refunds, and earns from 15% booking commissions, Universal Pass subscriptions, and meeting-room hour packs.",
-        "تتفوق مُتَّكَأ بوصفها شبكة تجميعية (Aggregator) على المزوّدين التقليديين بمرونة المواقع والاسترداد الفوري للمحفظة (0 ثانية مقابل 5–14 يوماً بنكياً). وتعتمد الإيرادات على عمولة 15% للحجز المباشر، واشتراكات Universal Pass، وباقات ساعات القاعات."
-      ]
+      {
+        headline: "سوق العمل المرن بالمملكة",
+        accent: "توسّع العمل الهجين بدعم رؤية السعودية 2030",
+        lead: "يشهد سوق العمل السعودي تحولاً متسارعاً نحو العمل المرن وتزايد الشركات الناشئة وروّاد الأعمال في المدن الرئيسية.",
+        points: [
+          ["المدن المستهدفة للإطلاق", "تبدأ الشبكة بالمدن الأكثر طلباً: الرياض، جدة، مكة المكرمة، والدمام مع قابلية التوسع."],
+          ["شريحة الأفراد والمستقلين (B2C)", "المستقلون، العاملون عن بُعد، وروّاد الأعمال الباحثون عن بيئة عمل احترافية مرنة وقريبة."],
+          ["شريحة الشركات والفرق (B2B)", "الشركات الصغيرة والمتوسطة والفرق الموزّعة التي تحتاج مكاتب وقاعات اجتماعات دون إيجارات طويلة."]
+        ],
+        form: 5,
+        en: "Highlight the Saudi market opportunity under Vision 2030: surging demand for hybrid workspaces among freelancers, startups, and distributed corporate teams across Riyadh, Jeddah, Makkah, and Dammam.",
+        ar: "يتسارع الطلب على مساحات العمل المرنة في المملكة مع توسّع العمل الهجين والشركات الناشئة ضمن رؤية 2030، مستهدفين الأفراد والشركات في المدن الرئيسية: الرياض وجدة ومكة والدمام."
+      },
+      {
+        headline: "الميزة التنافسية ونموذج الإيراد",
+        accent: "شبكة تجميعية (Aggregator) متعددة مصادر الدخل",
+        lead: "تتميّز مُتَّكَأ عن المزوّدين التقليديين بتحرير العميل من المقر الواحد مع حفظ السيولة داخل المنظومة عبر المحفظة الرقمية.",
+        points: [
+          ["عمولة الحجز المباشر (15%)", "تستقطع المنصة عمولة واضحة على كل حجز مباشر للمكاتب والقاعات والمسارح."],
+          ["اشتراكات Universal Pass وباقات الساعات", "تحصيل مسبق لاشتراكات الأفراد والشركات وباقات ساعات القاعات مع تعويض عادل للشريك عن كل زيارة."],
+          ["وفورات المحفظة الرقمية", "الاسترداد الفوري للمحفظة (0 ثانية) يخفض رسوم الاسترجاع البنكي ويحافظ على السيولة لإعادة الحجز."]
+        ],
+        form: 5,
+        en: "Contrast traditional single-site providers with Muttaka's aggregator model, highlighting three core revenue streams (15% direct commission, Universal Pass subscriptions, meeting hour packs) plus instant wallet refund economics.",
+        ar: "تتفوق مُتَّكَأ على المزودين التقليديين بمرونة التنقل والاسترداد الفوري للمحفظة (0 ثانية مقابل 5–14 يوماً بنكياً). وتعتمد الإيرادات على عمولة 15% للحجوزات المباشرة، اشتراكات Universal Pass، وباقات ساعات القاعات."
+      }
     ]
   ]
 ];

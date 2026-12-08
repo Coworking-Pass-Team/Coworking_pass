@@ -576,7 +576,7 @@ export default function TeamBooking() {
           <div className="flex gap-3">
             <button
               onClick={() => navigate('team-bookings')}
-              className="flex-1 py-3 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] font-medium text-sm transition-all shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('footer.teamBookings')}
             </button>
@@ -696,8 +696,8 @@ export default function TeamBooking() {
                       onClick={() => setPlan(p)}
                       className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                         plan === p
-                          ? 'bg-[#DDE6DF] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
-                          : 'bg-[#F9F8F5] border-soot/8 text-moss hover:text-soot'
+                          ? 'bg-[#E4F4F2] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
+                          : 'bg-[#F6F8FA] border-soot/8 text-moss hover:text-soot'
                       }`}
                     >
                       <div className="text-xs font-semibold">{t(`bf.planName.${p}` as never)}</div>
@@ -712,7 +712,7 @@ export default function TeamBooking() {
 
             {/* Monthly duration selector */}
             {plan === 'monthly' && (
-              <div className="p-4 rounded-2xl bg-[#F9F8F5] border border-soot/8 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
                     <Calendar size={12} />
@@ -730,7 +730,7 @@ export default function TeamBooking() {
                       onClick={() => setDurationMonths(m)}
                       className={`py-2 px-1 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
                         durationMonths === m
-                          ? 'bg-[#DDE6DF] border-soot/20 text-soot shadow-2xs font-semibold ring-2 ring-soot/10'
+                          ? 'bg-[#E4F4F2] border-soot/20 text-soot shadow-2xs font-semibold ring-2 ring-soot/10'
                           : 'bg-white border-soot/10 text-moss hover:text-soot'
                       }`}
                     >
@@ -778,7 +778,7 @@ export default function TeamBooking() {
                 <button
                   type="button"
                   onClick={toggleSelectAll}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-plaster-dark/60 hover:bg-[#DDE6DF] text-soot border border-soot/10 transition-all cursor-pointer"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-plaster-dark/60 hover:bg-[#E4F4F2] text-soot border border-soot/10 transition-all cursor-pointer"
                 >
                   {allEmployeesSelected ? translateMessage('Deselect All') : translateMessage('Select All')}
                 </button>
@@ -798,7 +798,7 @@ export default function TeamBooking() {
                 onClick={toggleSelectAll}
                 className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   allEmployeesSelected
-                    ? 'border-eucalyptus bg-[#E5ECE9]/60 shadow-xs'
+                    ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-xs'
                     : 'border-soot/12 bg-plaster-dark/25 hover:border-soot/25'
                 }`}
               >
@@ -836,7 +836,7 @@ export default function TeamBooking() {
                       onClick={() => toggleEmployee(emp.id)}
                       className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-eucalyptus bg-[#E5ECE9]/60 shadow-xs'
+                          ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-xs'
                           : 'border-soot/8 bg-white hover:border-soot/20'
                       }`}
                     >
@@ -871,7 +871,7 @@ export default function TeamBooking() {
           <div className="space-y-4">
             {/* Daily Date Range Selector (for standard office/desk spaces) */}
             {plan === 'daily' && !isHourlySpace ? (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
@@ -938,7 +938,7 @@ export default function TeamBooking() {
 
             {/* Hourly Duration & Session Selector for Theaters and Halls */}
             {isHourlySpace && (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -1086,7 +1086,7 @@ export default function TeamBooking() {
             )}
 
             {/* Seat Quantity Selector in Schedule Step */}
-            <div className="space-y-3 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+            <div className="space-y-3 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -1145,7 +1145,7 @@ export default function TeamBooking() {
 
             {/* Pricing Box in Schedule Step */}
             {hasActiveSubscription ? (
-              <div className="p-4 rounded-2xl bg-[#E5ECE9]/60 border border-eucalyptus/40 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#EAF3F5]/60 border border-eucalyptus/40 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-soot block">{t('tb.corporateSubPlan')}</span>
                   <span className="text-[11px] text-moss">
@@ -1199,7 +1199,7 @@ export default function TeamBooking() {
 
           <div className="space-y-4">
             {/* Details Box */}
-            <div className="p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8 divide-y divide-soot/6 text-sm">
+            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 divide-y divide-soot/6 text-sm">
               <div className="pb-2.5 space-y-2">
                 <div className="flex justify-between">
                   <span className="text-moss">{t('bf.workspace')}</span>
@@ -1272,7 +1272,7 @@ export default function TeamBooking() {
             </div>
 
             {/* Interactive Seat Counter / Stepper in Checkout Summary */}
-            <div className="p-4 rounded-2xl bg-[#F9F8F5] border border-soot/8 space-y-2.5">
+            <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-semibold text-soot flex items-center gap-1.5">
@@ -1307,7 +1307,7 @@ export default function TeamBooking() {
 
             {hasActiveSubscription ? (
               /* Corporate Subscription Plan Coverage Card (No Prices Displayed) */
-              <div className="p-5 rounded-2xl bg-[#E5ECE9]/60 border-2 border-eucalyptus/40 space-y-3.5">
+              <div className="p-5 rounded-2xl bg-[#EAF3F5]/60 border-2 border-eucalyptus/40 space-y-3.5">
                 <div className="flex items-center justify-between pb-2.5 border-b border-soot/8">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={18} className="text-emerald-700" />
@@ -1497,7 +1497,7 @@ export default function TeamBooking() {
         {step < 3 ? (
           <button
             onClick={next}
-            className="flex-1 py-3 px-6 rounded-full bg-[#DDE6DF] text-soot font-medium text-sm hover:bg-[#D0DDD3] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+            className="flex-1 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
           >
             <span>{t('tb.continue')}</span>
             <ChevronRight size={16} />
@@ -1541,7 +1541,7 @@ export default function TeamBooking() {
             <button
               onClick={confirmBooking}
               disabled={loading}
-              className="flex-1 py-3 px-6 rounded-full bg-[#DDE6DF] text-soot font-medium text-sm hover:bg-[#D0DDD3] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <span>{t('tb.confirming')}</span>

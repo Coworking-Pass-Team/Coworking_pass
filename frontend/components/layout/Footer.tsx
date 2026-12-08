@@ -27,8 +27,10 @@ export default function Footer() {
               title={t('nav.goHome')}
               aria-label={t('nav.homeAria')}
             >
-              <LogoImage className="h-8 w-auto" />
-              <span className="font-serif-display font-normal text-plaster text-xl sm:text-2xl tracking-tight group-hover:text-eucalyptus transition-colors duration-200">
+              <span className="inline-flex items-center justify-center rounded-xl bg-white/95 p-1 shadow-xs">
+                <LogoImage className="h-7 w-auto" />
+              </span>
+              <span className="font-serif-display font-semibold text-white text-xl sm:text-2xl tracking-tight group-hover:text-brand-gold transition-colors duration-200">
                 {t('common.appName')}
               </span>
             </button>

@@ -103,7 +103,7 @@ export default function IndividualDashboard() {
             <span className="text-xs font-semibold tracking-wider uppercase text-moss block">
               {t('dash.ind.eyebrow')}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2E8E4] border border-[#2D3536]/15 text-soot text-xs font-semibold shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0F5] border border-[#132B47]/15 text-soot text-xs font-semibold shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
               <span>{companyBadge || translateMessage(tierName)}</span>
             </span>
@@ -331,7 +331,7 @@ export default function IndividualDashboard() {
                         e.stopPropagation();
                         setSelectedBookingForQr(b);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#2F6144] hover:bg-[#254F37] text-white text-[11px] font-semibold transition-all shadow-2xs cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#0D6D69] hover:bg-[#095652] text-white text-[11px] font-semibold transition-all shadow-2xs cursor-pointer"
                     >
                       <QrCode size={12} />
                       <span>{t('booking.qrPass')}</span>
@@ -541,7 +541,7 @@ export default function IndividualDashboard() {
                       e.stopPropagation();
                       navigate('booking-flow', { spaceId: space.id });
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#DDE6DF] hover:bg-[#D0DDD3] text-soot font-semibold text-xs transition-colors shadow-2xs border border-soot/10 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#E4F4F2] hover:bg-[#CBEAE5] text-soot font-semibold text-xs transition-colors shadow-2xs border border-soot/10 cursor-pointer"
                   >
                     {t('dash.bookNow')}
                   </button>

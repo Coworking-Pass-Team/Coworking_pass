@@ -77,7 +77,7 @@ function PassVerificationContent() {
   }, [spaceId, userId]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-4 sm:p-6 text-soot">
+    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 sm:p-6 text-soot">
       <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-soot/10 space-y-6 text-center animate-in zoom-in-95 duration-200">
         
         {/* Verification Status Badge */}
@@ -105,7 +105,7 @@ function PassVerificationContent() {
         )}
 
         {/* Pass Details Card */}
-        <div className="bg-[#FAF7F2] rounded-2xl p-4 sm:p-5 text-start border border-soot/8 space-y-3.5 text-xs sm:text-sm">
+        <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 text-start border border-soot/8 space-y-3.5 text-xs sm:text-sm">
           <div className="flex items-center justify-between pb-3 border-b border-soot/8">
             <span className="text-moss">Workspace</span>
             <span className="font-bold text-soot text-end">{displayName}</span>
@@ -205,7 +205,7 @@ function PassVerificationContent() {
 export default function PassVerificationPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
         <Loader2 size={28} className="animate-spin text-moss" />
       </div>
     }>

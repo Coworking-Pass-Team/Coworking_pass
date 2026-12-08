@@ -6,46 +6,46 @@
 @font-face{font-family:Geist;font-weight:100 900;src:url('../assets/fonts/geist-latin.woff2') format('woff2')}
 @font-face{font-family:Jet;src:url('../assets/fonts/jetbrains-mono.woff2') format('woff2')}
 
-/* Palette: website plaster/soot/emerald plus the navy and gold of the Muttaka mark */
+/* Exact Muttaka Logo Brand Palette: Deep Navy (#132B47 / #18456E), Teal (#18867D / #0D6D69), Gold (#F2B03F) */
 :root{
   color-scheme:light;
-  --plaster:#F7F5F0;--plaster-dark:#ECE8DF;--surface:#FDFCFA;
-  --ink:#18181B;--ink-soft:#3F3F46;--mute:#52525B;
-  --accent:#047857;--accent-soft:#E7F3EE;--eucalyptus:#8FB5A0;--moss:#56615A;
-  --navy:#1B4A78;--gold:#C98A1B;--edge:#DEDAD0;
+  --plaster:#F6F8FA;--plaster-dark:#E6EEF3;--surface:#FFFFFF;
+  --ink:#132B47;--ink-soft:#18456E;--mute:#4E677E;
+  --accent:#18867D;--accent-dark:#0D6D69;--accent-soft:#E4F4F2;--eucalyptus:#309C8F;--moss:#4E677E;
+  --navy:#18456E;--gold:#F2B03F;--gold-dark:#C0720E;--gold-soft:#FEF5E4;--edge:#D4E1EB;
   --sans:Tajawal,Geist,'Segoe UI',Tahoma,sans-serif;--mono:Jet,Consolas,monospace;
-  --shadow-float:0 2px 6px rgba(24,24,27,.05),0 30px 60px -28px rgba(24,24,27,.35);
+  --shadow-float:0 2px 6px rgba(19,43,71,.06),0 30px 60px -28px rgba(19,43,71,.30);
 }
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#E9E5DC;color:var(--ink);font:18px/1.5 var(--sans)}
+body{margin:0;overflow:hidden;background:#E5EDF3;color:var(--ink);font:18px/1.5 var(--sans)}
 button{color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:.55em 1.1em;cursor:pointer;font:500 16px var(--sans)}
 button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}
 [hidden]{display:none!important}
 
 #stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;
-  background:radial-gradient(ellipse 52% 62% at 26% 56%,#FFFFFF 0,#FBFAF7 40%,transparent 72%),linear-gradient(180deg,#F9F8F4,#F3F0E9)}
+  background:radial-gradient(ellipse 56% 64% at 28% 55%,#FFFFFF 0,#FAFCFE 42%,transparent 74%),linear-gradient(180deg,#F9FBFD,#F2F6FA)}
 #stage::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 24% 60%,rgba(143,181,160,.16),transparent 38%),radial-gradient(circle at 92% 92%,rgba(201,138,27,.07),transparent 30%)}
+  background:radial-gradient(circle at 24% 60%,rgba(24,134,125,.10),transparent 40%),radial-gradient(circle at 90% 90%,rgba(242,176,63,.09),transparent 32%)}
 #world,.grain{position:absolute;inset:0;width:100%;height:100%}
-.grain{background:repeating-linear-gradient(113deg,transparent 0 3px,rgba(24,24,27,.018) 4px,transparent 5px);pointer-events:none}
+.grain{background:repeating-linear-gradient(113deg,transparent 0 3px,rgba(19,43,71,.014) 4px,transparent 5px);pointer-events:none}
 
-/* Header logos: Muttaka top-right, Wadi Makkah top-left */
-.brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block}
+/* Header logos: Muttaka flies into top-right from Slide 1+, Wadi Makkah top-left */
+.brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block;will-change:transform,opacity}
 .brand img{display:block;height:100%;width:auto}
-#brand-muttaka{right:64px;height:70px}
+#brand-muttaka{right:64px;height:70px;transform-origin:center}
 #brand-wadi{left:60px;height:80px;top:29px}
 .brand-rule{position:absolute;top:134px;left:64px;right:64px;height:1px;z-index:2;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(24,24,27,.08) 18%,rgba(24,24,27,.08) 82%,transparent)}
+  background:linear-gradient(90deg,transparent,rgba(19,43,71,.10) 18%,rgba(19,43,71,.10) 82%,transparent)}
 
 .eyebrow,small,output,#loader{font:500 16px var(--sans)}
 .eyebrow{color:var(--accent);display:flex;align-items:center;gap:14px}
 h2{font:700 34px var(--sans);margin:6px 0 18px}
 p{font-size:25px;color:var(--mute)}
 #page{position:absolute;left:64px;bottom:42px;z-index:3;font:600 18px Geist,var(--sans);letter-spacing:.14em;color:var(--moss)}
-#line{position:absolute;bottom:0;right:0;width:100%;height:4px;background:linear-gradient(270deg,var(--accent),var(--eucalyptus));transform-origin:right;z-index:3}
+#line{position:absolute;bottom:0;right:0;width:100%;height:4px;background:linear-gradient(270deg,var(--accent),var(--gold));transform-origin:right;z-index:3}
 
 dialog{direction:rtl;color:var(--ink);background:var(--surface);border:1px solid var(--edge);border-radius:24px;width:min(760px,96vw);max-height:93vh;padding:clamp(16px,4vw,40px);box-shadow:var(--shadow-float)}
-dialog::backdrop{background:rgba(24,24,27,.45);backdrop-filter:blur(4px)}
+dialog::backdrop{background:rgba(19,43,71,.45);backdrop-filter:blur(4px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #keys button{text-align:right;display:grid;gap:4px;font-size:16px;border-radius:14px}

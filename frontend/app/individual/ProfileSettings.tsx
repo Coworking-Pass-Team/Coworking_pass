@@ -232,7 +232,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'profile'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -247,7 +247,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'settings'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -263,11 +263,11 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
           {/* Card 1: Main User Header Card */}
           <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#E5ECE9] via-[#E2EBE5] to-[#D9E5E0] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
-                  backgroundImage: `radial-gradient(#2D3536 1px, transparent 1px)`,
+                  backgroundImage: `radial-gradient(#132B47 1px, transparent 1px)`,
                   backgroundSize: '16px 16px',
                 }}
               />
@@ -298,7 +298,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
                   </h2>
 
                   {/* Account Role Badge */}
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#DDE6DF] text-soot border border-soot/6">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6">
                     {currentUser.companyId && (companyData?.id === currentUser.companyId ? companyData?.companyName : currentUser.orgName)
                       ? t('nav.roleEmployee', { company: companyData?.id === currentUser.companyId ? companyData?.companyName : currentUser.orgName })
                       : t('ind.ps.individualMember')}
@@ -351,7 +351,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('ind.ps.editProfile')}</span>
@@ -361,7 +361,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Full Name */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <User size={13} className="text-moss/80" />
                   {t('ind.ps.fullName')}
@@ -372,7 +372,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Username */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <AtSign size={13} className="text-moss/80" />
                   {t('ind.ps.username')}
@@ -383,7 +383,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('ind.ps.registeredEmailAddress')}
@@ -394,7 +394,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Phone Number */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('ind.ps.contactPhoneNumber')}
@@ -405,7 +405,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* University / Education */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <GraduationCap size={13} className="text-moss/80" />
                   {t('ind.ps.universityEducation')}
@@ -416,7 +416,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Location */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('ind.ps.operatingCityLocation')}
@@ -427,7 +427,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Bio Summary */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('ind.ps.personalBioWorkspaceFocus')}
@@ -438,7 +438,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Member Since */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('ind.ps.memberSince')}
@@ -465,7 +465,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               <button
                 type="button"
                 onClick={() => navigate('my-bookings')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <span>{t('ind.ps.viewAllBookings')}</span>
                 <ArrowRight size={14} />
@@ -481,7 +481,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
                 {userBookings.slice(0, 4).map(b => (
                   <div
                     key={b.id}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F9F8F5] border border-soot/6 hover:border-soot/12 transition-all cursor-pointer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F6F8FA] border border-soot/6 hover:border-soot/12 transition-all cursor-pointer"
                     onClick={() => navigate('my-bookings')}
                   >
                     <img
@@ -630,7 +630,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
                 >
                   <Lock size={14} />
                   <span>{t('ind.ps.updatePassword')}</span>
@@ -651,7 +651,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               <button
                 type="button"
                 onClick={() => setIsAddCardOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Plus size={14} />
                 <span>{t('ind.ps.addNewCard')}</span>
@@ -660,7 +660,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {savedCards.map(card => (
-                <div key={card.id} className="p-4 rounded-2xl bg-[#F9F8F5] border border-soot/8 flex items-center justify-between">
+                <div key={card.id} className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-white border border-soot/10 flex items-center justify-center font-bold text-xs text-soot shadow-2xs">
                       {translateMessage(card.brand)}
@@ -705,7 +705,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
       >
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar Section */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
             <div className="relative shrink-0">
               <UserAvatar
                 src={editAvatar}
@@ -736,7 +736,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 px-5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="h-10 px-5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <Upload size={14} className="shrink-0" />
                   <span>{t('ind.ps.uploadPhoto')}</span>
@@ -874,7 +874,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             <button
               type="submit"
               disabled={isSaving}
-              className="px-7 py-3 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
+              className="px-7 py-3 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
             >
               {isSaving ? t('ind.ps.saving') : t('ind.ps.saveChanges')}
             </button>
@@ -964,7 +964,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('ind.ps.saveCard')}
             </button>

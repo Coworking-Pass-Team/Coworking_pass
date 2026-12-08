@@ -128,9 +128,9 @@ export default async function Page() {
                 <T k="landing.heroBadge" />
               </span>
 
-              <h1 className="text-[42px] sm:text-6xl lg:text-[72px] leading-[1.04] text-soot text-balance">
+              <h1 className="text-[42px] sm:text-6xl lg:text-[72px] leading-[1.06] text-soot text-balance">
                 <T k="landing.heroLine1" /><br />
-                <span className="text-soot-light"><T k="landing.heroLine2" /></span>
+                <span className="text-accent"><T k="landing.heroLine2" /></span>
               </h1>
 
               <p className="text-soot-light text-base sm:text-lg leading-relaxed max-w-2xl text-pretty">
@@ -148,8 +148,8 @@ export default async function Page() {
                   fetchPriority="high"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-soot/45 pointer-events-none" />
-                <div className="absolute top-5 start-5 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/15 backdrop-blur-xl border border-white/25 text-white text-xs sm:text-[13px] font-medium">
-                  <MapPin size={14} />
+                <div className="absolute top-5 start-5 inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-soot/65 backdrop-blur-xl border border-white/25 text-white text-xs sm:text-[13px] font-medium">
+                  <MapPin size={14} className="text-brand-gold" />
                   <T k="landing.verifiedWorkspaces" />
                 </div>
               </div>

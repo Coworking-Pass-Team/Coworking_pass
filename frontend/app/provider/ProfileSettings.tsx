@@ -203,7 +203,7 @@ function ProviderProfileSettingsContent() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'profile'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -218,7 +218,7 @@ function ProviderProfileSettingsContent() {
             }}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               activeTab === 'settings'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -233,11 +233,11 @@ function ProviderProfileSettingsContent() {
           {/* Card 1: Provider Profile Header Card */}
           <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#E5ECE9] via-[#E2EBE5] to-[#D9E5E0] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
-                  backgroundImage: `radial-gradient(#2D3536 1px, transparent 1px)`,
+                  backgroundImage: `radial-gradient(#132B47 1px, transparent 1px)`,
                   backgroundSize: '16px 16px',
                 }}
               />
@@ -268,7 +268,7 @@ function ProviderProfileSettingsContent() {
                   </h2>
 
                   {/* Account Role Badge */}
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#DDE6DF] text-soot border border-soot/6">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6">
                     {t('prov.ps.spaceProviderAccount')}
                   </span>
 
@@ -314,7 +314,7 @@ function ProviderProfileSettingsContent() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('prov.ps.editProfile')}</span>
@@ -324,7 +324,7 @@ function ProviderProfileSettingsContent() {
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Business Name */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Building2 size={13} className="text-moss/80" />
                   {t('prov.ps.businessBrandName')}
@@ -335,7 +335,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Contact Manager Name */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <User size={13} className="text-moss/80" />
                   {t('prov.ps.authorizedRepresentative')}
@@ -346,7 +346,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('prov.ps.registeredEmailAddress')}
@@ -357,7 +357,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Phone Number */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('prov.ps.contactPhoneNumber')}
@@ -368,7 +368,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* CR Number */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {translateMessage('Commercial Registration (CR)')}
@@ -379,7 +379,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Location */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('prov.ps.operatingCity')}
@@ -390,7 +390,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Website */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Globe size={13} className="text-moss/80" />
                   {t('prov.ps.officialWebsiteUrl')}
@@ -401,7 +401,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Business Overview */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('prov.ps.businessDescriptionOperations')}
@@ -412,7 +412,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Partner Since */}
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('prov.ps.partnerNetworkMemberSince')}
@@ -436,7 +436,7 @@ function ProviderProfileSettingsContent() {
               <button
                 type="button"
                 onClick={() => navigate('provider-spaces')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <span>{t('prov.ps.manageSpaces')}</span>
                 <ArrowRight size={14} />
@@ -452,7 +452,7 @@ function ProviderProfileSettingsContent() {
                 {providerSpaces.map(space => (
                   <div
                     key={space.id}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F9F8F5] border border-soot/6 hover:border-soot/12 transition-all"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F6F8FA] border border-soot/6 hover:border-soot/12 transition-all"
                   >
                     <img
                       src={space.images[0] || 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=300'}
@@ -599,7 +599,7 @@ function ProviderProfileSettingsContent() {
       >
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar Section */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
             <div className="relative shrink-0">
               <UserAvatar
                 src={editAvatar}
@@ -630,7 +630,7 @@ function ProviderProfileSettingsContent() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 px-5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="h-10 px-5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <Upload size={14} className="shrink-0" />
                   <span>{t('prov.ps.uploadPhoto')}</span>
@@ -802,7 +802,7 @@ function ProviderProfileSettingsContent() {
             <button
               type="submit"
               disabled={isSaving}
-              className="flex-1 h-12 py-3 px-6 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] disabled:opacity-60 text-sm font-medium transition-all shadow-xs border border-soot/8 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="flex-1 h-12 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] disabled:opacity-60 text-sm font-medium transition-all shadow-xs border border-soot/8 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
             >
               {isSaving ? (
                 <span>{t('prov.ps.saving')}</span>

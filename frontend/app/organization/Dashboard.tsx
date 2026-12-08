@@ -117,7 +117,7 @@ export default function OrgDashboard() {
             <span className="text-xs font-semibold tracking-wider uppercase text-moss block">
               {t('dash.org.eyebrow')}
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2E8E4] border border-[#2D3536]/15 text-soot text-xs font-semibold shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0F5] border border-[#132B47]/15 text-soot text-xs font-semibold shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
               <span>{orgTierName}</span>
             </span>
@@ -132,13 +132,13 @@ export default function OrgDashboard() {
 
         {/* Corporate Shared Wallet Card */}
         <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-4 sm:p-5 shadow-xs flex items-center gap-4 group">
-          <div className="w-12 h-12 rounded-2xl bg-[#DDE6DF] border border-soot/10 flex items-center justify-center text-soot shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-2xl bg-[#E4F4F2] border border-soot/10 flex items-center justify-center text-soot shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
             <Wallet size={22} />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-semibold text-moss">{t('sharedWallet.title')}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-[#DDE6DF] text-soot border border-soot/10">
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-[#E4F4F2] text-soot border border-soot/10">
                 {t('dash.org.sharedPool')}
               </span>
             </div>
@@ -368,7 +368,7 @@ export default function OrgDashboard() {
                         e.stopPropagation();
                         setSelectedBookingForQr(b);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#2F6144] hover:bg-[#254F37] text-white text-[11px] font-semibold transition-all shadow-2xs cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#0D6D69] hover:bg-[#095652] text-white text-[11px] font-semibold transition-all shadow-2xs cursor-pointer"
                     >
                       <QrCode size={12} />
                       <span>{t('booking.qrPass')}</span>
@@ -581,7 +581,7 @@ export default function OrgDashboard() {
                       e.stopPropagation();
                       navigate('team-booking', { spaceId: space.id });
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#DDE6DF] hover:bg-[#D0DDD3] text-soot font-semibold text-xs transition-colors shadow-2xs border border-soot/10 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#E4F4F2] hover:bg-[#CBEAE5] text-soot font-semibold text-xs transition-colors shadow-2xs border border-soot/10 cursor-pointer"
                   >
                     {t('dash.org.bookForTeamBtn')}
                   </button>

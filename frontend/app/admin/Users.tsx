@@ -314,7 +314,7 @@ export default function UsersAdmin() {
           onClick={openAddModal}
           className="btn-primary"
         >
-          <Plus size={17} className="text-[#FAF8F5]/80" />
+          <Plus size={17} className="text-[#FFFFFF]/80" />
           <span>{t('admin.users.addUser')}</span>
         </button>
       </div>

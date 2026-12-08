@@ -24,11 +24,11 @@ export function WalletButton({ onClick, className = '' }: { onClick?: () => void
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-[#E2E8E4] hover:bg-[#DDE6DF] border border-[#2D3536]/15 text-soot text-xs font-semibold shadow-2xs transition-all cursor-pointer shrink-0 ${className}`}
+      className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-accent-soft/80 hover:bg-accent-soft border border-accent/20 text-soot text-xs font-semibold shadow-2xs transition-all cursor-pointer shrink-0 ${className}`}
       title={isOrg ? t('nav.corporateWallet') : t('nav.digitalWallet')}
       aria-label={t('nav.walletBalance', { amount: balance.toLocaleString() })}
     >
-      <Wallet size={14} className="text-moss shrink-0" />
+      <Wallet size={14} className="text-accent shrink-0" />
       <span className="font-bold text-soot flex items-center gap-0.5">
         <span className="text-[10px] text-moss/80 font-medium">{t('common.sar')}</span>
         <span>{balance.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
@@ -50,10 +50,10 @@ export function LoyaltyButton() {
     <button
       type="button"
       onClick={() => navigate('loyalty')}
-      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-[#E2E8E4] hover:bg-[#DDE6DF] border border-[#2D3536]/15 text-soot text-xs font-semibold shadow-2xs transition-all cursor-pointer shrink-0"
+      className="flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full bg-brand-gold-soft hover:bg-amber-100 border border-amber-300/60 text-soot text-xs font-semibold shadow-2xs transition-all cursor-pointer shrink-0"
       title={t('nav.loyaltyHub')}
     >
-      <Sparkles size={14} className="text-moss shrink-0" />
+      <Sparkles size={14} className="text-amber-600 shrink-0" />
       <span className="hidden xl:inline">{t('nav.pts', { points: points.toLocaleString() })}</span>
       <span className="xl:hidden">{points.toLocaleString()}</span>
     </button>
@@ -99,12 +99,12 @@ export function NotificationButton() {
 
       {isOpen && (
         <div className="absolute end-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-soot/10 z-[60] overflow-hidden divide-y divide-soot/5 animate-in fade-in-50 zoom-in-95 duration-100">
-          <div className="p-3.5 bg-moss text-[#FAF8F5] flex items-center justify-between shadow-2xs border-b border-white/10">
+          <div className="p-3.5 bg-moss text-[#FFFFFF] flex items-center justify-between shadow-2xs border-b border-white/10">
             <div className="flex items-center gap-2">
-              <Bell size={16} className="text-[#DDE6DF]" />
-              <span className="text-xs font-bold tracking-wide text-[#FAF8F5]">{t('nav.notifications')}</span>
+              <Bell size={16} className="text-[#E4F4F2]" />
+              <span className="text-xs font-bold tracking-wide text-[#FFFFFF]">{t('nav.notifications')}</span>
               {unreadNotificationsCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#DDE6DF] text-soot shadow-2xs">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E4F4F2] text-soot shadow-2xs">
                   {t('nav.unread', { count: unreadNotificationsCount })}
                 </span>
               )}
@@ -114,10 +114,10 @@ export function NotificationButton() {
                 <button
                   type="button"
                   onClick={markAllNotificationsRead}
-                  className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[#FAF8F5] transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-medium border border-white/20"
+                  className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[#FFFFFF] transition-colors cursor-pointer flex items-center gap-1.5 text-[11px] font-medium border border-white/20"
                   title={t('nav.markAllReadTitle')}
                 >
-                  <CheckCheck size={13} className="text-[#DDE6DF]" />
+                  <CheckCheck size={13} className="text-[#E4F4F2]" />
                   <span>{t('nav.markAllRead')}</span>
                 </button>
               )}
@@ -338,7 +338,7 @@ export default function Navbar() {
                   onClick={() => navigate(l.screen)}
                   className={`relative px-2 xl:px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 focus:outline-none cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/10 font-semibold'
+                      ? 'bg-accent-soft text-accent shadow-xs border border-accent/25 font-semibold'
                       : 'text-moss hover:text-soot hover:bg-soot/5 active:scale-98'
                   }`}
                 >
@@ -389,7 +389,7 @@ export default function Navbar() {
                   <div className="font-semibold text-soot text-sm">{currentUser.name}</div>
                   <div className="text-xs text-moss truncate mt-0.5">{currentUser.email}</div>
                   <div className="mt-2">
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-[#DDE6DF] text-soot border border-soot/6 shadow-2xs">
+                    <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-semibold bg-[#E4F4F2] text-soot border border-soot/6 shadow-2xs">
                       {getRoleLabel()}
                     </span>
                   </div>
@@ -469,7 +469,7 @@ export default function Navbar() {
               </button>
               <button
                 onClick={() => navigate('signup')}
-                className="px-4 xl:px-6 py-1.5 xl:py-2.5 rounded-full text-xs xl:text-sm font-medium bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] border border-soot/8 shadow-xs active:scale-98 transition-all duration-200 cursor-pointer whitespace-nowrap"
+                className="px-4 xl:px-6 py-1.5 xl:py-2.5 rounded-full text-xs xl:text-sm font-medium bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] border border-soot/8 shadow-xs active:scale-98 transition-all duration-200 cursor-pointer whitespace-nowrap"
               >
                 {t('nav.signUp')}
               </button>
@@ -515,7 +515,7 @@ export default function Navbar() {
                 <div className="text-sm font-semibold text-soot truncate">{currentUser.name}</div>
                 <div className="text-xs text-moss truncate">{currentUser.email}</div>
               </div>
-              <span className="inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-semibold bg-[#DDE6DF] text-soot border border-soot/6">
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full text-[10px] font-semibold bg-[#E4F4F2] text-soot border border-soot/6">
                 {getRoleLabel()}
               </span>
             </div>

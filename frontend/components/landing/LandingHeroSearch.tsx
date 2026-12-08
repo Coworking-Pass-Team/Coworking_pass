@@ -181,7 +181,7 @@ export default function LandingHeroSearch() {
 
         <button
           type="submit"
-          className="h-14 px-7 rounded-full bg-accent text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 shrink-0 shadow-glow hover:bg-emerald-800 active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
+          className="h-14 px-7 rounded-full bg-accent text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 shrink-0 shadow-glow hover:bg-eucalyptus-dark active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
         >
           <Search size={18} strokeWidth={2.2} />
           <span>{t('landing.findSpaces')}</span>

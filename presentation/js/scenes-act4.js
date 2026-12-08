@@ -3,28 +3,34 @@ Deck.slots.act4 = function (B) {
   [
     "رابط المنصة",
     [
-      [
-        "جرّب المنصة مباشرة",
-        "امسح الرمز لتصفّح مُتَّكَأ الآن",
-        ["Next.js · Prisma · Neon PostgreSQL", "استضافة سحابية Vercel", "توثيق API تفاعلي Swagger"],
-        1,
-        "Invite the audience and committee to scan the QR code and explore Muttaka live at coworking-pass-sa.vercel.app. The backend API and Swagger documentation are also live on Vercel backed by Neon PostgreSQL.",
-        "ندعوكم لمسح رمز QR الآن وتجربة منصة مُتَّكَأ مباشرة عبر الرابط coworking-pass-sa.vercel.app. تعمل المنصة حالياً على سحابة Vercel بقاعدة بيانات Neon PostgreSQL مع توثيق API تفاعلي."
-      ]
+      {
+        headline: "جرّب المنصة مباشرة",
+        accent: "امسح رمز QR لتصفّح مُتَّكَأ الآن من جوالك",
+        lead: "المنصة منشورة وتعمل بشكل حيّ حالياً، ويمكن للجميع استعراض المساحات والباقات وتجربة الواجهة مباشرة.",
+        points: [
+          ["تطبيق الويب والجوال الحيّ", "متاح مباشرة عبر coworking-pass-sa.vercel.app بتجربة سريعة ثنائية اللغة."],
+          ["بنية تقنية حديثة وآمنة", "مبنية بـ Next.js وTypeScript وPrisma ORM مع قاعدة بيانات Neon PostgreSQL على Vercel."],
+          ["توثيق API تفاعلي (Swagger)", "نقاط النهاية للخادم موثّقة ومختبرة ومتاحة للمراجعة عبر /api-doc."]
+        ],
+        form: 1,
+        en: "Invite everyone to scan the live QR code and explore Muttaka at coworking-pass-sa.vercel.app. Mention the modern full-stack architecture (Next.js, TypeScript, Prisma ORM, Neon PostgreSQL on Vercel) and live Swagger API documentation.",
+        ar: "ندعوكم لمسح رمز QR وتجربة منصة مُتَّكَأ مباشرة الآن عبر الرابط coworking-pass-sa.vercel.app. تعمل المنصة على بنية حديثة باستخدام Next.js وPrisma وNeon PostgreSQL مع توثيق API تفاعلي."
+      }
     ]
   ],
   [
     "الفريق",
     [
-      [
-        "فريق مشروع مُتَّكَأ",
-        "شكراً لكم · نرحب بأسئلتكم",
-        ["أنس سعيد الغامدي", "محمد القرشي", "عبدالله مالكي"],
-        8,
-        "Close with the engineering team — Anas Saeed Alghamdi, Mohammed Al-Qurashi, and Abdullah Malki — thanking Umm Al-Qura University, the College of Computer & Information Systems, and Wadi Makkah Company for Technology, and open the floor for questions.",
-        "ختاماً، يشكركم فريق مشروع مُتَّكَأ: أنس سعيد الغامدي، محمد القرشي، وعبدالله مالكي — جامعة أم القرى، كلية الحاسب الآلي ونظم المعلومات، بالتعاون مع شركة وادي مكة للتقنية. نرحب الآن بأسئلتكم وملاحظاتكم.",
-        "جامعة أم القرى · كلية الحاسب الآلي ونظم المعلومات · شركة وادي مكة للتقنية"
-      ]
+      {
+        headline: "فريق مشروع مُتَّكَأ",
+        accent: "شكراً لحسن استماعكم · نرحب بأسئلتكم",
+        lead: "نفخر بتطوير منصة مُتَّكَأ لتقديم تجربة عمل مرنة ومبتكرة تخدم الأفراد والشركات ومزودي المساحات في المملكة.",
+        chips: ["أنس سعيد الغامدي", "محمد القرشي", "عبدالله مالكي"],
+        submeta: "شركة وادي مكة للتقنية · Wadi Makkah Company for Technology",
+        form: 8,
+        en: "Close by introducing the team — Anas Saeed Alghamdi, Mohammed Al-Qurashi, and Abdullah Malki — representing Wadi Makkah Company for Technology, and open the floor for questions and discussion.",
+        ar: "ختاماً، يشكركم فريق مشروع مُتَّكَأ: أنس سعيد الغامدي، محمد القرشي، وعبدالله مالكي — شركة وادي مكة للتقنية. نسعد الآن بالإجابة عن جميع أسئلتكم وملاحظاتكم."
+      }
     ]
   ]
 ];

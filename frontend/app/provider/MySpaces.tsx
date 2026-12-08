@@ -505,7 +505,7 @@ function ProviderMySpacesContent() {
         </div>
 
         <button type="button" onClick={openAdd} className="btn-primary">
-          <Plus size={17} className="text-[#FAF8F5]/80" />
+          <Plus size={17} className="text-[#FFFFFF]/80" />
           <span>{t('mySpaces.addSpace')}</span>
         </button>
       </div>
@@ -769,7 +769,7 @@ function ProviderMySpacesContent() {
                             ? 'bg-red-500'
                             : (space.availableCapacity ?? 0) <= 5
                             ? 'bg-amber-500'
-                            : 'bg-[#40534C]'
+                            : 'bg-[#18456E]'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(0, occupancyRatio))}%` }}
                       />
@@ -1203,7 +1203,7 @@ function ProviderMySpacesContent() {
                     ? t('mySpaces.ratesGroup', { category: getSpaceCategory(form.type).toUpperCase() })
                     : t('mySpaces.ratesOffice')}
                 </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#E5ECE9] text-soot">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF3F5] text-soot">
                   {isHourlyAllowed(form.type)
                     ? t('mySpaces.ratesBadgeAll')
                     : t('mySpaces.ratesBadgeNoHourly')}

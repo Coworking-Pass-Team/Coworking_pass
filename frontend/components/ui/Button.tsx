@@ -23,9 +23,9 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variants = {
-    primary: 'bg-[#374142] text-[#FAF8F5] hover:bg-[#2D3536] border border-white/15 shadow-sm',
-    secondary: 'bg-transparent border border-soot/20 text-soot hover:bg-soot/8',
-    outline: 'border border-soot/20 bg-transparent text-soot hover:bg-soot/8',
+    primary: 'bg-soot text-white hover:bg-soot-light border border-white/15 shadow-sm',
+    secondary: 'bg-transparent border border-soot/20 text-soot hover:bg-accent-soft hover:border-accent/35',
+    outline: 'border border-soot/20 bg-transparent text-soot hover:bg-accent-soft hover:border-accent/35',
     ghost: 'text-soot hover:bg-soot/8 shadow-none border-transparent',
     danger: 'bg-red-600 text-white hover:bg-red-700 border border-red-500/20 shadow-xs',
   };

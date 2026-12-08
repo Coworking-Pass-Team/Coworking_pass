@@ -173,7 +173,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('profile')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'profile'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -185,7 +185,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('plans')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'plans'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -197,7 +197,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('subscriptions')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'subscriptions'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -209,7 +209,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('payments')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'payments'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -221,7 +221,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('payouts')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'payouts'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -233,7 +233,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('loyalty')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'loyalty'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -245,7 +245,7 @@ export default function AdminSettings() {
             onClick={() => setActiveTab('settings')}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
               activeTab === 'settings'
-                ? 'bg-[#DDE6DF] text-soot shadow-xs border border-soot/5 font-semibold'
+                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
                 : 'text-moss hover:text-soot'
             }`}
           >
@@ -411,11 +411,11 @@ export default function AdminSettings() {
           {/* Card 1: Main Admin Header Card */}
           <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
             {/* Decorative Header Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#E5ECE9] via-[#E2EBE5] to-[#D9E5E0] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
-                  backgroundImage: `radial-gradient(#2D3536 1px, transparent 1px)`,
+                  backgroundImage: `radial-gradient(#132B47 1px, transparent 1px)`,
                   backgroundSize: '16px 16px',
                 }}
               />
@@ -446,12 +446,12 @@ export default function AdminSettings() {
                   </h2>
 
                   {/* Super Admin Badge matching Org Badge styling */}
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#DDE6DF] text-soot border border-soot/6 shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#E4F4F2] text-soot border border-soot/6 shadow-2xs">
                     <Shield size={13} className="text-soot" />
                     <span>{t('admin.set.superAdminPortal')}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-medium bg-[#DDE6DF] text-soot border border-soot/6 shadow-2xs">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6 shadow-2xs">
                     <UserCheck size={12} className="text-soot" />
                     <span>{t('admin.set.fullPlatformPrivileges')}</span>
                   </span>
@@ -478,7 +478,7 @@ export default function AdminSettings() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('admin.set.editProfile')}</span>
@@ -487,7 +487,7 @@ export default function AdminSettings() {
 
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Shield size={13} className="text-moss/80" />
                   {t('admin.set.fullAdministratorName')}
@@ -497,7 +497,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('admin.set.adminEmailAddress')}
@@ -507,7 +507,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('admin.set.directPhoneContact')}
@@ -517,7 +517,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Key size={13} className="text-moss/80" />
                   {t('admin.set.accessLevel')}
@@ -527,7 +527,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F9F8F5] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('admin.set.systemProvisionDate')}

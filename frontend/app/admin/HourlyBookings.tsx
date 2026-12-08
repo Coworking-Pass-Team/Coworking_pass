@@ -390,7 +390,7 @@ export default function HourlyBookingsAdmin() {
       </div>
 
       {/* Filter and Search Toolbar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#FAFAF7] p-3.5 rounded-2xl border border-soot/10">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F8FAFC] p-3.5 rounded-2xl border border-soot/10">
         {/* Status Switcher */}
         <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto">
           {(
@@ -560,7 +560,7 @@ export default function HourlyBookingsAdmin() {
                   })()}
 
                   {/* User Section */}
-                  <div className="mt-3 p-3 rounded-2xl bg-[#FAFAF7] border border-soot/8 space-y-1">
+                  <div className="mt-3 p-3 rounded-2xl bg-[#F8FAFC] border border-soot/8 space-y-1">
                     <div className="flex items-center gap-2 text-soot text-xs font-semibold">
                       <div className="w-6 h-6 rounded-full bg-soot text-plaster flex items-center justify-center text-[10px] font-bold">
                         {(b.user?.name || 'U').slice(0, 1).toUpperCase()}

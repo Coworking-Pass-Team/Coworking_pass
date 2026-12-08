@@ -283,7 +283,7 @@ export default function LoyaltyProposalsAdmin() {
       {/* Proposals List */}
       {filteredRules.length === 0 ? (
         <div className="bg-white rounded-3xl border border-soot/10 p-12 text-center shadow-xs space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#DDE6DF] text-soot flex items-center justify-center mx-auto shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs">
             <Sparkles size={26} className="text-moss" />
           </div>
           <h3 className="text-lg font-serif-display text-soot">{t('loyaltyAdmin.none')}</h3>

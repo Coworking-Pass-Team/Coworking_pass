@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  /* Quiet luxury palette: warm canvas, zinc ink, emerald for high-intent actions */
-  --color-plaster: #F7F5F0;
-  --color-plaster-dark: #ECE8DF;
-  --color-plaster-surface: #FDFCFA;
-  --color-soot: #18181B;
-  --color-soot-light: #52525B;
-  --color-eucalyptus: #8FB5A0;
-  --color-eucalyptus-dark: #5E8F75;
-  --color-moss: #56615A;
-  --color-mist: #B3C9D6;
-  --color-mist-light: #E3EDF3;
-  --color-accent: #047857;
-  --color-accent-soft: #E7F3EE;
+  /* Muttaka Brand Identity Palette — derived directly from the architectural logo:
+     Deep Navy (#132B47 / #18456E), Signature Teal (#18867D / #0D6D69 / #309C8F),
+     Hospitality Gold (#F2B03F / #C0720E), and Crisp Alabaster Surfaces (#F6F8FA / #FFFFFF) */
+  --color-plaster: #F6F8FA;
+  --color-plaster-dark: #E6EEF3;
+  --color-plaster-surface: #FFFFFF;
+  --color-soot: #132B47;
+  --color-soot-light: #18456E;
+  --color-eucalyptus: #309C8F;
+  --color-eucalyptus-dark: #0D6D69;
+  --color-moss: #4E677E;
+  --color-mist: #C8D8E4;
+  --color-mist-light: #EEF4F8;
+  --color-accent: #18867D;
+  --color-accent-soft: #E4F4F2;
+  --color-brand-navy: #132B47;
+  --color-brand-teal: #18867D;
+  --color-brand-gold: #F2B03F;
+  --color-brand-gold-dark: #C0720E;
+  --color-brand-gold-soft: #FEF5E4;
+
+  /* Harmonize Tailwind emerald scale to Muttaka Logo Teal across all pages */
+  --color-emerald-50: #EDFAF8;
+  --color-emerald-100: #D6F3EF;
+  --color-emerald-200: #AEE6DF;
+  --color-emerald-300: #77D2C8;
+  --color-emerald-400: #3EB4A7;
+  --color-emerald-500: #1E998E;
+  --color-emerald-600: #18867D;
+  --color-emerald-700: #0D6D69;
+  --color-emerald-800: #0B5754;
+  --color-emerald-900: #094544;
+  --color-emerald-950: #052B2B;
+
+  /* Harmonize Tailwind amber scale to Muttaka Logo Gold across all pages */
+  --color-amber-50: #FFF9EC;
+  --color-amber-100: #FEF0D2;
+  --color-amber-200: #FCE0A5;
+  --color-amber-300: #F8CA6F;
+  --color-amber-400: #F2B03F;
+  --color-amber-500: #E59B23;
+  --color-amber-600: #C0720E;
+  --color-amber-700: #9C5A0B;
+  --color-amber-800: #7C470D;
+  --color-amber-900: #64390E;
+  --color-amber-950: #3A1F05;
 
   --font-display: var(--font-geist), 'Geist', system-ui, sans-serif;
   --font-sans: var(--font-geist), 'Geist', system-ui, sans-serif;
 
-  --shadow-ambient: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 32px -16px rgba(24, 24, 27, 0.16);
-  --shadow-float: 0 2px 6px rgba(24, 24, 27, 0.05), 0 30px 60px -28px rgba(24, 24, 27, 0.35);
-  --shadow-glow: 0 12px 30px -12px rgba(4, 120, 87, 0.55);
+  --shadow-ambient: 0 1px 2px rgba(19, 43, 71, 0.05), 0 12px 32px -16px rgba(19, 43, 71, 0.16);
+  --shadow-float: 0 2px 6px rgba(19, 43, 71, 0.06), 0 30px 60px -28px rgba(19, 43, 71, 0.30);
+  --shadow-glow: 0 12px 30px -12px rgba(24, 134, 125, 0.55);
 
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-reveal: reveal 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -40,9 +73,9 @@
   --bg-main: var(--color-plaster);
   --bg-card: var(--color-plaster-surface);
   --text-main: var(--color-soot);
-  --text-muted: var(--color-soot-light);
-  --border-subtle: rgba(228, 228, 231, 0.9);
-  --ring-focus: rgba(4, 120, 87, 0.25);
+  --text-muted: var(--color-moss);
+  --border-subtle: rgba(200, 216, 228, 0.85);
+  --ring-focus: rgba(24, 134, 125, 0.28);
 }
 
 html {
@@ -83,17 +116,17 @@ h2 .italic {
 
 /* Skeleton shimmer for loading content */
 .ui-skeleton {
-  background: linear-gradient(90deg, #ECEAE5 0%, #F6F5F2 40%, #ECEAE5 80%);
+  background: linear-gradient(90deg, #E6EEF3 0%, #F4F7FA 40%, #E6EEF3 80%);
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
 }
 
 /* Floating frosted-glass surface */
 .ui-glass {
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.86);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  border: 1px solid rgba(228, 228, 231, 0.7);
+  border: 1px solid rgba(200, 216, 228, 0.75);
   box-shadow: var(--shadow-float);
 }
 
@@ -104,7 +137,7 @@ h2 .italic {
   width: 100%;
   height: 6px;
   border-radius: 9999px;
-  background: #E4E4E7;
+  background: #D6E3EC;
   outline: none;
 }
 .ui-range::-webkit-slider-thumb {
@@ -113,16 +146,16 @@ h2 .italic {
   height: 22px;
   border-radius: 9999px;
   background: #FFFFFF;
-  border: 1px solid #D4D4D8;
-  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.18);
+  border: 2px solid #18867D;
+  box-shadow: 0 2px 8px rgba(19, 43, 71, 0.2);
 }
 .ui-range::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 9999px;
   background: #FFFFFF;
-  border: 1px solid #D4D4D8;
-  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.18);
+  border: 2px solid #18867D;
+  box-shadow: 0 2px 8px rgba(19, 43, 71, 0.2);
 }
 .ui-range:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 4px var(--ring-focus);
@@ -172,13 +205,17 @@ a:active,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-moss);
+  background: var(--color-mist);
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-moss);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-moss) var(--color-plaster);
+  scrollbar-color: var(--color-mist) var(--color-plaster);
 }
 
 /* Card Interactivity */
@@ -209,8 +246,8 @@ a:active,
 }
 
 .ui-input::placeholder {
-  color: var(--color-soot-light);
-  opacity: 0.7;
+  color: var(--color-moss);
+  opacity: 0.75;
 }
 
 .ui-input:focus,
@@ -220,9 +257,9 @@ a:active,
   box-shadow: 0 0 0 3px var(--ring-focus);
 }
 
-/* Global Button Design System Matching SpacesAdmin Design Tokens */
+/* Global Button Design System aligned with Muttaka Logo Navy & Teal */
 
-/* Primary Button: zinc ink pill with subtle ring & hover */
+/* Primary Button: brand deep navy pill */
 .btn-primary,
 .ui-btn-primary {
   display: inline-flex;
@@ -231,20 +268,20 @@ a:active,
   gap: 0.625rem;
   padding: 0.625rem 1.25rem;
   border-radius: 9999px;
-  background-color: #18181B;
-  color: #FAF8F5 !important;
+  background-color: #132B47;
+  color: #FFFFFF !important;
   font-size: 0.875rem;
   font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(19, 43, 71, 0.12);
   cursor: pointer !important;
   transition: all 200ms ease-in-out;
 }
 
 .btn-primary:hover,
 .ui-btn-primary:hover {
-  background-color: #27272A;
-  color: #FAF8F5 !important;
+  background-color: #18456E;
+  color: #FFFFFF !important;
 }
 
 .btn-primary:active,
@@ -252,7 +289,7 @@ a:active,
   transform: scale(0.98);
 }
 
-/* Secondary Button: border border-soot/20 text-soot */
+/* Secondary Button */
 .btn-secondary,
 .ui-btn-secondary {
   display: inline-flex;
@@ -265,14 +302,15 @@ a:active,
   color: var(--color-soot) !important;
   font-size: 0.875rem;
   font-weight: 600;
-  border: 1px solid rgba(212, 212, 216, 0.9);
+  border: 1px solid rgba(200, 216, 228, 0.95);
   cursor: pointer !important;
   transition: all 200ms ease-in-out;
 }
 
 .btn-secondary:hover,
 .ui-btn-secondary:hover {
-  background-color: rgba(24, 24, 27, 0.04);
+  background-color: rgba(24, 134, 125, 0.08);
+  border-color: rgba(24, 134, 125, 0.35);
   color: var(--color-soot) !important;
 }
 
@@ -281,7 +319,7 @@ a:active,
   transform: scale(0.98);
 }
 
-/* Danger Button: bg-red-600 text-white */
+/* Danger Button */
 .btn-danger,
 .ui-btn-danger {
   display: inline-flex;
@@ -289,7 +327,7 @@ a:active,
   justify-content: center;
   gap: 0.5rem;
   padding: 0.625rem 1.5rem;
-  border-radius: 0.75rem; /* rounded-xl */
+  border-radius: 0.75rem;
   background-color: #DC2626;
   color: #FFFFFF !important;
   font-size: 0.875rem;
@@ -324,7 +362,7 @@ a:active,
   gap: 0.25rem;
   padding-right: 0.5rem;
   margin-right: 0.5rem;
-  border-right: 1px solid rgba(45, 53, 54, 0.15);
+  border-right: 1px solid rgba(19, 43, 71, 0.15);
   cursor: pointer;
 }
 
@@ -349,8 +387,8 @@ a:active,
   margin-left: 0.25rem;
   width: 0.35rem;
   height: 0.35rem;
-  border-color: #697C70;
-  opacity: 0.8;
+  border-color: #4E677E;
+  opacity: 0.85;
 }
 
 .custom-phone-input .PhoneInputCountrySelect {
@@ -361,14 +399,14 @@ a:active,
   background: transparent;
   border: none;
   outline: none;
-  color: #2D3536;
+  color: #132B47;
   font-size: 0.875rem;
   width: 100%;
   font-family: inherit;
 }
 
 .custom-phone-input .PhoneInputInput::placeholder {
-  color: rgba(105, 124, 112, 0.5);
+  color: rgba(78, 103, 126, 0.55);
 }
 
 

@@ -181,7 +181,7 @@ export default function MyTickets() {
                   const fromMe = r.userId === currentUser?.id;
                   return (
                     <div key={r.id} className={`flex ${fromMe ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap break-words ${fromMe ? 'rounded-ee-md bg-soot text-plaster' : 'rounded-es-md bg-[#E5ECE9] text-soot'}`}>
+                      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap break-words ${fromMe ? 'rounded-ee-md bg-soot text-plaster' : 'rounded-es-md bg-[#EAF3F5] text-soot'}`}>
                         <div className={`text-[11px] font-semibold mb-1 ${fromMe ? 'text-plaster/70' : 'text-moss'}`}>
                           {fromMe ? t('tickets.you') : t('tickets.support')}
                           {r.createdAt && <span className="font-normal"> · {r.createdAt}</span>}

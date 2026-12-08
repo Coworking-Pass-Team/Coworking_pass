@@ -279,7 +279,7 @@ export default function BookingFlow() {
         width: 220,
         margin: 2,
         errorCorrectionLevel: 'H',
-        color: { dark: '#181C1B', light: '#FFFFFF' },
+        color: { dark: '#132B47', light: '#FFFFFF' },
       })
         .then((url: string) => setConfirmationQrDataUrl(url))
         .catch((err: any) => console.error('Error creating confirmation QR:', err));
@@ -617,7 +617,7 @@ export default function BookingFlow() {
             </div>
 
             {/* Entry QR Code Pass Card Matching Mockup */}
-            <div className="mt-6 pt-6 border-t border-soot/8 bg-[#FAF7F2] -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 rounded-b-3xl text-center space-y-3">
+            <div className="mt-6 pt-6 border-t border-soot/8 bg-[#F8FAFC] -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 rounded-b-3xl text-center space-y-3">
               <div>
                 <h3 className="text-base font-semibold text-soot font-serif-display">{t('qr.entryQr')}</h3>
                 <p className="text-xs text-moss mt-0.5">{t('bf.qrHint')}</p>
@@ -653,7 +653,7 @@ export default function BookingFlow() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={() => navigate('my-bookings')}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#DDE6DF] text-soot font-medium text-sm hover:bg-[#D0DDD3] transition-all shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('bf.viewMyBookings')}
             </button>
@@ -780,7 +780,7 @@ export default function BookingFlow() {
                   onClick={() => setPlan(p)}
                   className={`w-full p-4 sm:p-5 rounded-2xl border text-start transition-all flex items-center justify-between cursor-pointer ${
                     isSelected
-                      ? 'border-eucalyptus bg-[#E5ECE9]/60 shadow-sm'
+                      ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-sm'
                       : 'border-soot/8 bg-white hover:border-soot/20'
                   }`}
                 >
@@ -840,7 +840,7 @@ export default function BookingFlow() {
 
           {/* Multi-Month Duration Selector when Monthly is selected */}
           {plan === 'monthly' && (
-            <div className="p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8 space-y-4">
+            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -865,7 +865,7 @@ export default function BookingFlow() {
                       onClick={() => setDurationMonths(m)}
                       className={`py-3 px-1 rounded-xl text-center border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#DDE6DF] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
+                          ? 'bg-[#E4F4F2] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
                           : 'bg-white border-soot/10 text-moss hover:text-soot hover:border-soot/20'
                       }`}
                     >
@@ -882,7 +882,7 @@ export default function BookingFlow() {
 
           {/* Hourly Exact Time Range Selector for Halls, Theaters, and Hourly Plan */}
           {isHourly && (
-            <div className="p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8 space-y-4">
+            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -948,7 +948,7 @@ export default function BookingFlow() {
             <button
               type="button"
               onClick={next}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
             >
               <span>{planInfo.effectivePrice === 0 ? t('bf.continueSchedule') : t('bf.continueSchedulePrice', { currency: t('common.sar'), amount: planInfo.effectivePrice.toLocaleString() })}</span>
               <ChevronRight size={16} />
@@ -970,7 +970,7 @@ export default function BookingFlow() {
           <div className="space-y-6">
             {/* Daily Date Range Selector */}
             {plan === 'daily' && !isHourlySpace ? (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -1050,14 +1050,14 @@ export default function BookingFlow() {
                     setStartDate(e.target.value);
                     setDailyEndDate(e.target.value);
                   }}
-                  className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F9F8F5] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white font-medium cursor-pointer"
+                  className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F6F8FA] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white font-medium cursor-pointer"
                 />
               </div>
             )}
 
             {/* Time Controls for Halls and Theaters */}
             {(isHourlySpace || isHourly) && (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
@@ -1201,7 +1201,7 @@ export default function BookingFlow() {
 
             {/* Monthly Schedule Summary */}
             {plan === 'monthly' && (
-              <div className="p-4 rounded-2xl bg-[#F9F8F5] border border-soot/8 space-y-3">
+              <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold uppercase tracking-wider text-moss">
                     {t('bf.monthlyDuration')}
@@ -1282,7 +1282,7 @@ export default function BookingFlow() {
                 onChange={e => setNotes(e.target.value)}
                 placeholder={t('bf.notesPlaceholder')}
                 rows={3}
-                className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F9F8F5] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white resize-none"
+                className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F6F8FA] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white resize-none"
               />
             </div>
           </div>
@@ -1296,7 +1296,7 @@ export default function BookingFlow() {
             </button>
             <button
               onClick={next}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#DDE6DF] text-soot hover:bg-[#D0DDD3] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
             >
               <span>{totalPrice === 0 ? t('bf.reviewReservation') : t('bf.reviewBookingPrice')}</span>
               <ChevronRight size={16} />
@@ -1321,7 +1321,7 @@ export default function BookingFlow() {
 
           <div className="space-y-4">
             {/* Booking Details Summary */}
-            <div className="p-5 rounded-2xl bg-[#F9F8F5] border border-soot/8 divide-y divide-soot/6">
+            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 divide-y divide-soot/6">
               <Row label={t('bf.workspace')} value={st.name(space)} />
               <Row label={t('bf.location')} value={st.location(space)} />
               <Row label={t('bf.deskType')} value={st.typeLabel(deskType)} />
@@ -1343,7 +1343,7 @@ export default function BookingFlow() {
 
             {totalPrice === 0 ? (
               /* Subscription Plan Coverage Card */
-              <div className="p-5 rounded-2xl bg-[#E5ECE9]/60 border-2 border-eucalyptus/40 space-y-3.5">
+              <div className="p-5 rounded-2xl bg-[#EAF3F5]/60 border-2 border-eucalyptus/40 space-y-3.5">
                 <div className="flex items-center justify-between pb-2.5 border-b border-soot/8">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={18} className="text-emerald-700" />
@@ -1622,7 +1622,7 @@ export default function BookingFlow() {
             <button
               onClick={confirmBooking}
               disabled={loading}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#DDE6DF] text-soot font-medium text-sm hover:bg-[#D0DDD3] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <span>{t('bf.confirming')}</span>

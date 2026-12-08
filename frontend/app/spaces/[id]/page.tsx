@@ -305,9 +305,9 @@ function SpaceDetailsView() {
     occupancyPercentage: (space.totalCapacity ?? 0) > 0 ? Math.min(100, Math.max(0, (((space.totalCapacity ?? 0) - (space.availableCapacity ?? 0)) / (space.totalCapacity ?? 1)) * 100)) : 100,
     level: (space.totalCapacity ?? 0) === 0 || (space.availableCapacity ?? 0) === 0 ? 'Busy' : 'Moderate',
     badgeClass: 'bg-amber-100/90 text-amber-900 border-amber-200/90',
-    barColor: 'bg-[#D97706]',
-    textColor: 'text-[#D97706]',
-    trackColor: 'bg-[#E5EBE7]',
+    barColor: 'bg-[#C0720E]',
+    textColor: 'text-[#C0720E]',
+    trackColor: 'bg-[#EAF2F4]',
   };
 
 
@@ -497,8 +497,8 @@ function SpaceDetailsView() {
                   >
                     <Heart
                       size={17}
-                      fill={isFav ? '#697C70' : 'none'}
-                      stroke={isFav ? '#697C70' : '#2D3536'}
+                      fill={isFav ? '#4E677E' : 'none'}
+                      stroke={isFav ? '#4E677E' : '#132B47'}
                     />
                   </button>
                 )}
@@ -533,7 +533,7 @@ function SpaceDetailsView() {
                 {(space.reviewCount ?? 0) > 0 && (
                   <>
                     <div className="flex items-center gap-1.5 text-soot font-medium">
-                      <Star size={14} fill="#98AA9D" className="text-eucalyptus" />
+                      <Star size={14} fill="#648099" className="text-eucalyptus" />
                       <span>{space.rating}</span>
                       <span className="text-moss">{t('spaceDetails.reviews', { count: space.reviewCount ?? 0 })}</span>
                     </div>
@@ -596,20 +596,20 @@ function SpaceDetailsView() {
                 >
                   <div className="flex items-center gap-2.5 mb-2">
                     <div 
-                      style={{ backgroundColor: 'var(--eucalyptus, #98AA9D)' }}
+                      style={{ backgroundColor: 'var(--eucalyptus, #648099)' }}
                       className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-opacity-25"
                     >
-                      <item.icon size={15} style={{ color: 'var(--soot, #2D3536)' }} />
+                      <item.icon size={15} style={{ color: 'var(--soot, #132B47)' }} />
                     </div>
                     <span 
-                      style={{ color: 'var(--moss, #697C70)' }}
+                      style={{ color: 'var(--moss, #4E677E)' }}
                       className="text-[11px] font-semibold uppercase tracking-wider"
                     >
                       {item.label}
                     </span>
                   </div>
                   <div 
-                    style={{ color: 'var(--soot, #2D3536)' }}
+                    style={{ color: 'var(--soot, #132B47)' }}
                     className="text-xs sm:text-sm font-medium break-words"
                   >
                     {item.value}
@@ -666,7 +666,7 @@ function SpaceDetailsView() {
                     <label className="text-xs font-semibold uppercase tracking-wider text-moss whitespace-nowrap">
                       {t('spaceDetails.selectPlan')}
                     </label>
-                    <span className="text-[10px] font-semibold text-soot bg-[#E5ECE9] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    <span className="text-[10px] font-semibold text-soot bg-[#EAF3F5] px-2.5 py-0.5 rounded-full whitespace-nowrap">
                       {isHourlyAllowed(space) ? t('spaceDetails.hourlyDurationBooking') : t('spaceDetails.periodicPlans')}
                     </span>
                   </div>
