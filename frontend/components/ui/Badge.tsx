@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface BadgeProps {
-  variant?: 'eucalyptus' | 'soot' | 'mist' | 'success' | 'warning' | 'danger' | 'info';
+  variant?: 'eucalyptus' | 'soot' | 'gold' | 'mist' | 'success' | 'warning' | 'danger' | 'info';
   children: React.ReactNode;
   className?: string;
 }
@@ -12,8 +12,9 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const styles = {
-    eucalyptus: 'bg-emerald-100/90 text-emerald-900 border-emerald-200/90 backdrop-blur-md font-semibold shadow-2xs',
-    soot: 'bg-soot/10 text-soot border-soot/20 backdrop-blur-md font-semibold shadow-2xs',
+    eucalyptus: 'bg-accent-soft text-eucalyptus-dark border-eucalyptus/40 backdrop-blur-md font-semibold shadow-2xs',
+    gold: 'bg-brand-gold-soft text-brand-gold-dark border-brand-gold/60 backdrop-blur-md font-semibold shadow-2xs',
+    soot: 'bg-soot text-brand-gold border-soot backdrop-blur-md font-semibold shadow-2xs',
     mist: 'bg-mist-light/90 text-soot border-mist/50 backdrop-blur-md font-medium',
     success: 'bg-emerald-100/90 text-emerald-900 border-emerald-200/90 backdrop-blur-md font-semibold shadow-2xs',
     warning: 'bg-amber-100/90 text-amber-900 border-amber-200/90 backdrop-blur-md font-semibold shadow-2xs',

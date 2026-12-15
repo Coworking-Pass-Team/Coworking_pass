@@ -64,7 +64,7 @@ function AuthVisualBanner({
   const { t, translateMessage } = useI18n();
   return (
     <div className="hidden lg:block lg:w-1/2 p-4 lg:p-6 h-[100dvh]">
-      <div className="relative h-full w-full rounded-3xl overflow-hidden border border-soot/12 shadow-2xl bg-soot">
+      <div className="relative h-full w-full rounded-3xl overflow-hidden border border-eucalyptus/25 shadow-2xl bg-soot">
         <img
           src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&auto=format&fit=crop&q=80"
           alt={t('auth.interiorAlt')}
@@ -74,7 +74,7 @@ function AuthVisualBanner({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-soot/95 via-soot/40 to-transparent pointer-events-none" />
 
-        <div className="absolute bottom-6 start-6 end-6 bg-plaster-surface/95 backdrop-blur-md rounded-2xl p-5 border border-soot/12 shadow-xl">
+        <div className="absolute bottom-6 start-6 end-6 bg-plaster-surface/95 backdrop-blur-md rounded-2xl p-5 border border-eucalyptus/25 shadow-xl">
           <div className="flex items-center gap-2 text-moss text-xs font-bold uppercase tracking-wider mb-2">
             <CheckCircle2 size={15} className="text-eucalyptus shrink-0" />
             <span className="text-soot">{translateMessage(tag)}</span>
@@ -124,7 +124,7 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-plaster text-soot">
+    <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       {/* Left Form Column */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
         {/* Top Bar */}
@@ -133,7 +133,7 @@ export function LoginScreen() {
           <button
             type="button"
             onClick={() => navigate('landing')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{t('auth.backHome')}</span>
@@ -143,7 +143,7 @@ export function LoginScreen() {
         {/* Centered Form */}
         <div className="w-full max-w-md mx-auto my-auto py-8">
           <div className="mb-7">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soot/5 border border-soot/10 text-moss text-xs font-semibold mb-3.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft border border-eucalyptus/30 text-eucalyptus-dark text-xs font-semibold mb-3.5">
               <Sparkles size={13} className="text-eucalyptus shrink-0" />
               <span>{t('auth.memberPortal')}</span>
             </div>
@@ -223,7 +223,7 @@ export function LoginScreen() {
                   }}
                   placeholder="name@company.com"
                   className={`w-full px-12 py-3 rounded-xl bg-plaster-surface border ${
-                    fieldErrors.email ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-soot/15 focus-visible:ring-2 focus-visible:ring-eucalyptus'
+                    fieldErrors.email ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-eucalyptus/30 focus-visible:ring-2 focus-visible:ring-eucalyptus'
                   } text-soot placeholder:text-moss/50 text-sm shadow-xs transition-all`}
                 />
               </div>
@@ -258,7 +258,7 @@ export function LoginScreen() {
                   }}
                   placeholder="••••••••"
                   className={`w-full px-12 py-3 rounded-xl bg-plaster-surface border ${
-                    fieldErrors.password ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-soot/15 focus-visible:ring-2 focus-visible:ring-eucalyptus'
+                    fieldErrors.password ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-eucalyptus/30 focus-visible:ring-2 focus-visible:ring-eucalyptus'
                   } text-soot placeholder:text-moss/50 text-sm shadow-xs transition-all`}
                 />
                 <button
@@ -422,7 +422,7 @@ function CustomCountrySelect({
         type="button"
         disabled={disabled || readOnly}
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 pe-2.5 me-2.5 border-e border-soot/15 text-soot hover:text-soot-light transition-colors cursor-pointer select-none focus:outline-none shrink-0"
+        className="flex items-center gap-1.5 pe-2.5 me-2.5 border-e border-eucalyptus/30 text-soot hover:text-soot-light transition-colors cursor-pointer select-none focus:outline-none shrink-0"
         aria-expanded={isOpen}
         aria-label={t('auth.selectCountry')}
       >
@@ -441,7 +441,7 @@ function CustomCountrySelect({
 
       {isOpen && (
         <div
-          className="absolute start-0 top-full mt-2 w-72 sm:w-80 bg-plaster-surface rounded-2xl border border-soot/15 shadow-xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute start-0 top-full mt-2 w-72 sm:w-80 bg-plaster-surface rounded-2xl border border-eucalyptus/30 shadow-xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150"
           style={{ boxShadow: '0 12px 30px -4px rgba(45, 53, 54, 0.18)' }}
         >
           {/* Search Header */}
@@ -633,7 +633,7 @@ export function SignUpScreen() {
       }[role];
 
   return (
-    <div className="min-h-screen w-full flex bg-plaster text-soot">
+    <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       {/* Left Form Column */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-12 min-h-screen overflow-y-auto">
         {/* Top Header */}
@@ -642,7 +642,7 @@ export function SignUpScreen() {
           <button
             type="button"
             onClick={goBack}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{step === 1 ? t('nav.home') : translateMessage('Change Role')}</span>
@@ -665,8 +665,8 @@ export function SignUpScreen() {
           </div>
 
           <div className="flex items-center gap-2 mb-4">
-            <div className="h-1.5 flex-1 rounded-full bg-moss" />
-            <div className={`h-1.5 flex-1 rounded-full ${step === 2 ? 'bg-moss' : 'bg-soot/10'}`} />
+            <div className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-eucalyptus to-brand-gold" />
+            <div className={`h-1.5 flex-1 rounded-full ${step === 2 ? 'bg-gradient-to-r from-eucalyptus to-brand-gold' : 'bg-mist'}`} />
           </div>
 
           {step === 1 ? (
@@ -674,10 +674,10 @@ export function SignUpScreen() {
               <button
                 type="button"
                 onClick={() => handleSelectRoleAndNext('individual')}
-                className="w-full p-4 rounded-2xl border border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40 text-start transition-all duration-200 group shadow-xs hover:shadow-md cursor-pointer active:scale-[0.99]"
+                className="w-full p-4 rounded-2xl border border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50 text-start transition-all duration-200 group shadow-xs hover:shadow-ambient cursor-pointer active:scale-[0.99]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-eucalyptus/25 text-soot flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <UserIcon size={20} />
                   </div>
                   <div className="flex-1">
@@ -695,10 +695,10 @@ export function SignUpScreen() {
               <button
                 type="button"
                 onClick={() => handleSelectRoleAndNext('organization')}
-                className="w-full p-4 rounded-2xl border border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40 text-start transition-all duration-200 group shadow-xs hover:shadow-md cursor-pointer active:scale-[0.99]"
+                className="w-full p-4 rounded-2xl border border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50 text-start transition-all duration-200 group shadow-xs hover:shadow-ambient cursor-pointer active:scale-[0.99]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-soot text-plaster flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-soot text-brand-gold flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Building2 size={20} />
                   </div>
                   <div className="flex-1">
@@ -716,16 +716,16 @@ export function SignUpScreen() {
               <button
                 type="button"
                 onClick={() => handleSelectRoleAndNext('provider')}
-                className="w-full p-4 rounded-2xl border border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40 text-start transition-all duration-200 group shadow-xs hover:shadow-md cursor-pointer active:scale-[0.99]"
+                className="w-full p-4 rounded-2xl border border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50 text-start transition-all duration-200 group shadow-xs hover:shadow-ambient cursor-pointer active:scale-[0.99]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-mist-light text-soot flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-brand-gold text-soot flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Warehouse size={20} />
                   </div>
                   <div className="flex-1">
                     <div className="font-semibold text-soot text-sm sm:text-base flex items-center justify-between">
                       <span>{t('auth.roleProvider')}</span>
-                      <Badge variant="mist">PARTNER_ADMIN</Badge>
+                      <Badge variant="gold">PARTNER_ADMIN</Badge>
                     </div>
                     <p className="text-xs text-moss mt-1 leading-relaxed">
                       {t('auth.roleProviderDesc')}
@@ -739,10 +739,10 @@ export function SignUpScreen() {
               <button
                 type="button"
                 onClick={() => handleSelectOrgKind('admin')}
-                className="w-full p-4 rounded-2xl border border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40 text-start transition-all duration-200 group shadow-xs hover:shadow-md cursor-pointer active:scale-[0.99]"
+                className="w-full p-4 rounded-2xl border border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50 text-start transition-all duration-200 group shadow-xs hover:shadow-ambient cursor-pointer active:scale-[0.99]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-soot text-plaster flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-soot text-brand-gold flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Building2 size={20} />
                   </div>
                   <div className="flex-1">
@@ -758,10 +758,10 @@ export function SignUpScreen() {
               <button
                 type="button"
                 onClick={() => handleSelectOrgKind('employee')}
-                className="w-full p-4 rounded-2xl border border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40 text-start transition-all duration-200 group shadow-xs hover:shadow-md cursor-pointer active:scale-[0.99]"
+                className="w-full p-4 rounded-2xl border border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50 text-start transition-all duration-200 group shadow-xs hover:shadow-ambient cursor-pointer active:scale-[0.99]"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-eucalyptus/25 text-soot flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <Users size={20} />
                   </div>
                   <div className="flex-1">
@@ -794,7 +794,7 @@ export function SignUpScreen() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t('auth.namePlaceholder')}
                       className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-surface border ${
-                        errors.name ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-soot/15 focus-visible:ring-2 focus-visible:ring-eucalyptus'
+                        errors.name ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-eucalyptus/30 focus-visible:ring-2 focus-visible:ring-eucalyptus'
                       } text-soot placeholder:text-moss/50 text-sm shadow-xs transition-all`}
                     />
                   </div>
@@ -809,7 +809,7 @@ export function SignUpScreen() {
                     className={`relative z-20 w-full h-[42px] px-3 flex items-center rounded-xl bg-plaster-surface border transition-all ${
                       errors.phone
                         ? 'border-rose-500 ring-2 ring-rose-500/20'
-                        : 'border-soot/15 focus-within:ring-2 focus-within:ring-eucalyptus'
+                        : 'border-eucalyptus/30 focus-within:ring-2 focus-within:ring-eucalyptus'
                     } shadow-xs`}
                   >
                     <PhoneInput
@@ -856,7 +856,7 @@ export function SignUpScreen() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
                     className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-surface border ${
-                      errors.email ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-soot/15 focus-visible:ring-2 focus-visible:ring-eucalyptus'
+                      errors.email ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-eucalyptus/30 focus-visible:ring-2 focus-visible:ring-eucalyptus'
                     } text-soot placeholder:text-moss/50 text-sm shadow-xs transition-all`}
                   />
                 </div>
@@ -865,7 +865,7 @@ export function SignUpScreen() {
 
               {/* Company employee: names the company by the HR admin's email */}
               {isEmployee && (
-                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/12 space-y-2.5 shadow-xs">
+                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-2.5 shadow-xs">
                   <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
                     <span>{t('auth.employeeSection')}</span>
                     <Badge variant="eucalyptus">B2C</Badge>
@@ -885,7 +885,7 @@ export function SignUpScreen() {
                           if (errors.hrEmail) setErrors((prev) => { const n = { ...prev }; delete n.hrEmail; return n; });
                         }}
                         placeholder="hr@company.com"
-                        className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border ${errors.hrEmail ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-soot/15'} text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
+                        className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border ${errors.hrEmail ? 'border-rose-500 ring-2 ring-rose-500/20' : 'border-eucalyptus/30'} text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
                       />
                     </div>
                     {errors.hrEmail && <p className="text-rose-600 text-xs mt-0.5 font-medium">* {translateMessage(errors.hrEmail)}</p>}
@@ -896,7 +896,7 @@ export function SignUpScreen() {
 
               {/* Organization Fields */}
               {role === 'organization' && !isEmployee && (
-                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/12 space-y-3 shadow-xs">
+                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-3 shadow-xs">
                   <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
                     <span>{t('auth.companyDetails')}</span>
                     <Badge variant="soot">HR_ADMIN</Badge>
@@ -912,7 +912,7 @@ export function SignUpScreen() {
                         value={orgName}
                         onChange={(e) => setOrgName(e.target.value)}
                         placeholder={t('auth.companyPlaceholder')}
-                        className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                        className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                       />
                     </div>
                     {errors.orgName && <p className="text-red-500 text-xs mt-0.5 font-medium">{translateMessage(errors.orgName)}</p>}
@@ -930,7 +930,7 @@ export function SignUpScreen() {
                           value={orgSize}
                           onChange={(e) => setOrgSize(e.target.value)}
                           placeholder="15"
-                          className="w-full ps-8 pe-2 py-2 rounded-xl bg-plaster-dark/20 border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                          className="w-full ps-8 pe-2 py-2 rounded-xl bg-plaster-dark/20 border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                         />
                       </div>
                     </div>
@@ -945,7 +945,7 @@ export function SignUpScreen() {
                           value={industry}
                           onChange={(e) => setIndustry(e.target.value)}
                           placeholder={t('auth.industryPlaceholder')}
-                          className="w-full ps-8 pe-2 py-2 rounded-xl bg-plaster-dark/20 border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                          className="w-full ps-8 pe-2 py-2 rounded-xl bg-plaster-dark/20 border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                         />
                       </div>
                     </div>
@@ -955,10 +955,10 @@ export function SignUpScreen() {
 
               {/* Provider Fields */}
               {role === 'provider' && (
-                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/12 space-y-3 shadow-xs">
+                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-3 shadow-xs">
                   <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
                     <span>{t('auth.partnerInfo')}</span>
-                    <Badge variant="mist">PARTNER_ADMIN</Badge>
+                    <Badge variant="gold">PARTNER_ADMIN</Badge>
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-soot mb-1">{t('auth.brandName')}</label>
@@ -971,7 +971,7 @@ export function SignUpScreen() {
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         placeholder={t('auth.brandPlaceholder')}
-                        className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                        className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                       />
                     </div>
                     {errors.businessName && <p className="text-red-500 text-xs mt-0.5 font-medium">{translateMessage(errors.businessName)}</p>}
@@ -991,7 +991,7 @@ export function SignUpScreen() {
                         }}
                         maxLength={10}
                         placeholder="7xxxxxxxxx"
-                        className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border ${errors.crNumber ? 'border-red-500' : 'border-soot/15'} text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
+                        className={`w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-dark/20 border ${errors.crNumber ? 'border-red-500' : 'border-eucalyptus/30'} text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
                       />
                     </div>
                     {errors.crNumber && <p className="text-red-500 text-xs mt-0.5 font-medium">{translateMessage(errors.crNumber)}</p>}
@@ -1013,7 +1013,7 @@ export function SignUpScreen() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder={t('auth.minChars')}
-                      className="w-full ps-9 pe-9 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
+                      className="w-full ps-9 pe-9 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
                     />
                     <button
                       type="button"
@@ -1040,7 +1040,7 @@ export function SignUpScreen() {
                       value={confirm}
                       onChange={(e) => setConfirm(e.target.value)}
                       placeholder={t('auth.repeatPassword')}
-                      className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
+                      className="w-full ps-9 pe-3 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
                     />
                   </div>
                   {confirm && (
@@ -1195,14 +1195,14 @@ export function ChooseAccountType() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full flex bg-plaster text-soot">
+    <div className="min-h-[100dvh] w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-12 min-h-[100dvh] overflow-y-auto">
         <div className="flex items-center justify-between w-full max-w-lg mx-auto mb-4">
           <Logo onClick={() => navigate('landing')} />
           <button
             type="button"
             onClick={() => navigate('landing')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{t('nav.home')}</span>
@@ -1226,11 +1226,11 @@ export function ChooseAccountType() {
               className={`w-full p-4 rounded-2xl border text-start transition-all duration-200 cursor-pointer active:scale-[0.99] ${
                 selected === 'individual'
                   ? 'border-eucalyptus-dark bg-eucalyptus/25 shadow-sm'
-                  : 'border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40'
+                  : 'border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50'
               }`}
             >
               <div className="flex items-start gap-3.5">
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${selected === 'individual' ? 'bg-eucalyptus text-soot' : 'bg-soot/10 text-soot'}`}>
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${selected === 'individual' ? 'bg-accent text-white' : 'bg-soot/10 text-soot'}`}>
                   <UserIcon size={20} />
                 </div>
                 <div>
@@ -1248,7 +1248,7 @@ export function ChooseAccountType() {
               className={`w-full p-4 rounded-2xl border text-start transition-all duration-200 cursor-pointer active:scale-[0.99] ${
                 selected === 'organization'
                   ? 'border-soot bg-soot text-plaster shadow-sm'
-                  : 'border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40'
+                  : 'border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50'
               }`}
             >
               <div className="flex items-start gap-3.5">
@@ -1269,12 +1269,12 @@ export function ChooseAccountType() {
               onClick={() => setSelected('provider')}
               className={`w-full p-4 rounded-2xl border text-start transition-all duration-200 cursor-pointer active:scale-[0.99] ${
                 selected === 'provider'
-                  ? 'border-mist-dark bg-mist-light/70 shadow-sm'
-                  : 'border-soot/12 bg-plaster-surface hover:bg-plaster-dark/40'
+                  ? 'border-brand-gold bg-brand-gold-soft shadow-sm'
+                  : 'border-eucalyptus/25 bg-plaster-surface hover:border-eucalyptus hover:bg-accent-soft/50'
               }`}
             >
               <div className="flex items-start gap-3.5">
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${selected === 'provider' ? 'bg-mist text-soot' : 'bg-soot/10 text-soot'}`}>
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${selected === 'provider' ? 'bg-brand-gold text-soot' : 'bg-soot/10 text-soot'}`}>
                   <Warehouse size={20} />
                 </div>
                 <div>
@@ -1288,7 +1288,7 @@ export function ChooseAccountType() {
           </div>
 
           {selected === 'provider' && (
-            <div className="bg-plaster-dark/35 rounded-2xl border border-soot/12 p-4 mb-5 space-y-3">
+            <div className="bg-accent-soft/50 rounded-2xl border border-eucalyptus/25 p-4 mb-5 space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.businessName')}</label>
                 <input
@@ -1296,7 +1296,7 @@ export function ChooseAccountType() {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder={t('auth.brandPlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                 />
               </div>
               <div>
@@ -1310,7 +1310,7 @@ export function ChooseAccountType() {
                   }}
                   maxLength={10}
                   placeholder="7xxxxxxxxx"
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border ${crError ? 'border-red-500' : 'border-soot/15'} text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border ${crError ? 'border-red-500' : 'border-eucalyptus/30'} text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs`}
                 />
                 {crError && <p className="text-red-500 text-xs mt-1 font-medium">{crError}</p>}
               </div>
@@ -1318,7 +1318,7 @@ export function ChooseAccountType() {
           )}
 
           {selected === 'organization' && (
-            <div className="bg-plaster-dark/35 rounded-2xl border border-soot/12 p-4 mb-5 space-y-3">
+            <div className="bg-accent-soft/50 rounded-2xl border border-eucalyptus/25 p-4 mb-5 space-y-3">
               <div>
                 <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.orgName')}</label>
                 <input
@@ -1326,7 +1326,7 @@ export function ChooseAccountType() {
                   value={orgName}
                   onChange={(e) => setOrgName(e.target.value)}
                   placeholder={t('auth.orgPlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -1338,7 +1338,7 @@ export function ChooseAccountType() {
                     value={orgSize}
                     onChange={(e) => setOrgSize(e.target.value)}
                     placeholder="15"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                   />
                 </div>
                 <div>
@@ -1348,7 +1348,7 @@ export function ChooseAccountType() {
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
                     placeholder={t('auth.industryPlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/60 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs"
                   />
                 </div>
               </div>
@@ -1408,7 +1408,7 @@ export function ForgotPasswordScreen() {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-plaster text-soot">
+    <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       {/* Left Form Column */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
         {/* Top Header */}
@@ -1417,7 +1417,7 @@ export function ForgotPasswordScreen() {
           <button
             type="button"
             onClick={() => navigate('login')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{t('auth.backToSignIn')}</span>
@@ -1463,7 +1463,7 @@ export function ForgotPasswordScreen() {
                     if (error) setError('');
                   }}
                   placeholder="you@example.com"
-                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
+                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
                   required
                 />
               </div>
@@ -1672,7 +1672,7 @@ export function OtpVerificationScreen() {
 
   if (isPendingApproval) {
     return (
-      <div className="min-h-screen w-full flex bg-plaster text-soot">
+      <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
         {/* Left Form Column */}
         <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
           {/* Top Header */}
@@ -1681,7 +1681,7 @@ export function OtpVerificationScreen() {
             <button
               type="button"
               onClick={() => navigate('login')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
             >
               <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
               <span>{t('auth.signInButton')}</span>
@@ -1777,7 +1777,7 @@ export function OtpVerificationScreen() {
   }
 
   return (
-    <div className="min-h-screen w-full flex bg-plaster text-soot">
+    <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       {/* Left Form Column */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
         {/* Top Header */}
@@ -1786,7 +1786,7 @@ export function OtpVerificationScreen() {
           <button
             type="button"
             onClick={cancelOtp}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{isSignup ? translateMessage('Back to Sign Up') : isForgotPassword ? translateMessage('Back to Forgot Password') : translateMessage('Back to Sign In')}</span>
@@ -1851,7 +1851,7 @@ export function OtpVerificationScreen() {
                     className={`w-11 h-14 sm:w-13 sm:h-16 text-center text-xl sm:text-2xl font-bold font-mono rounded-2xl bg-plaster-surface border ${
                       digit
                         ? 'border-eucalyptus bg-white ring-2 ring-eucalyptus/20 text-soot'
-                        : 'border-soot/15 text-soot focus:border-eucalyptus focus:ring-2 focus:ring-eucalyptus'
+                        : 'border-eucalyptus/30 text-soot focus:border-eucalyptus focus:ring-2 focus:ring-eucalyptus'
                     } shadow-xs transition-all outline-none`}
                   />
                 ))}
@@ -1964,7 +1964,7 @@ export function ResetPasswordScreen() {
   const userEmail = pendingResetUser?.email || pendingResetUser?.username || translateMessage('your account');
 
   return (
-    <div className="min-h-screen w-full flex bg-plaster text-soot">
+    <div className="min-h-screen w-full flex bg-gradient-to-br from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot">
       {/* Left Form Column */}
       <div className="w-full lg:w-1/2 flex flex-col justify-between p-6 sm:p-10 lg:p-14 min-h-screen">
         {/* Top Header */}
@@ -1973,7 +1973,7 @@ export function ResetPasswordScreen() {
           <button
             type="button"
             onClick={() => navigate('login')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-soot/5 hover:bg-soot/10 border border-soot/10 text-xs font-semibold text-soot transition-all duration-200 cursor-pointer group"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent-soft hover:bg-accent-soft/60 border border-eucalyptus/30 text-xs font-semibold text-eucalyptus-dark transition-all duration-200 cursor-pointer group"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{t('auth.backToSignIn')}</span>
@@ -2019,7 +2019,7 @@ export function ResetPasswordScreen() {
                     if (error) setError('');
                   }}
                   placeholder={t('auth.atLeast6')}
-                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
+                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
                   required
                 />
                 <button
@@ -2051,7 +2051,7 @@ export function ResetPasswordScreen() {
                     if (error) setError('');
                   }}
                   placeholder={t('auth.repeatNewPassword')}
-                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-soot/15 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
+                  className="w-full px-12 py-3 rounded-xl bg-plaster-surface border border-eucalyptus/30 text-soot placeholder:text-moss/50 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all"
                   required
                 />
                 <button
