@@ -1452,7 +1452,7 @@ export default function SpacesAdmin() {
                   <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
-                        {translateMessage('Multi-Hour Duration Pricing (SAR)')}
+                        {translateMessage('Multi-Hour Duration Pricing (‎⃁)')}
                       </span>
                       <span className="text-[10px] text-moss">{t('mySpaces.hourlyCustom')}</span>
                     </div>
@@ -1487,7 +1487,7 @@ export default function SpacesAdmin() {
                 <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
-                      {translateMessage('Multi-Month Duration Pricing (SAR)')}
+                      {translateMessage('Multi-Month Duration Pricing (‎⃁)')}
                     </span>
                     <span className="text-[10px] text-moss">{t('mySpaces.monthlyCustom')}</span>
                   </div>

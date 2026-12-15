@@ -115,7 +115,7 @@ export default function ProviderLoyaltyProposals() {
       return;
     }
     if (!monetaryValue || monetaryValue <= 0) {
-      showToast('Please enter a valid monetary value (SAR)', 'error');
+      showToast('Please enter a valid monetary value (‎⃁)', 'error');
       return;
     }
 
@@ -331,7 +331,7 @@ export default function ProviderLoyaltyProposals() {
                   type: 'REDEMPTION' as LoyaltyRuleType,
                   points: 500,
                   money: 25,
-                  desc: 'Redeem 500 points for SAR 25 discount on any meeting room booking.',
+                  desc: 'Redeem 500 points for ‎⃁ 25 discount on any meeting room booking.',
                 },
                 {
                   name: 'Monthly Member Reward',
@@ -569,7 +569,7 @@ export default function ProviderLoyaltyProposals() {
 
             <div>
               <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                {ruleType === 'EARNING' ? 'Per Spend Amount (SAR) *' : 'Discount Given (SAR) *'}
+                {ruleType === 'EARNING' ? 'Per Spend Amount (‎⃁) *' : 'Discount Given (‎⃁) *'}
               </label>
               <input
                 type="number"
@@ -610,8 +610,8 @@ export default function ProviderLoyaltyProposals() {
               <div>
                 <span className="font-semibold text-soot">{t('prov.loy.mechanism')}</span>{' '}
                 {ruleType === 'EARNING'
-                  ? translateMessage(`Members receive +${pointsValue || 0} points for every SAR ${monetaryValue || 0} spent`)
-                  : translateMessage(`Members can redeem ${pointsValue || 0} points to receive an instant SAR ${monetaryValue || 0} discount`)}
+                  ? translateMessage(`Members receive +${pointsValue || 0} points for every ‎⃁ ${monetaryValue || 0} spent`)
+                  : translateMessage(`Members can redeem ${pointsValue || 0} points to receive an instant ‎⃁ ${monetaryValue || 0} discount`)}
               </div>
             </div>
           </div>

@@ -36,6 +36,7 @@ registerMessages({
   'Your account has been suspended. Please contact platform support.': 'تم تعليق حسابك. يرجى التواصل مع دعم المنصة.',
   'You have been logged out.': 'تم تسجيل خروجك.',
   'Your partner account is currently under review by platform administrators. You will receive an email once approved.': 'حساب الشريك الخاص بك قيد المراجعة من مسؤولي المنصة. ستصلك رسالة بريدية عند الموافقة.',
+  'Your partner account is currently under review by platform administrators. You will receive an email confirmation once approved.': 'حساب الشريك الخاص بك قيد المراجعة من مسؤولي المنصة. ستصلك رسالة بريدية عند الموافقة.',
   'Your partner registration request has been declined. Please contact support.': 'تم رفض طلب تسجيلك كشريك. يرجى التواصل مع الدعم.',
   'your registered contact': 'وسيلة التواصل المسجلة لديك',
   'your account': 'حسابك',
@@ -49,10 +50,10 @@ registerMessages({
   'Included in your Pass': 'مشمول في باقتك',
   'Covered by Plan': 'مغطى بالباقة',
 }, [
-  [/^SAR ([\d.,]+)$/, '$1 ر.س'],
-  [/^(\d+)h Free · SAR ([\d.,]+) to Pay$/, '$1 ساعة مجانية · $2 ر.س للدفع'],
-  [/^1 Day Included in Pass · SAR ([\d.,]+) to Pay$/, 'يوم واحد مشمول في الباقة · $1 ر.س للدفع'],
-  [/^(\d+) Seats? Included in Plan · SAR ([\d.,]+) to Pay$/, '$1 مقعد مشمول في الباقة · $2 ر.س للدفع'],
+  [/^‎⃁ ([\d.,]+)$/, '$1 ‎⃁'],
+  [/^(\d+)h Free · ‎⃁ ([\d.,]+) to Pay$/, '$1 ساعة مجانية · $2 ‎⃁ للدفع'],
+  [/^1 Day Included in Pass · ‎⃁ ([\d.,]+) to Pay$/, 'يوم واحد مشمول في الباقة · $1 ‎⃁ للدفع'],
+  [/^(\d+) Seats? Included in Plan · ‎⃁ ([\d.,]+) to Pay$/, '$1 مقعد مشمول في الباقة · $2 ‎⃁ للدفع'],
 ]);
 
 // ---------------------------------------------------------------- Location

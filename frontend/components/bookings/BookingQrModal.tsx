@@ -31,7 +31,7 @@ export default function BookingQrModal({
 
   // Total Price Display
   const totalPrice = booking ? getBookingPrice(booking, spaces) : 0;
-  const totalPriceDisplay = (hasActiveSubscription || totalPrice === 0) ? 'Covered by Pass' : `${totalPrice.toLocaleString()} SAR`;
+  const totalPriceDisplay = (hasActiveSubscription || totalPrice === 0) ? 'Covered by Pass' : `${totalPrice.toLocaleString()} ‎⃁`;
 
   const durationDays = booking?.durationDays || (booking?.plan === 'daily' && booking?.startDate && booking?.endDate ? calculateDailyDurationDays(booking.startDate, booking.endDate) : 1);
 

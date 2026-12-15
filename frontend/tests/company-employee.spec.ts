@@ -222,7 +222,7 @@ test.describe('Funds allocated by HR, spaces page shell and password reset', () 
     await page.waitForLoadState('networkidle').catch(() => undefined);
     const card = page.getByTestId('member-funds-card');
     await expect(card.getByRole('heading', { name: 'Company funds held by members' })).toBeVisible({ timeout: 20000 });
-    await expect(card).toContainText('Unspent: SAR');
+    await expect(card).toContainText('Unspent: \u200E\u20C1');
 
     await card.getByRole('button', { name: 'Monthly limit' }).first().click();
     await page.locator('#member-limit').fill('500');

@@ -4,7 +4,9 @@
     "switchToEnglish": "English",
     "switcherLabel": "Change language",
     "arabicShort": "AR",
-    "englishShort": "EN"
+    "englishShort": "EN",
+    "toggleToArabic": "Switch to Arabic",
+    "toggleToEnglish": "Switch to English"
   },
   "common": {
     "appName": "Muttaka",
@@ -19,7 +21,7 @@
     "back": "Back",
     "next": "Next",
     "search": "Search",
-    "sar": "SAR",
+    "sar": "‎⃁",
     "saveChanges": "Save Changes",
     "confirmDelete": "Confirm Delete",
     "upload": "Upload",
@@ -53,7 +55,8 @@
     },
     "done": "Done",
     "reset": "Reset",
-    "details": "Details"
+    "details": "Details",
+    "sarAmount": "{amount} Saudi riyals"
   },
   "nav": {
     "home": "Home",
@@ -89,7 +92,7 @@
     "roleIndividual": "Individual Member",
     "corporateWallet": "Corporate Shared Wallet",
     "digitalWallet": "Digital Wallet",
-    "walletBalance": "Wallet balance: SAR {amount}",
+    "walletBalance": "Wallet balance: ‎⃁ {amount}",
     "loyaltyHub": "Loyalty Rewards Hub",
     "pts": "{points} pts",
     "notifications": "Notifications",
@@ -173,8 +176,8 @@
     "amenityRequests": "My Amenity Requests & Status",
     "amenityApproval": "Custom amenities require Admin approval",
     "deleteWarning": "This workspace listing will be removed from the platform catalog.",
-    "multiHour": "Multi-Hour Duration Pricing (SAR)",
-    "multiMonth": "Multi-Month Duration Pricing (SAR)",
+    "multiHour": "Multi-Hour Duration Pricing (‎⃁)",
+    "multiMonth": "Multi-Month Duration Pricing (‎⃁)",
     "hourlyCustom": "Custom pricing for specific hourly durations",
     "monthlyCustom": "Custom pricing for specific monthly durations",
     "deleteListing": "Delete Workspace Listing",
@@ -417,7 +420,7 @@
     "includedInPass": "Included in Pass",
     "activeSubscription": "Active Subscription · Covered by your Pass",
     "coveredExtra": "{covered}h Covered by Pass · {extra}h Extra",
-    "passDiscount": "{percent}% Pass Discount · SAR {price}",
+    "passDiscount": "{percent}% Pass Discount · ‎⃁ {price}",
     "hourlyDurationBooking": "Hourly Duration Booking",
     "periodicPlans": "Daily • Monthly • Yearly",
     "plan": {
@@ -432,7 +435,7 @@
     "monthsShort": "{count} Mos",
     "dayCount": "{count} Day",
     "daysCount": "{count} Days",
-    "includedInPlanPay": "Included in your Plan · SAR 0 to Pay",
+    "includedInPlanPay": "Included in your Plan · ‎⃁ 0 to Pay",
     "saveAnnual": "Save {percent}% with annual commitment",
     "hourlyDurationTitle": "Select Hourly Booking Duration",
     "hoursDuration": "{count} Hour Duration",
@@ -584,30 +587,72 @@
       "triggerAction": "Explore FAQs",
       "title": "Frequently Asked Questions",
       "subtitle": "Everything you need to know about Coworking Pass, bookings, and corporate solutions.",
-      "items": [
+      "allCategories": "All",
+      "categoriesLabel": "Question categories",
+      "categories": [
         {
-          "q": "How does Coworking Pass work?",
-          "a": "Coworking Pass connects you to a verified network of top flexible workspaces, meeting rooms, and theaters across Saudi Arabia. You can either book spaces on-demand (hourly or daily) or subscribe to a Universal Pass for seamless, multi-city access with zero booking friction."
+          "id": "start",
+          "title": "Getting started",
+          "items": [
+            {
+              "q": "How does Coworking Pass work?",
+              "a": "Coworking Pass connects you to a verified network of top flexible workspaces, meeting rooms, and theaters across Saudi Arabia. You can either book spaces on-demand (hourly or daily) or subscribe to a Universal Pass for seamless, multi-city access with zero booking friction."
+            },
+            {
+              "q": "Can I book a meeting room or office without a monthly subscription?",
+              "a": "Yes! Direct pay-as-you-go booking is fully supported. You can select any private office, meeting room, or theater and pay directly per hour or day without being committed to a recurring plan."
+            },
+            {
+              "q": "Which cities and spaces are covered across the Kingdom?",
+              "a": "Our partner network covers key business hubs across Riyadh, Jeddah, Makkah, Madinah, Dammam, and Al Khobar, featuring private offices, high-tech meeting rooms, and event theaters."
+            }
+          ]
         },
         {
-          "q": "Can I book a meeting room or office without a monthly subscription?",
-          "a": "Yes! Direct pay-as-you-go booking is fully supported. You can select any private office, meeting room, or theater and pay directly per hour or day without being committed to a recurring plan."
+          "id": "bookings",
+          "title": "Bookings & check-in",
+          "items": [
+            {
+              "q": "How does check-in work when I arrive at a space?",
+              "a": "Every confirmed booking or active pass visit generates a dynamic QR pass in your account. Simply present the QR code at the reception upon arrival for instant check-in."
+            },
+            {
+              "q": "Can I cancel or reschedule my booking?",
+              "a": "Yes. Every booking includes one free reschedule (up to 6 hours before hourly sessions, or 24 hours before daily passes). Cancellations and refunds are credited back to your digital wallet instantly according to platform policy."
+            }
+          ]
         },
         {
-          "q": "Which cities and spaces are covered across the Kingdom?",
-          "a": "Our partner network covers key business hubs across Riyadh, Jeddah, Makkah, Madinah, Dammam, and Al Khobar, featuring premium desks, high-tech meeting rooms, and event theaters."
+          "id": "passes",
+          "title": "Passes & billing",
+          "items": [
+            {
+              "q": "What does my pass cover?",
+              "a": "Meeting rooms and theaters are covered by your monthly hours (8 on the Monthly Pass, 12 on the Yearly Pass), drawn from one balance shared between both. Extra hours are charged at the space's hourly rate. Private offices are always paid directly."
+            },
+            {
+              "q": "Can I cancel or upgrade my pass anytime?",
+              "a": "Yes. All daily and monthly passes can be cancelled or upgraded directly from your dashboard with zero penalty fees before the next billing cycle."
+            },
+            {
+              "q": "Are all listed prices inclusive of VAT?",
+              "a": "Yes. All listed prices include 15% Saudi VAT, and every payment is recorded in your wallet history."
+            }
+          ]
         },
         {
-          "q": "How does check-in work when I arrive at a space?",
-          "a": "Every confirmed booking or active pass visit generates a dynamic QR pass in your account. Simply present the QR code at the reception upon arrival for instant check-in."
-        },
-        {
-          "q": "How does the corporate solution work for companies and teams?",
-          "a": "Companies receive a dedicated HR Admin portal with a shared corporate wallet. HR managers can invite employees, allocate individual balances or seats, and receive unified ZATCA-compliant monthly VAT invoices."
-        },
-        {
-          "q": "Can I cancel or reschedule my booking?",
-          "a": "Yes. Every booking includes one free reschedule (up to 6 hours before hourly sessions, or 24 hours before daily passes). Cancellations and refunds are credited back to your digital wallet instantly according to platform policy."
+          "id": "teams",
+          "title": "Teams & companies",
+          "items": [
+            {
+              "q": "How does the corporate solution work for companies and teams?",
+              "a": "Companies receive a dedicated HR Admin portal with a shared corporate wallet. HR managers can invite employees, allocate individual balances or seats, and receive unified ZATCA-compliant monthly VAT invoices."
+            },
+            {
+              "q": "How does team allocation work for organizations?",
+              "a": "HR Admins receive a centralized management console to assign passes, invite team members, configure branch permissions, and monitor utilization in real time."
+            }
+          ]
         }
       ]
     },
@@ -873,12 +918,12 @@
   "wallet": {
     "transactionsCount": "{count} transaction",
     "transactionsCountMany": "{count} transactions",
-    "availablePlaceholder": "Available: SAR {amount}",
-    "quickAmount": "+SAR {amount}",
+    "availablePlaceholder": "Available: ‎⃁ {amount}",
+    "quickAmount": "+‎⃁ {amount}",
     "descTopUp": "Wallet Top-up",
     "descRefund": "Booking Refund",
     "descWithdrawal": "Withdrawal",
-    "amountLabel": "Amount (SAR)",
+    "amountLabel": "Amount (‎⃁)",
     "quickSelect": "Quick Select",
     "title": "Digital Wallet",
     "subtitle": "Manage your balance, refunds & transactions",
@@ -901,13 +946,13 @@
     "notesWithdraw": "Bank account transfer..."
   },
   "sharedWallet": {
-    "depositSuccess": "Successfully deposited SAR {amount}",
+    "depositSuccess": "Successfully deposited ‎⃁ {amount}",
     "title": "Corporate Shared Wallet",
     "pool": "B2B Pool",
     "subtitle": "Shared corporate funds available for verified team bookings",
     "topUp": "Top Up Company Balance",
-    "quickAmount": "Quick Amount (SAR)",
-    "depositAmount": "Deposit Amount (SAR) *",
+    "quickAmount": "Quick Amount (‎⃁)",
+    "depositAmount": "Deposit Amount (‎⃁) *",
     "enrolled": "Enrolled Members",
     "allocated": "Allocated Credits",
     "howTitle": "How Corporate Shared Wallet Works:",
@@ -1127,7 +1172,7 @@
     "viewDetails": "View Details",
     "cancelReservation": "Cancel Reservation",
     "hourlyCancelled": "Hourly booking cancelled successfully",
-    "hourlyRefunded": "Booking cancelled. SAR {amount} was refunded to your wallet.",
+    "hourlyRefunded": "Booking cancelled. ‎⃁ {amount} was refunded to your wallet.",
     "hourlyCancelBlocked": "This booking can no longer be cancelled for a refund.",
     "hourlyCancelledNoRefund": "Booking cancelled. It was too close to the start time to be refunded.",
     "passDirect": "Pass & Direct Bookings",
@@ -1271,7 +1316,7 @@
     "priceBreakdown": "Price Breakdown & Payment Receipt",
     "totalPayable": "Total Payable Amount",
     "instantConfirm": "Instant confirmation & access",
-    "zeroToPay": "SAR 0 to Pay",
+    "zeroToPay": "‎⃁ 0 to Pay",
     "confirming": "Confirming Reservation...",
     "scheduleSeats": "Schedule & Seats",
     "hourlyBooking": "Hourly Booking",
@@ -1358,7 +1403,7 @@
     "assignAll": "Assign all {count} team members at once",
     "sessionWithinHours": "Session within workspace operating hours: {hours}",
     "corporatePlan": "Corporate Plan",
-    "includedInPlanSar0": "Included in Pass · SAR 0 to Pay",
+    "includedInPlanSar0": "Included in Pass · ‎⃁ 0 to Pay",
     "perSeat": "{currency} {amount}/seat",
     "includedInCorporate": "Included in Corporate Plan",
     "seatsTimes": "{seats} seats × {currency} {amount} ({currency} {rate}/day × {days} {unit})",
@@ -1372,7 +1417,7 @@
     "useWalletTeam": "Use Wallet ({currency} {amount})",
     "sharedApplied": "Corporate Shared Wallet Applied",
     "paidWithWallet": "Paid with Wallet",
-    "addToCartIncluded": "Add to Cart (Included · SAR 0)",
+    "addToCartIncluded": "Add to Cart (Included · ‎⃁ 0)",
     "reservedToast": "Team workspace reserved! Earned {earned} points",
     "reservedToastRedeemed": "Team workspace reserved! Earned {earned} points and redeemed {redeemed} points.",
     "reservedToastPlain": "Team workspace reserved! Earned {earned} points.",
@@ -1415,7 +1460,7 @@
     "confirming": "Confirming...",
     "confirmedTitle": "Team booking confirmed!",
     "coveredCorporate": "Covered by Corporate Subscription Pass",
-    "includedPaid0": "Included in your Plan · SAR 0 Paid",
+    "includedPaid0": "Included in your Plan · ‎⃁ 0 Paid",
     "corporateSubscription": "Corporate Subscription",
     "activeCorporatePass": "Active Corporate Pass",
     "assignMembers": "Assign Team Members",
@@ -1534,7 +1579,57 @@
       "requirements": "Requirements"
     },
     "orgPlansBadge": "Organization & Enterprise Pass Plans",
-    "companyMemberNotice": "Your account belongs to the {company} team, so passes are arranged by your company's HR admin. You can still book workspaces and pay for them yourself."
+    "companyMemberNotice": "Your account belongs to the {company} team, so passes are arranged by your company's HR admin. You can still book workspaces and pay for them yourself.",
+    "card": {
+      "showDetails": "More details",
+      "hideDetails": "Hide details",
+      "moreIncluded": "Also included"
+    },
+    "compare": {
+      "title": "Compare packages",
+      "subtitle": "See what each package includes, and how priority and quotas differ.",
+      "scrollHint": "Swipe sideways to see every package",
+      "feature": "Feature",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "fairUse": "* Fair use: up to 5 meeting room or theater bookings per member each week.",
+      "rows": {
+        "price": "Price",
+        "bestFor": "Best for",
+        "network": "Network access across Saudi Arabia",
+        "sharedHours": "Meeting room & theater hours (one shared balance)",
+        "privateOffices": "Private offices included in the pass",
+        "priority": "Booking priority",
+        "guestPasses": "Guest passes",
+        "directory": "Community directory",
+        "phoneBooths": "Phone booths access",
+        "locker": "Personal storage locker",
+        "businessAddress": "Registered business address",
+        "annualSavings": "Two months free vs monthly billing",
+        "members": "Team size",
+        "hrDashboard": "Central HR admin dashboard",
+        "companyWallet": "Bookings paid from the company wallet",
+        "accountManager": "Dedicated account manager",
+        "customBilling": "Custom corporate billing terms",
+        "multiCity": "Multi-city onboarding & badge access",
+        "sla": "On-site technical support SLA"
+      },
+      "values": {
+        "standard": "Standard",
+        "priority": "Priority",
+        "hoursPerMonth": "{hours} / month",
+        "perMonth": "{count} / month",
+        "unlimited": "Unlimited*",
+        "bestFor": {
+          "day": "Occasional visits & day trips",
+          "monthly": "Remote professionals & founders",
+          "yearly": "Executives who want storage & a business address",
+          "team": "Agile teams",
+          "business": "Regional enterprises & branches"
+        }
+      }
+    },
+    "confirmPayLabel": "Confirm & Pay"
   },
   "cart": {
     "title": "Shopping Cart",
@@ -1569,9 +1664,9 @@
     "availableBalance": "Available Balance:",
     "usePoints": "Use {count} points",
     "coveredActive": "Covered by Active Subscription Pass",
-    "zeroToPayPlan": "SAR 0 to Pay (Covered by Plan)",
+    "zeroToPayPlan": "‎⃁ 0 to Pay (Covered by Plan)",
     "confirmCovered": "Confirm Reservations (Covered by Pass)",
-    "confirmIncluded": "Confirm Reservations (Included in Pass · SAR 0 to Pay)",
+    "confirmIncluded": "Confirm Reservations (Included in Pass · ‎⃁ 0 to Pay)",
     "confirmPay": "Confirm Dates & Pay {currency} {amount}",
     "clear": "Clear",
     "empty": "Your cart is empty",
@@ -1620,7 +1715,7 @@
       "desksPricing": "Private offices are paid directly and support standard pricing (Daily, Monthly, Yearly).",
       "pkgName": "Package name",
       "hours": "Hours",
-      "priceSar": "Price SAR",
+      "priceSar": "Price ‎⃁",
       "add": "Add",
       "photos": "Workspace Photos & Images",
       "uploadPhoto": "Upload Photo",
@@ -1872,7 +1967,7 @@
       "planName": "Plan Name",
       "audienceType": "Audience Type",
       "totalAllowedVisits": "Total Allowed Visits",
-      "priceSar": "Price (SAR)",
+      "priceSar": "Price (‎⃁)",
       "id": "ID:"
     },
     "sub": {
@@ -2102,7 +2197,7 @@
     "detailsTitle": "Complete Proposal Details",
     "confirmApproval": "Confirm Proposal Approval",
     "rejectTitle": "Reject Loyalty Points Proposal",
-    "rejectPlaceholder": "e.g. The proposed points exchange value of 500 pts = SAR 100 exceeds our platform cap. Please adjust to 500 pts = SAR 25 and resubmit...",
+    "rejectPlaceholder": "e.g. The proposed points exchange value of 500 pts = ‎⃁ 100 exceeds our platform cap. Please adjust to 500 pts = ‎⃁ 25 and resubmit...",
     "pts": "pts"
   },
   "reports": {
@@ -2133,7 +2228,7 @@
     "currentTotals": "Current totals",
     "topSpaces": "Top performing spaces",
     "occupancy": "Occupancy",
-    "revenueByCity": "Net revenue by city (SAR)",
+    "revenueByCity": "Net revenue by city (‎⃁)",
     "spaceOccupancy": "Space occupancy (%)",
     "netRevenue": "Net revenue",
     "totalBookings": "Total bookings",
@@ -2317,7 +2412,7 @@
       "title": "Team Bookings",
       "cancelTitle": "Cancel Team Reservation",
       "confirmQ": "Are you sure you want to cancel the team reservation for",
-      "eligibleFull": "Eligible for Full Corporate Refund (SAR {amount})",
+      "eligibleFull": "Eligible for Full Corporate Refund (‎⃁ {amount})",
       "eligibleBody": "Cancelled at least {hours} hours in advance as per Corporate Legal Terms.",
       "nonRefBody": "Per Corporate Legal Terms (Section 5), cancellations within {hours} hours of start time are non-refundable. Reserved seats will still be released.",
       "new": "New booking",
@@ -2450,10 +2545,10 @@
       "city": "City",
       "fullStreetAddress": "Full Street Address",
       "totalCapacitySeats": "Total Capacity (Seats)",
-      "dailyRateSar": "Daily Rate (SAR)",
-      "monthlyRateSar": "Monthly Rate (SAR)",
-      "yearlyRateSar": "Yearly Rate (SAR)",
-      "internalReservationCostOrBilling": "Internal reservation cost or billing allocation rates (SAR).",
+      "dailyRateSar": "Daily Rate (‎⃁)",
+      "monthlyRateSar": "Monthly Rate (‎⃁)",
+      "yearlyRateSar": "Yearly Rate (‎⃁)",
+      "internalReservationCostOrBilling": "Internal reservation cost or billing allocation rates (‎⃁).",
       "eGSaudiTechInnovation": "e.g., Saudi Tech Innovation Hub - Olaya Suite A",
       "describeThisCorporateWorkspaceTarget": "Describe this corporate workspace, target team capacity, and usage guidelines...",
       "eGAlOlayaKafd": "e.g., Al Olaya, KAFD, or Al Malqa",
@@ -2631,9 +2726,9 @@
     "t3card4": ".",
     "t4Title": "4. Loyalty Points Program Economics",
     "t4earn": "Earning Rate",
-    "t4earnBody": "Earn 10 base points for every 100 SAR spent on pass reservations.",
+    "t4earnBody": "Earn 10 base points for every 100 ‎⃁ spent on pass reservations.",
     "t4redeem": "Redemption Value",
-    "t4redeemBody": "Every 100 points equals a 25 SAR cash discount at checkout.",
+    "t4redeemBody": "Every 100 points equals a 25 ‎⃁ cash discount at checkout.",
     "t5Title": "5. Code of Conduct & Guest Policy",
     "t5Body": "Private office reservations are strictly individual and non-transferable. Visitors to meeting rooms and private offices must adhere to max capacity limits and register at partner receptions upon arrival.",
     "p0Title": "Saudi Arabia PDPL Data Protection Compliance",
@@ -2660,13 +2755,13 @@
     "earnBody1": "Earn",
     "earnPoints": "10 points",
     "earnBody2": "for every",
-    "earnSar": "SAR 100",
+    "earnSar": "‎⃁ 100",
     "earnBody3": "spent on desk & workspace bookings across Saudi Arabia.",
     "bonusBody1": "Book featured partner locations marked with",
     "bonusStrong": "2× Points Bonus",
     "bonusBody2": "to double your earnings on every reservation.",
     "redeemBody1": "Toggle your points balance during checkout to receive",
-    "redeemStrong": "SAR 25 discount",
+    "redeemStrong": "‎⃁ 25 discount",
     "redeemBody2": "for every 100 points redeemed.",
     "cashback": "Instant Cashback Value",
     "bonusPoints": "Bonus Points",
@@ -2792,10 +2887,10 @@
     "addRoom": "+ Add Room / Section",
     "empty": "No rooms added. The hub is booked as a single space using the capacity and rates below.",
     "kind": "Type",
-    "hourlyRate": "Hourly rate (SAR)",
-    "dailyRate": "Daily rate (SAR)",
-    "monthlyRate": "Monthly rate (SAR)",
-    "yearlyRate": "Yearly rate (SAR)",
+    "hourlyRate": "Hourly rate (‎⃁)",
+    "dailyRate": "Daily rate (‎⃁)",
+    "monthlyRate": "Monthly rate (‎⃁)",
+    "yearlyRate": "Yearly rate (‎⃁)",
     "hubRate": "Hub default",
     "selectRoom": "Select room / section",
     "nameEn": "Name (English)",

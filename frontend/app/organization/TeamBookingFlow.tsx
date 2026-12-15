@@ -543,7 +543,7 @@ export default function TeamBooking() {
               {!hasActiveSubscription && pointsDiscount > 0 && (
                 <div className="flex justify-between">
                   <span className="text-moss text-xs">{t('tb.pointsRedeemed')}</span>
-                  <span className="text-emerald-700 font-semibold text-xs">{translateMessage(`-${maxRedeemablePoints} pts (SAR ${pointsDiscount})`)}</span>
+                  <span className="text-emerald-700 font-semibold text-xs">{translateMessage(`-${maxRedeemablePoints} pts (‎⃁ ${pointsDiscount})`)}</span>
                 </div>
               )}
               {!hasActiveSubscription && earnedPoints > 0 && (
@@ -1352,7 +1352,7 @@ export default function TeamBooking() {
                       <div>
                         <div className="text-sm font-semibold text-soot">{t('tb.loyaltyRewards')}</div>
                         <div className="text-xs text-moss mt-0.5">
-                          {translateMessage('You have')} <strong className="text-soot">{availablePoints}</strong> {translateMessage('points. (100 pts = SAR 25 discount)')}
+                          {translateMessage('You have')} <strong className="text-soot">{availablePoints}</strong> {translateMessage('points. (100 pts = ‎⃁ 25 discount)')}
                         </div>
                       </div>
                     </div>
@@ -1445,7 +1445,7 @@ export default function TeamBooking() {
                   {pointsDiscount > 0 && (
                     <div className="flex justify-between text-xs sm:text-sm">
                       <span className="text-moss">{translateMessage(`Loyalty Points Discount (${maxRedeemablePoints} pts)`)}</span>
-                      <span className="text-emerald-700 font-semibold">-SAR {pointsDiscount.toLocaleString()}</span>
+                      <span className="text-emerald-700 font-semibold">-‎⃁ {pointsDiscount.toLocaleString()}</span>
                     </div>
                   )}
                   {walletDeduction > 0 && (
@@ -1553,12 +1553,12 @@ export default function TeamBooking() {
               ) : finalPayablePrice === 0 ? (
                 <>
                   <Check size={15} className="text-moss" />
-                  <span>{translateMessage('Confirm Reservation (Included in your Plan · SAR 0 to Pay)')}</span>
+                  <span>{translateMessage('Confirm Reservation (Included in your Plan · ‎⃁ 0 to Pay)')}</span>
                 </>
               ) : (
                 <>
                   <CreditCard size={15} />
-                  <span>{translateMessage(`Confirm Reservation (SAR ${finalPayablePrice.toLocaleString()})`)}</span>
+                  <span>{translateMessage(`Confirm Reservation (‎⃁ ${finalPayablePrice.toLocaleString()})`)}</span>
                 </>
               )}
             </button>

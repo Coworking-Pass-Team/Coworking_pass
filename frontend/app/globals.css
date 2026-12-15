@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Saudi Riyal symbol (U+20C1): a one-glyph font built from the team's artwork, so every price shows the symbol */
+@font-face {
+  font-family: 'SaudiRiyalSymbol';
+  src: url('/fonts/sar-symbol.woff2') format('woff2');
+  unicode-range: U+20C1;
+  font-display: block;
+}
+
 @theme {
   /* Muttaka Brand Identity Palette — derived directly from the architectural logo:
      Deep Navy (#132B47 / #18456E), Signature Teal (#18867D / #0D6D69 / #309C8F),
@@ -48,8 +56,8 @@
   --color-amber-900: #64390E;
   --color-amber-950: #3A1F05;
 
-  --font-display: var(--font-geist), 'Geist', system-ui, sans-serif;
-  --font-sans: var(--font-geist), 'Geist', system-ui, sans-serif;
+  --font-display: 'SaudiRiyalSymbol', var(--font-geist), 'Geist', system-ui, sans-serif;
+  --font-sans: 'SaudiRiyalSymbol', var(--font-geist), 'Geist', system-ui, sans-serif;
 
   --shadow-ambient: 0 1px 2px rgba(19, 43, 71, 0.05), 0 12px 32px -16px rgba(19, 43, 71, 0.16);
   --shadow-float: 0 2px 6px rgba(19, 43, 71, 0.06), 0 30px 60px -28px rgba(19, 43, 71, 0.30);
@@ -418,7 +426,7 @@ html[dir="rtl"] button,
 html[dir="rtl"] input,
 html[dir="rtl"] select,
 html[dir="rtl"] textarea {
-  font-family: var(--font-arabic), system-ui, sans-serif;
+  font-family: 'SaudiRiyalSymbol', var(--font-arabic), system-ui, sans-serif;
 }
 
 /* The Latin serif display font has no Arabic glyphs */
@@ -427,7 +435,7 @@ html[dir="rtl"] h2,
 html[dir="rtl"] h3,
 html[dir="rtl"] .font-serif-display,
 html[dir="rtl"] .font-display {
-  font-family: var(--font-arabic), system-ui, sans-serif;
+  font-family: 'SaudiRiyalSymbol', var(--font-arabic), system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0;
 }

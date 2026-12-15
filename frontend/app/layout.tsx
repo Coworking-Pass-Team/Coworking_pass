@@ -4,6 +4,7 @@ import { Geist, Tajawal } from 'next/font/google';
 import '@/app/globals.css';
 import { AppProvider } from '@/app/store';
 import ReconnectingBadge from '@/components/ui/ReconnectingBadge';
+import FloatingLanguageToggle from '@/components/layout/FloatingLanguageToggle';
 import { I18nProvider } from '@/i18n';
 import { LANG_COOKIE_NAME, resolveLang } from '@/i18n/server';
 
@@ -46,6 +47,7 @@ export default async function RootLayout({
           <AppProvider>
             {children}
             <ReconnectingBadge />
+            <FloatingLanguageToggle />
           </AppProvider>
         </I18nProvider>
       </body>

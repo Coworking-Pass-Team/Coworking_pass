@@ -95,7 +95,7 @@ registerMessages(
     [/^A booking at (.+?)(?: \((.+?)\))? moved from (.+) to (.+)\.$/, 'تم نقل أحد الحجوزات في $1 من $3 إلى $4.'],
     [/^A company booking at (.+?)(?: \((.+?)\))? moved from (.+) to (.+)\.$/, 'تم نقل أحد حجوزات الشركة في $1 من $3 إلى $4.'],
     [/^At most (\d+) members can be paid in one go\.$/, 'يمكن الدفع لـ $1 من الأعضاء كحد أقصى في المرة الواحدة.'],
-    [/^(.+) added SAR (.+) to your wallet\.$/, 'أضافت $1 مبلغ $2 ر.س إلى محفظتك.'],
+    [/^(.+) added ‎⃁ (.+) to your wallet\.$/, 'أضافت $1 مبلغ $2 ‎⃁ إلى محفظتك.'],
     [/^Allocated by (.+)$/, 'مخصَّص من $1'],
     [/^Allocated to (.+)$/, 'مخصَّص لـ $1'],
     // ---- Wallet history descriptions
@@ -103,9 +103,9 @@ registerMessages(
     [/^Price difference refunded: (.+)$/, 'استرداد فرق السعر: $1'],
     [/^Team member booking payment for (.+)$/, 'دفع عضو الفريق لحجز في $1'],
     // ---- Company money in members' wallets
-    [/^Your company's monthly spending limit is reached: SAR ([\d.,]+) of company funds is left this month\. Top up your own wallet to pay the rest\.$/, 'تم بلوغ حد الصرف الشهري الذي حددته شركتك: المتبقي من أموال الشركة هذا الشهر $1 ر.س. اشحن محفظتك الخاصة لدفع الباقي.'],
-    [/^You are no longer part of the (.+) team\. SAR ([\d.,]+) of unspent company funds went back to the company\.$/, 'لم تعد جزءاً من فريق $1، وعاد $2 ر.س من أموال الشركة غير المصروفة إلى الشركة.'],
-    [/^Refund of SAR ([\d.,]+) has been credited to your wallet\. SAR ([\d.,]+) of company funds went back to the company\.$/, 'تمت إضافة مبلغ $1 ر.س المسترد إلى محفظتك، وعاد $2 ر.س من أموال الشركة إلى الشركة.'],
+    [/^Your company's monthly spending limit is reached: ‎⃁ ([\d.,]+) of company funds is left this month\. Top up your own wallet to pay the rest\.$/, 'تم بلوغ حد الصرف الشهري الذي حددته شركتك: المتبقي من أموال الشركة هذا الشهر $1 ‎⃁. اشحن محفظتك الخاصة لدفع الباقي.'],
+    [/^You are no longer part of the (.+) team\. ‎⃁ ([\d.,]+) of unspent company funds went back to the company\.$/, 'لم تعد جزءاً من فريق $1، وعاد $2 ‎⃁ من أموال الشركة غير المصروفة إلى الشركة.'],
+    [/^Refund of ‎⃁ ([\d.,]+) has been credited to your wallet\. ‎⃁ ([\d.,]+) of company funds went back to the company\.$/, 'تمت إضافة مبلغ $1 ‎⃁ المسترد إلى محفظتك، وعاد $2 ‎⃁ من أموال الشركة إلى الشركة.'],
     [/^Unspent funds returned by (.+)$/, 'أموال غير مصروفة أعادها $1'],
     [/^Refund of company funds spent by (.+)$/, 'استرداد أموال شركة صرفها $1'],
     // ---- Fair use of the "Unlimited*" plans

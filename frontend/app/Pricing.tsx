@@ -9,20 +9,10 @@ import {
 import { useApp } from '@/app/store';
 import { createSubscriptionApi, createPaymentApi, getSubscriptionsApi, updateSubscriptionApi } from '@/services/api';
 import Modal from '@/components/ui/Modal';
-
-interface PlanItem {
-  id: string;
-  name: string;
-  price: number | null;
-  period: string;
-  desc: string;
-  features: string[];
-  featured: boolean;
-  tier?: string;
-  badge?: string;
-  cta?: string;
-  level: number;
-}
+import PlanCard, { type PlanItem } from '@/components/pricing/PlanCard';
+import PriceTag from '@/components/ui/PriceTag';
+import PlanComparison from '@/components/pricing/PlanComparison';
+import { CORPORATE_COMPARISON, INDIVIDUAL_COMPARISON } from '@/lib/plan-comparison';
 
 const individualPlans: PlanItem[] = [
   {
@@ -328,12 +318,12 @@ export default function Pricing() {
   };
 
   return (
-    <div className="min-h-screen bg-plaster text-soot py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-b from-accent-soft/70 via-plaster to-brand-gold-soft/40 text-soot py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         
         {/* Header Section */}
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-soot/5 border border-soot/10 text-moss text-xs font-semibold mb-3.5">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent-soft border border-accent/30 text-eucalyptus-dark text-xs font-semibold mb-3.5">
             <Sparkles size={13} className="text-eucalyptus shrink-0" />
             <span>{t('pricing.eyebrow')}</span>
           </div>
@@ -355,14 +345,14 @@ export default function Pricing() {
 
           {/* Segmented Switcher (Only visible to unauthenticated guests) */}
           {!currentUser ? (
-            <div className="mt-8 inline-flex p-1 rounded-2xl bg-white border border-soot/12 shadow-xs">
+            <div className="mt-8 inline-flex p-1 rounded-2xl bg-white border border-eucalyptus/30 shadow-ambient">
               <button
                 type="button"
                 onClick={() => setGuestBillingType('individual')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   guestBillingType === 'individual'
-                    ? 'bg-soot text-plaster shadow-xs'
-                    : 'text-moss hover:text-soot'
+                    ? 'bg-gradient-to-br from-soot to-soot-light text-plaster ring-1 ring-brand-gold/60 shadow-xs'
+                    : 'text-moss hover:text-eucalyptus-dark hover:bg-accent-soft'
                 }`}
               >
                 <User size={15} />
@@ -374,8 +364,8 @@ export default function Pricing() {
                 onClick={() => setGuestBillingType('corporate')}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   guestBillingType === 'corporate'
-                    ? 'bg-soot text-plaster shadow-xs'
-                    : 'text-moss hover:text-soot'
+                    ? 'bg-gradient-to-br from-soot to-soot-light text-plaster ring-1 ring-brand-gold/60 shadow-xs'
+                    : 'text-moss hover:text-eucalyptus-dark hover:bg-accent-soft'
                 }`}
               >
                 <Building2 size={15} />
@@ -442,8 +432,8 @@ export default function Pricing() {
           </div>
         )}
 
-        {/* Pricing Cards Grid */}
-        <div className={`grid grid-cols-1 ${activePlans.length === 2 ? "md:grid-cols-2 max-w-4xl mx-auto" : "md:grid-cols-3"} gap-6 items-stretch mb-20`}>
+        {/* Package cards: name, price and three highlights; the rest of the inclusions open on hover / tap */}
+        <div className={`grid grid-cols-1 ${activePlans.length === 2 ? 'md:grid-cols-2 max-w-4xl mx-auto' : 'md:grid-cols-3'} gap-6 items-stretch mb-24`}>
           {activePlans.map(plan => {
             const isFeatured = plan.featured;
             const isCurrent = isPlanCurrent(plan);
@@ -451,130 +441,51 @@ export default function Pricing() {
             const isUpgrade = hasActiveSubscription && !isCurrent && plan.level > userLevel;
             const isSwitch = hasActiveSubscription && !isCurrent && plan.level <= userLevel;
 
+            const ctaClassName = `w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus focus-visible:ring-offset-2 ${
+              isCurrent
+                ? 'bg-accent-soft text-eucalyptus-dark border border-eucalyptus/50 hover:bg-emerald-100'
+                : isUpgrade || (!isSwitch && isFeatured)
+                ? 'bg-soot text-white hover:bg-soot-light ring-1 ring-brand-gold/50'
+                : 'bg-accent-soft text-eucalyptus-dark border border-eucalyptus/30 hover:bg-accent hover:text-white'
+            }`;
+
             return (
-              <div
+              <PlanCard
                 key={plan.id || plan.name}
-                className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative bg-white ${
-                  isCurrent
-                    ? 'border-2 border-emerald-600 shadow-xl ring-2 ring-emerald-500/20'
-                    : isFeatured
-                    ? 'border-2 border-soot shadow-xl ring-2 ring-eucalyptus/30'
-                    : 'border border-soot/12 shadow-xs hover:shadow-md'
-                }`}
-              >
-                {/* Badges */}
-                {isCurrent ? (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
-                    <span className="bg-emerald-700 text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                      <CheckCircle2 size={12} className="text-emerald-200 shrink-0" />
-                      <span>{t('pricing.yourCurrent')}</span>
-                    </span>
-                  </div>
-                ) : isFeatured ? (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
-                    <span className="bg-soot text-white text-[11px] font-bold px-4 py-1 rounded-full uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                      <Sparkles size={11} className="text-brand-gold shrink-0" />
-                      <span>{translateMessage(plan.badge || 'Recommended')}</span>
-                    </span>
-                  </div>
-                ) : null}
-
-                <div>
-                  <div className="mb-5 pb-5 border-b border-soot/10">
-                    {'tier' in plan && plan.tier && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider block mb-1 text-moss">
-                        {translateMessage(plan.tier)}
-                      </span>
-                    )}
-                    <h2 className="text-2xl font-serif-display font-normal text-soot">
-                      {translateMessage(plan.name)}
-                    </h2>
-                    <p className="text-xs mt-1.5 leading-relaxed text-moss">
-                      {translateMessage(plan.desc)}
-                    </p>
-                  </div>
-
-                  <div className="mb-6">
-                    {plan.price !== null ? (
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-3xl sm:text-4xl font-normal font-serif-display tracking-tight text-soot">
-                          {t('common.sar')} {plan.price.toLocaleString()}
-                        </span>
-                        <span className="text-xs font-medium text-moss">{translateMessage(plan.period)}</span>
-                      </div>
-                    ) : (
-                      <div className="text-2xl font-serif-display font-normal text-soot">
-                        {t('pricing.customQuote')}
-                      </div>
-                    )}
-                    {plan.price !== null && (
-                      <span className="text-[10px] text-moss block mt-1">
-                        {t('pricing.includesVat')}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Feature Checklist */}
-                  <div className="space-y-3 mb-8">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider block mb-2 text-moss">
-                      {t('pricing.inclusions')}
-                    </span>
-                    {plan.features.map(f => (
-                      <div key={f} className="flex items-start gap-2.5 text-xs sm:text-sm font-medium text-soot">
-                        <div className="w-4 h-4 rounded-full bg-eucalyptus/25 text-soot flex items-center justify-center shrink-0 mt-0.5">
-                          <Check size={11} className="stroke-[3]" />
-                        </div>
-                        <span className="leading-snug">{translateMessage(f)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card CTA Action Button */}
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => handlePlanCardClick(plan)}
-                    className={`w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] ${
-                      isCurrent
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
-                        : isUpgrade
-                        ? 'bg-soot text-white hover:bg-soot-light'
-                        : isSwitch
-                        ? 'bg-plaster-dark/50 text-soot border border-soot/15 hover:bg-soot hover:text-white'
-                        : isFeatured
-                        ? 'bg-soot text-white hover:bg-soot-light'
-                        : 'bg-plaster-dark/50 text-soot hover:bg-soot hover:text-white'
-                    }`}
-                  >
-                    {isCurrent ? (
-                      <>
-                        <CheckCircle2 size={15} className="text-emerald-700" />
-                        <span>{t('pricing.manageCurrent')}</span>
-                      </>
-                    ) : isUpgrade ? (
-                      <>
-                        <span>{t('pricing.upgradeTo', { name: translateMessage(plan.name) })}</span>
-                        <ArrowUpRight size={15} />
-                      </>
-                    ) : isSwitch ? (
-                      <>
-                        <span>{t('pricing.switchTo', { name: translateMessage(plan.name) })}</span>
-                        <ArrowRight size={14} />
-                      </>
-                    ) : (
-                      <>
-                        <span>{translateMessage(plan.cta || 'Select Plan')}</span>
-                        <ArrowRight size={14} />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
+                plan={plan}
+                isCurrent={isCurrent}
+                ctaClassName={ctaClassName}
+                onSelect={() => handlePlanCardClick(plan)}
+                ctaContent={
+                  isCurrent ? (
+                    <>
+                      <CheckCircle2 size={15} className="text-eucalyptus-dark" />
+                      <span>{t('pricing.manageCurrent')}</span>
+                    </>
+                  ) : isUpgrade ? (
+                    <>
+                      <span>{t('pricing.upgradeTo', { name: translateMessage(plan.name) })}</span>
+                      <ArrowUpRight size={15} />
+                    </>
+                  ) : isSwitch ? (
+                    <>
+                      <span>{t('pricing.switchTo', { name: translateMessage(plan.name) })}</span>
+                      <ArrowRight size={14} />
+                    </>
+                  ) : (
+                    <>
+                      <span>{translateMessage(plan.cta || 'Select Plan')}</span>
+                      <ArrowRight size={14} />
+                    </>
+                  )
+                }
+              />
             );
           })}
         </div>
 
+        {/* Side-by-side comparison of the packages shown above */}
+        <PlanComparison plans={activePlans} rows={billingType === 'individual' ? INDIVIDUAL_COMPARISON : CORPORATE_COMPARISON} />
 
       </div>
 
@@ -592,7 +503,7 @@ export default function Pricing() {
                 type="button"
                 onClick={() => setCheckoutPlan(null)}
                 disabled={isProcessingPayment}
-                className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-soot/15 text-soot hover:bg-soot/5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-eucalyptus/40 text-eucalyptus-dark hover:bg-accent-soft cursor-pointer disabled:opacity-50"
               >
                 {t('common.cancel')}
               </button>
@@ -600,7 +511,7 @@ export default function Pricing() {
                 type="button"
                 onClick={handleConfirmSubscription}
                 disabled={isProcessingPayment}
-                className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-soot text-plaster hover:bg-moss cursor-pointer flex items-center gap-2 shadow-xs disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-br from-soot to-soot-light text-plaster ring-1 ring-brand-gold/60 hover:from-eucalyptus-dark hover:to-accent cursor-pointer flex items-center gap-2 shadow-xs disabled:opacity-50"
               >
                 {isProcessingPayment ? (
                   <>
@@ -609,7 +520,7 @@ export default function Pricing() {
                   </>
                 ) : (
                   <>
-                    <span>{t('pricing.confirmPay', { currency: t('common.sar'), amount: checkoutPlan.price.toLocaleString() })}</span>
+                    <span className="inline-flex items-center gap-1.5">{t('pricing.confirmPayLabel')}<PriceTag amount={checkoutPlan.price} /></span>
                     <ShieldCheck size={16} />
                   </>
                 )}
@@ -619,10 +530,10 @@ export default function Pricing() {
         >
           <div className="space-y-6">
             {/* Selected Plan Summary Card */}
-            <div className="bg-plaster-dark/30 border border-soot/10 rounded-2xl p-5">
+            <div className="bg-gradient-to-br from-accent-soft to-brand-gold-soft/60 border border-eucalyptus/30 border-t-4 border-t-brand-gold rounded-2xl p-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs uppercase font-bold text-moss tracking-wider block">
+                  <span className="text-xs uppercase font-bold text-eucalyptus-dark tracking-wider block">
                     {t('pricing.selectedPlan')}
                   </span>
                   <h4 className="text-xl font-serif-display text-soot mt-0.5">
@@ -632,20 +543,20 @@ export default function Pricing() {
                 </div>
                 <div className="text-end">
                   <span className="text-2xl font-serif-display font-semibold text-soot">
-                    {t('common.sar')} {checkoutPlan.price.toLocaleString()}
+                    <PriceTag amount={checkoutPlan.price} />
                   </span>
                   <span className="text-xs text-moss block">{translateMessage(checkoutPlan.period)}</span>
                 </div>
               </div>
 
               {/* Inclusions summary */}
-              <div className="mt-4 pt-4 border-t border-soot/8 space-y-1.5">
+              <div className="mt-4 pt-4 border-t border-eucalyptus/25 space-y-1.5">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-moss block">
                   {t('pricing.includedPrivileges')}
                 </span>
                 {checkoutPlan.features.slice(0, 3).map((f, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs text-soot">
-                    <Check size={13} className="text-emerald-600 shrink-0" />
+                    <Check size={16} className="shrink-0 rounded-full bg-accent p-[3px] text-white" />
                     <span>{translateMessage(f)}</span>
                   </div>
                 ))}
@@ -653,23 +564,23 @@ export default function Pricing() {
             </div>
 
             {/* Price & Saudi VAT Breakdown */}
-            <div className="bg-white border border-soot/10 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div className="bg-white border border-eucalyptus/25 rounded-2xl p-4 space-y-2.5 text-xs shadow-2xs">
               <div className="flex justify-between text-moss">
                 <span>{t('pricing.subtotalExcl')}</span>
                 <span className="font-semibold text-soot">
-                  {t('common.sar')} {(checkoutPlan.price / 1.15).toFixed(2)}
+                  <PriceTag amount={checkoutPlan.price / 1.15} decimals={2} />
                 </span>
               </div>
               <div className="flex justify-between text-moss">
                 <span>{t('pricing.vatLine')}</span>
                 <span className="font-semibold text-soot">
-                  {t('common.sar')} {(checkoutPlan.price - (checkoutPlan.price / 1.15)).toFixed(2)}
+                  <PriceTag amount={checkoutPlan.price - checkoutPlan.price / 1.15} decimals={2} />
                 </span>
               </div>
-              <div className="pt-2 border-t border-soot/10 flex justify-between text-sm font-bold text-soot">
+              <div className="mt-1 -mx-4 -mb-4 px-4 py-3 rounded-b-2xl border-t border-eucalyptus/30 bg-accent-soft flex justify-between text-sm font-bold text-soot">
                 <span className="font-serif-display text-base">{t('pricing.totalDue')}</span>
-                <span className="font-serif-display text-lg text-emerald-800">
-                  {t('common.sar')} {checkoutPlan.price.toLocaleString()}
+                <span className="font-serif-display text-lg text-eucalyptus-dark">
+                  <PriceTag amount={checkoutPlan.price} />
                 </span>
               </div>
             </div>
@@ -687,8 +598,8 @@ export default function Pricing() {
                   onClick={() => setSelectedPaymentMethod('MADA')}
                   className={`p-3.5 rounded-xl border text-start flex items-center justify-between transition-all cursor-pointer ${
                     selectedPaymentMethod === 'MADA'
-                      ? 'border-emerald-700 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-2xs'
-                      : 'border-soot/15 bg-white hover:bg-plaster-dark/20'
+                      ? 'border-eucalyptus bg-accent-soft ring-2 ring-eucalyptus/30 shadow-ambient'
+                      : 'border-mist bg-white hover:border-eucalyptus/60 hover:bg-accent-soft/40'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -701,7 +612,7 @@ export default function Pricing() {
                     </div>
                   </div>
                   {selectedPaymentMethod === 'MADA' && (
-                    <CheckCircle2 size={16} className="text-emerald-700" />
+                    <CheckCircle2 size={18} className="text-accent" />
                   )}
                 </button>
 
@@ -711,8 +622,8 @@ export default function Pricing() {
                   onClick={() => setSelectedPaymentMethod('APPLE_PAY')}
                   className={`p-3.5 rounded-xl border text-start flex items-center justify-between transition-all cursor-pointer ${
                     selectedPaymentMethod === 'APPLE_PAY'
-                      ? 'border-emerald-700 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-2xs'
-                      : 'border-soot/15 bg-white hover:bg-plaster-dark/20'
+                      ? 'border-eucalyptus bg-accent-soft ring-2 ring-eucalyptus/30 shadow-ambient'
+                      : 'border-mist bg-white hover:border-eucalyptus/60 hover:bg-accent-soft/40'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -725,7 +636,7 @@ export default function Pricing() {
                     </div>
                   </div>
                   {selectedPaymentMethod === 'APPLE_PAY' && (
-                    <CheckCircle2 size={16} className="text-emerald-700" />
+                    <CheckCircle2 size={18} className="text-accent" />
                   )}
                 </button>
 
@@ -735,12 +646,12 @@ export default function Pricing() {
                   onClick={() => setSelectedPaymentMethod('WALLET')}
                   className={`p-3.5 rounded-xl border text-start flex items-center justify-between transition-all cursor-pointer ${
                     selectedPaymentMethod === 'WALLET'
-                      ? 'border-emerald-700 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-2xs'
-                      : 'border-soot/15 bg-white hover:bg-plaster-dark/20'
+                      ? 'border-eucalyptus bg-accent-soft ring-2 ring-eucalyptus/30 shadow-ambient'
+                      : 'border-mist bg-white hover:border-eucalyptus/60 hover:bg-accent-soft/40'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center shadow-2xs">
                       <Wallet size={16} />
                     </div>
                     <div>
@@ -749,7 +660,7 @@ export default function Pricing() {
                     </div>
                   </div>
                   {selectedPaymentMethod === 'WALLET' && (
-                    <CheckCircle2 size={16} className="text-emerald-700" />
+                    <CheckCircle2 size={18} className="text-accent" />
                   )}
                 </button>
 
@@ -759,8 +670,8 @@ export default function Pricing() {
                   onClick={() => setSelectedPaymentMethod('CREDIT_CARD')}
                   className={`p-3.5 rounded-xl border text-start flex items-center justify-between transition-all cursor-pointer ${
                     selectedPaymentMethod === 'CREDIT_CARD'
-                      ? 'border-emerald-700 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-2xs'
-                      : 'border-soot/15 bg-white hover:bg-plaster-dark/20'
+                      ? 'border-eucalyptus bg-accent-soft ring-2 ring-eucalyptus/30 shadow-ambient'
+                      : 'border-mist bg-white hover:border-eucalyptus/60 hover:bg-accent-soft/40'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -773,7 +684,7 @@ export default function Pricing() {
                     </div>
                   </div>
                   {selectedPaymentMethod === 'CREDIT_CARD' && (
-                    <CheckCircle2 size={16} className="text-emerald-700" />
+                    <CheckCircle2 size={18} className="text-accent" />
                   )}
                 </button>
 
@@ -784,8 +695,8 @@ export default function Pricing() {
                     onClick={() => setSelectedPaymentMethod('CORPORATE_INVOICE')}
                     className={`p-3.5 rounded-xl border text-start flex items-center justify-between transition-all cursor-pointer ${
                       selectedPaymentMethod === 'CORPORATE_INVOICE'
-                        ? 'border-emerald-700 bg-emerald-50/60 ring-2 ring-emerald-500/20 shadow-2xs'
-                        : 'border-soot/15 bg-white hover:bg-plaster-dark/20'
+                        ? 'border-eucalyptus bg-accent-soft ring-2 ring-eucalyptus/30 shadow-ambient'
+                        : 'border-mist bg-white hover:border-eucalyptus/60 hover:bg-accent-soft/40'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -798,7 +709,7 @@ export default function Pricing() {
                       </div>
                     </div>
                     {selectedPaymentMethod === 'CORPORATE_INVOICE' && (
-                      <CheckCircle2 size={16} className="text-emerald-700" />
+                      <CheckCircle2 size={18} className="text-accent" />
                     )}
                   </button>
                 )}
@@ -806,8 +717,8 @@ export default function Pricing() {
             </div>
 
             {/* Security Guarantee Note */}
-            <div className="flex items-center gap-2 text-[11px] text-moss bg-soot/5 p-3 rounded-xl border border-soot/8">
-              <ShieldCheck size={16} className="text-emerald-700 shrink-0" />
+            <div className="flex items-center gap-2 text-[11px] text-soot bg-brand-gold-soft p-3 rounded-xl border border-brand-gold/40">
+              <ShieldCheck size={16} className="text-brand-gold-dark shrink-0" />
               <span>{t('pricing.secureNote')}</span>
             </div>
           </div>
@@ -833,7 +744,7 @@ export default function Pricing() {
                   setShowManageModal(false);
                   setShowCancelConfirm(false);
                 }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold border border-soot/15 text-soot hover:bg-soot/5 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-eucalyptus/40 text-eucalyptus-dark hover:bg-accent-soft cursor-pointer"
               >
                 {t('common.close')}
               </button>
@@ -842,7 +753,7 @@ export default function Pricing() {
                   <button
                     type="button"
                     onClick={() => setShowCancelConfirm(false)}
-                    className="px-3 py-2 rounded-xl text-xs font-semibold border border-soot/15 text-moss hover:bg-soot/5 cursor-pointer"
+                    className="px-3 py-2 rounded-xl text-xs font-semibold border border-eucalyptus/40 text-moss hover:bg-accent-soft cursor-pointer"
                   >
                     {t('common.back')}
                   </button>
@@ -878,9 +789,9 @@ export default function Pricing() {
           }
         >
           <div className="space-y-4">
-            <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-accent-soft to-brand-gold-soft/60 border border-eucalyptus/30 rounded-2xl p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0">
                   <CheckCircle2 size={20} />
                 </div>
                 <div>
@@ -899,7 +810,7 @@ export default function Pricing() {
 
             {/* Refund & Cancellation Policy Card */}
             {refundEligibility && (
-              <div className="bg-white border border-soot/12 rounded-2xl p-4 space-y-3 shadow-2xs">
+              <div className="bg-white border border-eucalyptus/25 rounded-2xl p-4 space-y-3 shadow-2xs">
                 <div className="flex items-center justify-between pb-2 border-b border-soot/8">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={16} className={refundEligibility.isEligible ? 'text-emerald-700' : 'text-amber-600'} />
@@ -977,7 +888,7 @@ export default function Pricing() {
                     </div>
                     <div className="text-end shrink-0">
                       <span className="text-[10px] uppercase font-bold text-emerald-800 block">{t('pricing.refundToWallet')}</span>
-                      <span className="text-base font-bold text-emerald-950">{t('common.sar')} {refundEligibility.refundAmount.toLocaleString()}</span>
+                      <span className="text-base font-bold text-emerald-950"><PriceTag amount={refundEligibility.refundAmount} /></span>
                     </div>
                   </div>
                 ) : (
@@ -990,14 +901,14 @@ export default function Pricing() {
                     </div>
                     <div className="text-end shrink-0">
                       <span className="text-[10px] uppercase font-bold text-amber-800 block">{t('pricing.refundToWallet')}</span>
-                      <span className="text-base font-bold text-amber-950">{t('common.sar')} 0</span>
+                      <span className="text-base font-bold text-amber-950"><PriceTag amount={0} /></span>
                     </div>
                   </div>
                 )}
               </div>
             )}
 
-            <div className="bg-white border border-soot/10 rounded-2xl p-4 space-y-3 text-xs">
+            <div className="bg-white border border-eucalyptus/25 rounded-2xl p-4 space-y-3 text-xs">
               <div className="flex justify-between">
                 <span className="text-moss">{t('pricing.memberName')}</span>
                 <span className="font-semibold text-soot">{currentUser?.name}</span>
@@ -1027,7 +938,7 @@ export default function Pricing() {
             </div>
 
             {/* Upgrade/Change Plan Options for User's Account Type */}
-            <div className="p-4 bg-plaster-dark/30 border border-soot/10 rounded-2xl text-xs space-y-3">
+            <div className="p-4 bg-gradient-to-br from-mist-light to-accent-soft/60 border border-eucalyptus/25 rounded-2xl text-xs space-y-3">
               <span className="font-semibold text-soot block">
                 {isOrg ? translateMessage('Organization Plans Available to Switch') : translateMessage('Individual Plans Available to Switch')}
               </span>
@@ -1038,14 +949,14 @@ export default function Pricing() {
                 {activePlans.filter(p => !isPlanCurrent(p)).map(p => {
                   const isUpgrade = p.level > getCurrentUserPlanLevel();
                   return (
-                    <div key={p.id || p.name} className="p-3 bg-white rounded-xl border border-soot/10 flex items-center justify-between gap-3 shadow-2xs">
+                    <div key={p.id || p.name} className="p-3 bg-white rounded-xl border border-eucalyptus/20 hover:border-eucalyptus flex items-center justify-between gap-3 shadow-2xs transition-colors">
                       <div>
                         <div className="font-semibold text-soot text-xs flex items-center gap-1.5">
                           <span>{p.name}</span>
                           {p.tier && <span className="text-[10px] text-moss">({p.tier})</span>}
                         </div>
                         <div className="text-[11px] text-moss mt-0.5">
-                          {p.price ? `${t('common.sar')} ${p.price.toLocaleString()} ${p.period}` : p.period}
+                          {p.price ? (<span className="inline-flex items-center gap-1"><PriceTag amount={p.price} /> {translateMessage(p.period)}</span>) : translateMessage(p.period)}
                         </div>
                       </div>
                       <button
@@ -1054,7 +965,7 @@ export default function Pricing() {
                           setShowManageModal(false);
                           handlePlanCardClick(p);
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-soot text-plaster hover:bg-moss text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shadow-2xs"
+                        className="px-3 py-1.5 rounded-lg bg-gradient-to-br from-soot to-soot-light text-plaster ring-1 ring-brand-gold/50 hover:from-eucalyptus-dark hover:to-accent text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shadow-2xs"
                       >
                         {isUpgrade ? translateMessage('Upgrade Plan') : translateMessage('Switch Plan')}
                       </button>

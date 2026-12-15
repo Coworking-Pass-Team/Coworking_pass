@@ -89,7 +89,7 @@ export default function LoyaltyPage() {
       nextTier: 'Silver Member (500 pts)',
       progress: Math.min(100, Math.round((pts / 500) * 100)),
       remaining: 500 - pts,
-      perks: ['Earn 10 pts per SAR 100 spent', 'Redeem pts for cash discounts at checkout'],
+      perks: ['Earn 10 pts per ‎⃁ 100 spent', 'Redeem pts for cash discounts at checkout'],
     };
   };
 

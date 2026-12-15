@@ -16,8 +16,18 @@ export function registerPriorityPatterns(patternEntries: Array<[RegExp, string]>
   patterns.unshift(...patternEntries);
 }
 
-export function translateMessageToArabic(message: string): string {
-  if (!message) return message;
+/**
+ * Messages that come from the server or from older code spell the currency "SAR". Everything shown to the user uses
+ * the Saudi Riyal sign instead (with an invisible left-to-right mark so it always sits to the left of the figure),
+ * and the registered sentences are written that way, so incoming text is normalized before it is looked up.
+ */
+export function normalizeCurrency(message: string): string {
+  return message ? message.replace(/(?<![\u20C1\u200E])\bSAR\b/g, '\u200E\u20C1') : message;
+}
+
+export function translateMessageToArabic(input: string): string {
+  if (!input) return input;
+  const message = normalizeCurrency(input);
   const direct = exact[message];
   if (direct) return direct;
   for (const [regex, replacement] of patterns) {

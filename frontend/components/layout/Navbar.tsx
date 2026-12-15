@@ -6,7 +6,6 @@ import { formatRelativeTime } from '@/i18n/relative-time';
 import { useApp } from '@/app/store';
 import Logo from './Logo';
 import UserAvatar from '@/components/ui/UserAvatar';
-import LanguageSwitcher from './LanguageSwitcher';
 import WalletModal from '@/components/wallet/WalletModal';
 import SharedWalletModal from '@/components/wallet/SharedWalletModal';
 
@@ -29,7 +28,7 @@ export function WalletButton({ onClick, className = '' }: { onClick?: () => void
       aria-label={t('nav.walletBalance', { amount: balance.toLocaleString() })}
     >
       <Wallet size={14} className="text-accent shrink-0" />
-      <span className="font-bold text-soot flex items-center gap-0.5">
+      <span dir="ltr" className="font-bold text-soot flex items-center gap-0.5">
         <span className="text-[10px] text-moss/80 font-medium">{t('common.sar')}</span>
         <span>{balance.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</span>
       </span>
@@ -86,12 +85,12 @@ export function NotificationButton() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-label={t('nav.notifications')}
-        className="relative p-2 sm:p-2.5 rounded-2xl text-moss hover:text-soot hover:bg-soot/5 transition-colors cursor-pointer shrink-0"
+        className="relative p-2 sm:p-2.5 rounded-2xl text-soot-light hover:text-eucalyptus-dark hover:bg-accent-soft transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus"
         title={t('nav.notifications')}
       >
         <Bell size={19} />
         {unreadNotificationsCount > 0 && (
-          <span className="absolute top-1.5 end-1.5 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[9px] leading-4 text-center font-semibold animate-pulse">
+          <span className="absolute top-1.5 end-1.5 min-w-4 h-4 px-1 rounded-full bg-brand-gold text-soot text-[9px] leading-4 text-center font-bold ring-2 ring-plaster-surface animate-pulse">
             {unreadNotificationsCount > 9 ? '9+' : unreadNotificationsCount}
           </span>
         )}
@@ -195,12 +194,12 @@ export function CartButton({ className = '' }: { className?: string }) {
       type="button"
       onClick={openCart}
       aria-label={t('nav.cartAria', { count: itemCount })}
-      className={`relative p-2 sm:p-2.5 rounded-2xl text-moss hover:text-soot hover:bg-soot/5 transition-colors cursor-pointer shrink-0 flex items-center justify-center ${className}`}
+      className={`relative p-2 sm:p-2.5 rounded-2xl text-soot-light hover:text-eucalyptus-dark hover:bg-accent-soft transition-colors cursor-pointer shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus ${className}`}
       title={itemCount > 0 ? t('nav.cartItems', { count: itemCount }) : t('nav.cartEmpty')}
     >
       <ShoppingBag size={19} />
       {itemCount > 0 && (
-        <span className="absolute top-1 end-1 min-w-4 h-4 px-1 rounded-full bg-soot text-plaster text-[9px] leading-4 text-center font-bold shadow-2xs flex items-center justify-center">
+        <span className="absolute top-1 end-1 min-w-4 h-4 px-1 rounded-full bg-eucalyptus-dark text-white text-[9px] leading-4 text-center font-bold ring-2 ring-plaster-surface shadow-2xs flex items-center justify-center">
           {itemCount > 9 ? '9+' : itemCount}
         </span>
       )}
@@ -351,8 +350,6 @@ export default function Navbar() {
 
         {/* Right Section: Header Actions */}
         <div className="hidden lg:flex items-center gap-1.5 xl:gap-2 shrink-0 ms-2">
-          {currentUser && <CartButton />}
-
           {isConsumerOrOrg && (
             <>
               <WalletButton onClick={() => setWalletModalOpen(true)} />
@@ -360,15 +357,16 @@ export default function Navbar() {
             </>
           )}
 
-          {currentUser && <NotificationButton />}
+          {/* Cart, notifications and the account menu sit side by side, in this order */}
+          {currentUser && <CartButton />}
 
-          <LanguageSwitcher />
+          {currentUser && <NotificationButton />}
 
           {currentUser ? (
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-1.5 xl:gap-2 p-1 xl:p-1.5 pe-2 xl:pe-3 rounded-2xl border border-soot/12 bg-plaster-dark/30 hover:bg-plaster-dark/60 transition-all duration-200 cursor-pointer active:scale-98 focus:outline-none focus:ring-2 focus:ring-soot/20"
+                className="flex items-center gap-1.5 xl:gap-2 p-1 xl:p-1.5 pe-2 xl:pe-3 rounded-2xl border border-eucalyptus/30 bg-accent-soft/60 hover:bg-accent-soft hover:border-eucalyptus transition-all duration-200 cursor-pointer active:scale-98 focus:outline-none focus:ring-2 focus:ring-eucalyptus/40"
                 aria-label={t('nav.profileMenu')}
               >
                 {/* The member's own photo, or their initials (never a stock photo of someone else) */}
@@ -479,9 +477,6 @@ export default function Navbar() {
 
         {/* Mobile Header Buttons */}
         <div className="flex lg:hidden items-center gap-1 sm:gap-2 shrink-0">
-          <LanguageSwitcher />
-          {currentUser && <CartButton />}
-
           {isConsumerOrOrg && (
             <>
               <WalletButton onClick={() => setWalletModalOpen(true)} />
@@ -492,6 +487,8 @@ export default function Navbar() {
               )}
             </>
           )}
+
+          {currentUser && <CartButton />}
 
           {currentUser && <NotificationButton />}
 
