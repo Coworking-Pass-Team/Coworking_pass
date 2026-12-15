@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: 'Muttaka — Flexible Workspaces & Coworking Pass in Saudi Arabia',
   description: 'مُتَّكَأ لمساحات العمل المرنة والمكاتب المشتركة في المملكة. Access premium coworking spaces in Riyadh, Jeddah, Dammam, and beyond. Book by the day, month, or year.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/favicon.ico?v=2',
   },
 };
 
