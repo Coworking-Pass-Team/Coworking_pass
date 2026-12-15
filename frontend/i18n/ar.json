@@ -578,7 +578,9 @@
     "privacyCompliance": "سياسة الخصوصية والامتثال",
     "privacy": "سياسة الخصوصية",
     "terms": "شروط الخدمة",
-    "support": "الدعم"
+    "support": "الدعم",
+    "tagline": "مساحات عمل متميزة في أنحاء المملكة، تحجزها في ثوانٍ.",
+    "quickLinks": "روابط سريعة"
   },
   "landing": {
     "faq": {
@@ -1117,7 +1119,11 @@
     "bookNow": "احجز الآن",
     "perHourShort": "/ساعة",
     "perDayShort": "/يوم",
-    "greetingName": "{greeting}، {name}"
+    "greetingName": "{greeting}، {name}",
+    "passDiscount": "خصم {percent}% بالباقة",
+    "quickActions": "إجراءات سريعة",
+    "categoryFilter": "تصفية المساحات حسب الفئة",
+    "myBookings": "حجوزاتي"
   },
   "myBookings": {
     "hourlyPackageFallback": "باقة بالساعة",
@@ -1850,7 +1856,9 @@
         "reports": "التحليلات والتقارير",
         "reportsDesc": "صدّر بيانات ضريبة القيمة المضافة ورؤى الاستخدام"
       },
-      "pendingApplications": "طلبات شركاء مساحات جدد بانتظار الموافقة ({count})"
+      "pendingApplications": "طلبات شركاء مساحات جدد بانتظار الموافقة ({count})",
+      "noBookings": "لا توجد حجوزات بعد",
+      "noMembers": "لا يوجد أعضاء بعد"
     },
     "bk": {
       "allStatus": "جميع الحالات",

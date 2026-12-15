@@ -1,7 +1,7 @@
 import React from 'react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'accent' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   fullWidth?: boolean;
 }
@@ -24,6 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary: 'bg-soot text-white hover:bg-soot-light border border-white/15 shadow-sm',
+    accent: 'bg-eucalyptus-dark text-white hover:bg-emerald-800 border border-white/10 shadow-sm',
     secondary: 'bg-transparent border border-soot/20 text-soot hover:bg-accent-soft hover:border-accent/35',
     outline: 'border border-soot/20 bg-transparent text-soot hover:bg-accent-soft hover:border-accent/35',
     ghost: 'text-soot hover:bg-soot/8 shadow-none border-transparent',

@@ -578,7 +578,9 @@
     "privacyCompliance": "Privacy Policy & Compliance",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "support": "Support"
+    "support": "Support",
+    "tagline": "Premium workspaces across Saudi Arabia, booked in seconds.",
+    "quickLinks": "Quick links"
   },
   "landing": {
     "faq": {
@@ -1117,7 +1119,11 @@
     "bookNow": "Book Now",
     "perHourShort": "/hour",
     "perDayShort": "/day",
-    "greetingName": "{greeting}, {name}"
+    "greetingName": "{greeting}, {name}",
+    "passDiscount": "{percent}% pass discount",
+    "quickActions": "Quick actions",
+    "categoryFilter": "Filter spaces by category",
+    "myBookings": "My bookings"
   },
   "myBookings": {
     "hourlyPackageFallback": "Hourly Package",
@@ -1850,7 +1856,9 @@
         "reports": "Analytics & Reports",
         "reportsDesc": "Export VAT statements and utilization insights"
       },
-      "pendingApplications": "New Space Partner Applications Pending Approval ({count})"
+      "pendingApplications": "New Space Partner Applications Pending Approval ({count})",
+      "noBookings": "No bookings yet",
+      "noMembers": "No members yet"
     },
     "bk": {
       "allStatus": "All Status",

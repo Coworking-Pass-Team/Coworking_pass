@@ -1,194 +1,125 @@
 'use client';
 
-import { useI18n } from '@/i18n';
+import { useI18n, type TranslationKey } from '@/i18n';
 import LogoImage from './Logo';
 import { useApp } from '@/app/store';
-import { useSpaceText } from '@/i18n/space-text';
+import type { Screen } from '@/types';
+
+type FooterLink = { label: TranslationKey; screen: Screen };
+
+/**
+ * Four essential destinations per account state. Legal pages and support live only in the bottom bar, so nothing
+ * is repeated between the two rows.
+ */
+const LINKS: Record<'guest' | 'individual' | 'organization' | 'provider' | 'admin', FooterLink[]> = {
+  guest: [
+    { label: 'nav.browseSpaces', screen: 'browse' },
+    { label: 'footer.plansPricing', screen: 'pricing' },
+    { label: 'footer.listYourSpace', screen: 'choose-type' },
+    { label: 'footer.memberLogin', screen: 'login' },
+  ],
+  individual: [
+    { label: 'footer.memberDashboard', screen: 'ind-dashboard' },
+    { label: 'footer.browseWorkspaces', screen: 'browse' },
+    { label: 'footer.myActiveBookings', screen: 'my-bookings' },
+    { label: 'footer.myProfile', screen: 'ind-profile' },
+  ],
+  organization: [
+    { label: 'footer.companyDashboard', screen: 'org-dashboard' },
+    { label: 'nav.browseSpaces', screen: 'browse' },
+    { label: 'footer.teamBookings', screen: 'team-bookings' },
+    { label: 'footer.teamMembers', screen: 'company-team' },
+  ],
+  provider: [
+    { label: 'footer.providerDashboard', screen: 'provider-dashboard' },
+    { label: 'footer.myListedSpaces', screen: 'provider-spaces' },
+    { label: 'footer.reservations', screen: 'provider-bookings' },
+    { label: 'footer.partnerProfile', screen: 'provider-profile' },
+  ],
+  admin: [
+    { label: 'footer.controlPanel', screen: 'admin-dashboard' },
+    { label: 'footer.manageVenues', screen: 'admin-spaces' },
+    { label: 'footer.manageUsers', screen: 'admin-users' },
+    { label: 'footer.globalReports', screen: 'admin-reports' },
+  ],
+};
+
+const LEGAL: FooterLink[] = [
+  { label: 'footer.privacy', screen: 'privacy-policy' },
+  { label: 'footer.terms', screen: 'terms-of-service' },
+  { label: 'footer.support', screen: 'contact' },
+];
+
+const linkClass =
+  'rounded-md text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline focus:outline-none focus-visible:text-white focus-visible:ring-2 focus-visible:ring-brand-gold/70';
 
 export default function Footer() {
-
   const { t } = useI18n();
-  const st = useSpaceText();
   const { navigate, currentUser } = useApp();
 
   const role = currentUser?.role;
+  const links = LINKS[role && role in LINKS ? (role as keyof typeof LINKS) : 'guest'];
 
   return (
-    <footer className="bg-soot text-plaster mt-auto border-t border-soot-light/20 w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-soot-light/30">
-          
-          {/* Brand & Role Column */}
-          <div className="lg:col-span-2 space-y-4">
+    <footer className="mt-auto w-full overflow-hidden bg-soot text-white">
+      {/* A thin teal rule ties the footer to the brand accent */}
+      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-eucalyptus/70 to-transparent" />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between md:gap-12">
+          {/* Brand lockup + one-line tagline */}
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <button
               type="button"
               onClick={() => navigate('landing')}
-              className="flex items-center gap-3 group text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus rounded-xl p-0.5 cursor-pointer"
+              className="group flex shrink-0 items-center gap-3 rounded-xl text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/70"
               title={t('nav.goHome')}
               aria-label={t('nav.homeAria')}
             >
-              <span className="inline-flex items-center justify-center rounded-xl bg-white/95 p-1 shadow-xs">
-                <LogoImage className="h-7 w-auto" />
+              <span className="inline-flex items-center justify-center rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
+                <LogoImage className="!h-8 sm:!h-8" />
               </span>
-              <span className="font-serif-display font-semibold text-white text-xl sm:text-2xl tracking-tight group-hover:text-brand-gold transition-colors duration-200">
-                {t('common.appName')}
-              </span>
+              <span className="text-xl font-semibold text-white">{t('common.appName')}</span>
             </button>
-
-            <p className="text-plaster/80 text-sm leading-relaxed max-w-sm">
-              {!currentUser && t('footer.tagGuest')}
-              {role === 'organization' && t('footer.tagOrg')}
-              {role === 'individual' && t('footer.tagIndividual')}
-              {role === 'provider' && t('footer.tagProvider')}
-              {role === 'admin' && t('footer.tagAdmin')}
-            </p>
-
-            <div className="flex items-center gap-3 text-xs font-medium pt-1 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-soot-light/30 border border-soot-light/40 text-eucalyptus">
-                <span className="flag-emoji">🇸🇦</span> {t('footer.madeInSaudi')}
-              </span>
-              {role && (
-                <span className="px-3 py-1 rounded-full bg-eucalyptus/20 border border-eucalyptus/30 text-plaster font-semibold uppercase text-[10px] tracking-wider">
-                  {role === 'organization' ? t('nav.roleOrg') : role === 'provider' ? t('nav.roleProvider') : role === 'admin' ? t('footer.superAdmin') : t('nav.roleIndividual')}
-                </span>
-              )}
-            </div>
+            <span aria-hidden="true" className="hidden h-8 w-px bg-white/15 sm:block" />
+            <p className="max-w-md text-sm leading-relaxed text-white/75">{t('footer.tagline')}</p>
           </div>
 
-          {/* Dynamic Column 1 */}
-          <div>
-            <h3 className="text-plaster font-serif-display text-base font-semibold tracking-wide mb-4">
-              {!currentUser && t('footer.navigation')}
-              {role === 'organization' && t('footer.workspacesTeam')}
-              {role === 'individual' && t('footer.memberPortal')}
-              {role === 'provider' && t('footer.providerHub')}
-              {role === 'admin' && t('footer.administration')}
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {!currentUser && (
-                <>
-                  <li><button onClick={() => navigate('landing')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('nav.home')}</button></li>
-                  <li><button onClick={() => navigate('browse')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('nav.browseSpaces')}</button></li>
-                  <li><button onClick={() => navigate('pricing')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.plansPricing')}</button></li>
-                  <li><button onClick={() => navigate('contact')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('nav.contactUs')}</button></li>
-                </>
-              )}
-              {role === 'organization' && (
-                <>
-                  <li><button onClick={() => navigate('org-dashboard')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.companyDashboard')}</button></li>
-                  <li><button onClick={() => navigate('browse')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('nav.browseSpaces')}</button></li>
-                  <li><button onClick={() => navigate('team-bookings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.teamBookings')}</button></li>
-                  <li><button onClick={() => navigate('waitlist')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.workspaceWaitlist')}</button></li>
-                  <li><button onClick={() => navigate('company-team')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.teamMembers')}</button></li>
-                </>
-              )}
-              {role === 'individual' && (
-                <>
-                  <li><button onClick={() => navigate('ind-dashboard')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.memberDashboard')}</button></li>
-                  <li><button onClick={() => navigate('browse')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.browseWorkspaces')}</button></li>
-                  <li><button onClick={() => navigate('my-bookings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.myActiveBookings')}</button></li>
-                  <li><button onClick={() => navigate('waitlist')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('nav.priorityWaitlist')}</button></li>
-                  <li><button onClick={() => navigate('ind-profile')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.myProfile')}</button></li>
-                </>
-              )}
-              {role === 'provider' && (
-                <>
-                  <li><button onClick={() => navigate('provider-dashboard')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.providerDashboard')}</button></li>
-                  <li><button onClick={() => navigate('provider-spaces')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.myListedSpaces')}</button></li>
-                  <li><button onClick={() => navigate('provider-bookings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.reservations')}</button></li>
-                </>
-              )}
-              {role === 'admin' && (
-                <>
-                  <li><button onClick={() => navigate('admin-dashboard')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.controlPanel')}</button></li>
-                  <li><button onClick={() => navigate('admin-spaces')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.manageVenues')}</button></li>
-                  <li><button onClick={() => navigate('admin-users')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.manageUsers')}</button></li>
-                  <li><button onClick={() => navigate('admin-bookings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.globalBookings')}</button></li>
-                </>
-              )}
+          {/* Essential navigation for the current account */}
+          <nav aria-label={t('footer.quickLinks')}>
+            <ul className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7">
+              {links.map((l) => (
+                <li key={l.label}>
+                  <button type="button" onClick={() => navigate(l.screen)} className={linkClass}>
+                    {t(l.label)}
+                  </button>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          {/* Dynamic Column 2 */}
-          <div>
-            <h3 className="text-plaster font-serif-display text-base font-semibold tracking-wide mb-4">
-              {!currentUser || role === 'individual' ? t('footer.topLocations') : role === 'organization' ? t('footer.enterpriseHub') : role === 'provider' ? t('footer.venueCare') : t('footer.systemInsights')}
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {(!currentUser || role === 'individual') ? (
-                ['Riyadh', 'Jeddah', 'Makkah', 'Khobar', 'Madinah'].map(city => (
-                  <li key={city}>
-                    <button
-                      onClick={() => navigate('browse', { city })}
-                      className="text-plaster/75 hover:text-eucalyptus transition-colors text-start"
-                    >
-                      {st.cityName(city)}
-                    </button>
-                  </li>
-                ))
-              ) : role === 'organization' ? (
-                <>
-                  <li><button onClick={() => navigate('team-bookings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.teamBookings')}</button></li>
-                  <li><button onClick={() => navigate('org-profile')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.companyProfile')}</button></li>
-                  <li><button onClick={() => navigate('org-settings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.enterpriseSettings')}</button></li>
-                  <li><button onClick={() => navigate('org-settings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.billing')}</button></li>
-                </>
-              ) : role === 'provider' ? (
-                <>
-                  <li><button onClick={() => navigate('provider-profile')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.partnerProfile')}</button></li>
-                  <li><button onClick={() => navigate('provider-settings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.partnerSettings')}</button></li>
-                  <li><button onClick={() => navigate('provider-dashboard')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.occupancyAnalytics')}</button></li>
-                </>
-              ) : (
-                <>
-                  <li><button onClick={() => navigate('admin-reports')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.globalReports')}</button></li>
-                  <li><button onClick={() => navigate('admin-settings')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.platformControls')}</button></li>
-                </>
-              )}
-            </ul>
-          </div>
-
-          {/* Dynamic Column 3 */}
-          <div>
-            <h3 className="text-plaster font-serif-display text-base font-semibold tracking-wide mb-4">
-              {!currentUser ? t('footer.getStarted') : t('footer.helpPolicies')}
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {!currentUser ? (
-                <>
-                  <li><button onClick={() => navigate('login')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.memberLogin')}</button></li>
-                  <li><button onClick={() => navigate('signup')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.createAccount')}</button></li>
-                  <li><button onClick={() => navigate('choose-type')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.listYourSpace')}</button></li>
-                </>
-              ) : (
-                <>
-                  <li><button onClick={() => navigate('contact')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.supportDesk')}</button></li>
-                  <li><button onClick={() => navigate('terms-of-service')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.termsCancellation')}</button></li>
-                  <li><button onClick={() => navigate('privacy-policy')} className="text-plaster/75 hover:text-eucalyptus transition-colors text-start">{t('footer.privacyCompliance')}</button></li>
-                </>
-              )}
-            </ul>
-          </div>
-
+          </nav>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-plaster/65">
-          <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-          <div className="flex items-center gap-6">
-            <button onClick={() => navigate('privacy-policy')} className="hover:text-eucalyptus transition-colors duration-200 cursor-pointer font-medium">
-              {t('footer.privacy')}
-            </button>
-            <button onClick={() => navigate('terms-of-service')} className="hover:text-eucalyptus transition-colors duration-200 cursor-pointer font-medium">
-              {t('footer.terms')}
-            </button>
-            <button onClick={() => navigate('contact')} className="hover:text-eucalyptus transition-colors duration-200 cursor-pointer font-medium">
-              {t('footer.support')}
-            </button>
+        {/* Bottom bar (padded on the right so the floating language toggle never covers it) */}
+        <div className="flex flex-col-reverse gap-4 border-t border-white/10 pt-6 pb-20 sm:pb-6 sm:pr-14 2xl:pr-0 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
+            <span aria-hidden="true" className="hidden text-white/30 sm:inline">·</span>
+            <span className="inline-flex items-center gap-1.5 text-white/70">
+              <span className="flag-emoji" aria-hidden="true">🇸🇦</span>
+              <span>{t('footer.madeInSaudi')}</span>
+            </span>
           </div>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {LEGAL.map((l) => (
+              <li key={l.label}>
+                <button type="button" onClick={() => navigate(l.screen)} className={`${linkClass} !text-xs font-medium`}>
+                  {t(l.label)}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>
   );
 }
-
