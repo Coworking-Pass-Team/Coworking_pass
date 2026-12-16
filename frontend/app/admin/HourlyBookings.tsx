@@ -325,7 +325,7 @@ export default function HourlyBookingsAdmin() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold tracking-wider text-moss uppercase block">
+                <span className="text-[11px] font-bold text-moss block">
                   {t('admin.hb.metricsOverview')}
                 </span>
                 <h4 className="text-sm font-semibold text-soot mt-0.5">
@@ -337,7 +337,7 @@ export default function HourlyBookingsAdmin() {
               </div>
             </div>
             <div className="mt-4 flex items-baseline justify-between">
-              <span className="text-3xl font-serif-display font-bold text-soot">
+              <span className="text-3xl text-soot font-semibold">
                 {st.count}
               </span>
               <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.badge}`}>
@@ -351,11 +351,11 @@ export default function HourlyBookingsAdmin() {
       {/* Main Container Banner */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-soot/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-2">
             <Sparkles size={14} className="text-emerald-700" />
             <span>{t('admin.hb.hourlyBookingsManagement')}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-normal text-soot font-serif-display">
+          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
             {t('admin.hb.hourlyBookingsTable')}
           </h2>
           <p className="text-xs sm:text-sm text-moss mt-1 max-w-2xl leading-relaxed">
@@ -459,14 +459,14 @@ export default function HourlyBookingsAdmin() {
 
       {/* Bookings Grid View */}
       {loading && bookings.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-soot/10 shadow-xs">
+        <div className="text-center py-20 bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-xs">
           <RefreshCw size={28} className="animate-spin text-emerald-700 mx-auto mb-3" />
           <p className="text-sm text-soot font-medium">{t('admin.hb.loadingHourlyBookingsFromDatabase')}</p>
         </div>
       ) : filteredBookings.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-3xl border border-soot/10 shadow-xs">
+        <div className="text-center py-20 bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-xs">
           <Clock size={36} className="text-moss/40 mx-auto mb-3" />
-          <h3 className="text-lg font-semibold text-soot font-serif-display">{t('admin.hb.noHourlyBookingsFound')}</h3>
+          <h3 className="text-lg font-semibold text-soot font-semibold">{t('admin.hb.noHourlyBookingsFound')}</h3>
           <p className="text-xs text-moss mt-1">{t('admin.hb.tryAdjustingYourFilterOr')}</p>
         </div>
       ) : (
@@ -502,7 +502,7 @@ export default function HourlyBookingsAdmin() {
                         onChange={() => selection.toggle(b.id)}
                         className="w-4 h-4 rounded border-soot/30 accent-soot cursor-pointer"
                       />
-                    <span className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tracking-wider ${
+                    <span className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold ${
                       isCancelled
                         ? 'bg-rose-100 text-rose-800 border border-rose-200'
                         : isExpired
@@ -552,7 +552,7 @@ export default function HourlyBookingsAdmin() {
                             </span>
                           )}
                         </div>
-                        <h3 className="text-lg font-semibold text-soot font-serif-display leading-snug">
+                        <h3 className="text-lg font-semibold text-soot leading-snug font-semibold">
                           {b.package?.packageName ? translateMessage(b.package.packageName) : b.section ? st.roomName(b.section) : translateMessage(`${hoursText} Booking`)}
                         </h3>
                       </>

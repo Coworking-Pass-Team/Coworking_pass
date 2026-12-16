@@ -200,13 +200,13 @@ export default function SubscriptionsAdmin() {
   return (
     <div className="space-y-6">
       {/* Header and Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-6 sm:p-8 border border-soot/8 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-[1.25rem] p-6 sm:p-7 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
         <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-1">
             <Sparkles size={14} className="text-emerald-700" />
             <span>{translateMessage('Passes & Subscriptions Database')}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-normal text-soot font-serif-display">
+          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
             {t('admin.sub.subscriptionsManagement')}
           </h2>
           <p className="text-xs sm:text-sm text-moss mt-1">
@@ -299,7 +299,7 @@ export default function SubscriptionsAdmin() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                       isCancelled
                         ? 'bg-rose-100 text-rose-800 border border-rose-200'
                         : isExpired
@@ -330,7 +330,7 @@ export default function SubscriptionsAdmin() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-soot font-serif-display leading-snug">
+                  <h3 className="text-lg font-semibold text-soot leading-snug font-semibold">
                     {sub.plan?.planName || 'Membership Subscription'}
                   </h3>
 
@@ -402,7 +402,7 @@ export default function SubscriptionsAdmin() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.sub.selectUserUserid')} <span className="text-rose-600">*</span>
             </label>
             <div className="space-y-2">
@@ -430,7 +430,7 @@ export default function SubscriptionsAdmin() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.sub.selectPlanPlanid')} <span className="text-rose-600">*</span>
             </label>
             <div className="space-y-2">
@@ -460,7 +460,7 @@ export default function SubscriptionsAdmin() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.sub.startDate2')} <span className="text-rose-600">*</span>
               </label>
               <input
@@ -472,7 +472,7 @@ export default function SubscriptionsAdmin() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.sub.endDate2')} <span className="text-rose-600">*</span>
               </label>
               <input
@@ -485,7 +485,7 @@ export default function SubscriptionsAdmin() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.sub.initialStatus')}
             </label>
             <select
@@ -541,7 +541,7 @@ export default function SubscriptionsAdmin() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.sub.subscriptionStatus')} <span className="text-rose-600">*</span>
             </label>
             <select
@@ -557,7 +557,7 @@ export default function SubscriptionsAdmin() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.sub.startDate2')}
               </label>
               <input
@@ -569,7 +569,7 @@ export default function SubscriptionsAdmin() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.sub.endDate2')}
               </label>
               <input

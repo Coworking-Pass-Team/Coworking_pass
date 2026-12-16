@@ -154,11 +154,11 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Top Header Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {activeTab === 'profile' ? translateMessage('Admin Profile & Security') : activeTab === 'plans' ? 'Membership Plans Management' : 'Platform Settings'}
           </h1>
           <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
@@ -265,17 +265,17 @@ export default function AdminSettings() {
         <PayoutsAdmin />
       ) : activeTab === 'loyalty' ? (
         <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-soot/8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-[1.25rem] border border-soot/[0.08] shadow-sm">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-semibold text-moss uppercase tracking-wider bg-soot/5 px-2 py-0.5 rounded">
+                <span className="text-xs font-semibold text-moss bg-soot/5 px-2 py-0.5 rounded">
                   {t('admin.set.superAdminPortal')}
                 </span>
                 <span className="text-xs text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded-full font-medium">
                   {loyaltyRules.filter((r) => r.status === 'PENDING_APPROVAL').length} Pending Review
                 </span>
               </div>
-              <h2 className="text-2xl font-serif-display text-soot font-normal">
+              <h2 className="text-2xl text-soot font-semibold">
                 {t('admin.set.providerLoyaltyRulesProposalsReview')}
               </h2>
               <p className="text-moss text-xs sm:text-sm mt-1">
@@ -294,12 +294,12 @@ export default function AdminSettings() {
               return (
                 <div
                   key={rule.id}
-                  className="bg-white rounded-3xl border border-soot/10 p-6 shadow-sm flex flex-col justify-between space-y-4"
+                  className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-sm flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 ${
+                        className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 ${
                           isEarning
                             ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/20'
                             : 'bg-blue-500/15 text-blue-800 border border-blue-500/20'
@@ -323,7 +323,7 @@ export default function AdminSettings() {
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-serif-display text-soot font-medium">{rule.ruleName}</h3>
+                      <h3 className="text-lg text-soot font-medium font-semibold">{rule.ruleName}</h3>
                       <p className="text-xs text-moss mt-1 line-clamp-2">{rule.description || 'No description provided.'}</p>
                     </div>
 
@@ -409,7 +409,7 @@ export default function AdminSettings() {
         <div className="space-y-7">
 
           {/* Card 1: Main Admin Header Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Decorative Header Banner */}
             <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
@@ -467,7 +467,7 @@ export default function AdminSettings() {
           </div>
 
           {/* Card 2: Administrator Information */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -487,8 +487,8 @@ export default function AdminSettings() {
 
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Shield size={13} className="text-moss/80" />
                   {t('admin.set.fullAdministratorName')}
                 </div>
@@ -497,8 +497,8 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('admin.set.adminEmailAddress')}
                 </div>
@@ -507,8 +507,8 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('admin.set.directPhoneContact')}
                 </div>
@@ -517,8 +517,8 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Key size={13} className="text-moss/80" />
                   {t('admin.set.accessLevel')}
                 </div>
@@ -528,7 +528,7 @@ export default function AdminSettings() {
               </div>
 
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('admin.set.systemProvisionDate')}
                 </div>
@@ -540,7 +540,7 @@ export default function AdminSettings() {
           </div>
 
           {/* Card 3: Platform Security & Password */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -552,7 +552,7 @@ export default function AdminSettings() {
 
             <form onSubmit={handlePasswordChangeSubmit} className="space-y-4 max-w-lg">
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5">
+                <label className="block text-xs font-medium text-moss mb-1.5">
                   {t('admin.set.currentPassword')} <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -575,7 +575,7 @@ export default function AdminSettings() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5">
+                <label className="block text-xs font-medium text-moss mb-1.5">
                   {t('admin.set.newAdminPassword')} <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -598,7 +598,7 @@ export default function AdminSettings() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5">
+                <label className="block text-xs font-medium text-moss mb-1.5">
                   {t('admin.set.confirmNewPassword')} <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -635,7 +635,7 @@ export default function AdminSettings() {
         /* System Settings Tab */
         <div className="space-y-6">
           {/* Platform Operating Controls */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('admin.set.platformSystemSettings')}
             </h3>
@@ -767,7 +767,7 @@ export default function AdminSettings() {
               size="lg"
             />
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold uppercase tracking-wider text-moss">{t('admin.set.adminAvatar')}</div>
+              <div className="text-xs font-semibold text-moss">{t('admin.set.adminAvatar')}</div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -789,7 +789,7 @@ export default function AdminSettings() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5">
+            <label className="block text-xs font-medium text-moss mb-1.5">
               {t('admin.set.fullAdministratorName')} <span className="text-red-500">*</span>
             </label>
             <input
@@ -811,7 +811,7 @@ export default function AdminSettings() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5">
+            <label className="block text-xs font-medium text-moss mb-1.5">
               {t('admin.set.directPhoneContact')}
             </label>
             <input

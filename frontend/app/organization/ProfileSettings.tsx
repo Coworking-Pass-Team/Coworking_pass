@@ -212,11 +212,11 @@ export default function OrgProfile() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Top Header Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {translateMessage(activeTab === 'profile' ? 'Organization Profile' : 'Organization Settings')}
           </h1>
           <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
@@ -262,7 +262,7 @@ export default function OrgProfile() {
       {activeTab === 'profile' ? (
         <div className="space-y-7">
           {/* Card 1: Main Organization Header Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
             <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
@@ -358,7 +358,7 @@ export default function OrgProfile() {
           </div>
 
           {/* Card 2: Organization Information Section Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -379,8 +379,8 @@ export default function OrgProfile() {
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Organization Name */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Building2 size={13} className="text-moss/80" />
                   {t('org.op.organizationCompanyName')}
                 </div>
@@ -390,8 +390,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Account Owner / Representative */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Shield size={13} className="text-moss/80" />
                   {t('org.op.companyOwnerRepresentative')}
                 </div>
@@ -404,8 +404,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Industry & Sector */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Briefcase size={13} className="text-moss/80" />
                   {t('org.op.industrySector')}
                 </div>
@@ -415,8 +415,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('org.op.corporateBillingEmail')}
                 </div>
@@ -426,8 +426,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Contact Phone Number */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('org.op.contactPhoneNumber')}
                 </div>
@@ -437,8 +437,8 @@ export default function OrgProfile() {
               </div>
 
               {/* CR Number */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('org.op.commercialRegistrationCr')}
                 </div>
@@ -448,8 +448,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Organization Size */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Users size={13} className="text-moss/80" />
                   {t('org.op.totalCompanySize')}
                 </div>
@@ -459,8 +459,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Headquarters Location */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('org.op.headquartersCity')}
                 </div>
@@ -470,8 +470,8 @@ export default function OrgProfile() {
               </div>
 
               {/* Official Website */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Globe size={13} className="text-moss/80" />
                   {t('org.op.officialWebsiteUrl')}
                 </div>
@@ -482,7 +482,7 @@ export default function OrgProfile() {
 
               {/* Company Overview */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('org.op.companyDescriptionOverview')}
                 </div>
@@ -493,7 +493,7 @@ export default function OrgProfile() {
 
               {/* Account Member Since */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('org.op.corporateAccountMemberSince')}
                 </div>
@@ -505,7 +505,7 @@ export default function OrgProfile() {
           </div>
 
           {/* Card 3: Team Roster Overview */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -561,7 +561,7 @@ export default function OrgProfile() {
         /* Organization Settings Tab */
         <div className="space-y-6">
           {/* Notification Preferences */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('org.op.corporateNotificationPreferences')}
             </h3>
@@ -603,7 +603,7 @@ export default function OrgProfile() {
           </div>
 
           {/* Security & Password */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('org.op.corporateSecurityPassword')}
             </h3>
@@ -692,7 +692,7 @@ export default function OrgProfile() {
           </div>
 
           {/* Corporate Workspace Access & Billing Policies */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('org.op.corporateWorkspacePolicies')}
             </h3>

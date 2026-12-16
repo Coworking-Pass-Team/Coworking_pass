@@ -188,14 +188,14 @@ export default function CompanyTeam() {
   const departmentCount = new Set(members.map(m => m.department).filter(Boolean)).size;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
             {t('org.ct.corporateTeamAccessManagement')}
           </span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {t('org.ct.teamMembers')}
           </h1>
           <p className="text-moss text-sm mt-1">{t('org.ct.manageTeamRolesPassAccess')}</p>
@@ -250,14 +250,14 @@ export default function CompanyTeam() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
+            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
           >
             <div className="flex items-center gap-3.5">
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
               </div>
             </div>
@@ -327,8 +327,8 @@ export default function CompanyTeam() {
       </div>
 
       {/* Admin-Matching 12-Column Table Layout */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
-        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
+        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
           <div className="col-span-4">{t('org.ct.teamMemberEmail')}</div>
           <div className="col-span-3">{t('org.ct.department')}</div>
           <div className="col-span-3">{t('org.ct.companyRole')}</div>
@@ -366,7 +366,7 @@ export default function CompanyTeam() {
 
                 {/* Role Badge */}
                 <div className="col-span-3 mt-2 lg:mt-0">
-                  <span className={`text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${ROLE_BADGE[m.role]}`}>
+                  <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${ROLE_BADGE[m.role]}`}>
                     {translateMessage(m.role)}
                   </span>
                 </div>
@@ -374,7 +374,7 @@ export default function CompanyTeam() {
                 {/* Status */}
                 <div className="col-span-1 mt-2 lg:mt-0">
                   <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold capitalize ${
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold capitalize ${
                       m.status === 'active'
                         ? 'bg-emerald-500/15 text-emerald-800'
                         : 'bg-amber-500/15 text-amber-800'
@@ -431,7 +431,7 @@ export default function CompanyTeam() {
       >
         <div className="space-y-4 text-sm text-soot">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.corporateEmail')}</label>
+            <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.corporateEmail')}</label>
             <input
               type="email"
               dir="ltr"
@@ -443,7 +443,7 @@ export default function CompanyTeam() {
             <p className="text-[11px] text-moss mt-1">{t('org.ct.accountHint')}</p>
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.department')}</label>
+            <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.department')}</label>
             <input
               value={newMember.department}
               onChange={e => setNewMember(p => ({ ...p, department: e.target.value }))}
@@ -452,7 +452,7 @@ export default function CompanyTeam() {
             />
           </div>
           <div className="relative" ref={addRoleRef}>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.companyAccessRole')}</label>
+            <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.companyAccessRole')}</label>
             <button
               type="button"
               onClick={() => setAddRoleOpen(!addRoleOpen)}
@@ -518,7 +518,7 @@ export default function CompanyTeam() {
         >
           <div className="space-y-4 text-sm text-soot">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.fullName2')}</label>
+              <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.fullName2')}</label>
               <input
                 value={editModal.name}
                 onChange={e => setEditModal(p => p ? { ...p, name: e.target.value } : null)}
@@ -526,7 +526,7 @@ export default function CompanyTeam() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.department')}</label>
+              <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.department')}</label>
               <input
                 value={editModal.department}
                 onChange={e => setEditModal(p => p ? { ...p, department: e.target.value } : null)}
@@ -534,7 +534,7 @@ export default function CompanyTeam() {
               />
             </div>
             <div className="relative" ref={editRoleRef}>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('org.ct.companyRole')}</label>
+              <label className="block text-xs font-semibold text-moss mb-1">{t('org.ct.companyRole')}</label>
               <button
                 type="button"
                 onClick={() => setEditRoleOpen(!editRoleOpen)}

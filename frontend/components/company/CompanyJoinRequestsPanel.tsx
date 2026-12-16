@@ -44,7 +44,7 @@ export default function CompanyJoinRequestsPanel() {
   const dateFormat = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' });
 
   return (
-    <div className="rounded-3xl border border-amber-500/30 bg-amber-500/10 p-5 sm:p-6 shadow-2xs">
+    <div className="rounded-[1.25rem] border border-brand-gold/40 bg-gradient-to-br from-brand-gold-soft via-white to-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
       <div className="flex items-center gap-2.5 mb-3">
         <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-800 flex items-center justify-center shrink-0">
           <UserPlus size={17} />

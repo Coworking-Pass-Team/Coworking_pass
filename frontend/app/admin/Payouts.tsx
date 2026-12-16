@@ -68,25 +68,25 @@ export default function PayoutsAdmin() {
     <div className="space-y-8">
       {/* 4 Theme-Aligned Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.payo.automatedPayouts')}</span>
             <div className="w-8 h-8 rounded-xl bg-soot/5 flex items-center justify-center text-soot">
               <DollarSign size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-soot">{totalCount}</div>
+          <div className="text-2xl text-soot font-semibold">{totalCount}</div>
           <span className="text-[11px] text-moss mt-1 block">{t('admin.payo.calculatedByPlatformEngine')}</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.payo.pendingSettlement')}</span>
             <div className="w-8 h-8 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-700">
               <Clock size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-amber-950">
+          <div className="text-2xl text-amber-950 font-semibold">
             {t('common.sar')} {totalAmountDue.toLocaleString()}
           </div>
           <span className="text-[11px] text-amber-700 font-medium mt-1 block">
@@ -94,33 +94,33 @@ export default function PayoutsAdmin() {
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.payo.settledStatements')}</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700">
               <CheckCircle2 size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-emerald-950">{paidCount}</div>
+          <div className="text-2xl text-emerald-950 font-semibold">{paidCount}</div>
           <span className="text-[11px] text-emerald-700 font-medium mt-1 block">
             {t('admin.payo.transferredToPartners')}
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.payo.registeredPartners')}</span>
             <div className="w-8 h-8 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-700">
               <Building2 size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-soot">{partners.length}</div>
+          <div className="text-2xl text-soot font-semibold">{partners.length}</div>
           <span className="text-[11px] text-moss mt-1 block">{t('admin.payo.activeNetworkProviders')}</span>
         </div>
       </div>
 
       {/* Main Container */}
-      <div className="bg-white rounded-3xl border border-soot/8 shadow-sm p-6 sm:p-8">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm p-6 sm:p-8">
         {/* Header & Sync */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-soot/8">
           <div>
@@ -128,7 +128,7 @@ export default function PayoutsAdmin() {
               <Sparkles size={13} className="text-eucalyptus shrink-0" />
               <span>{t('admin.payo.automatedPostgresqlPartnerAuditLog')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-serif-display font-normal text-soot tracking-tight">
+            <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
               {t('admin.payo.partnerPayoutsRevenueShareAudit')}
             </h2>
             <p className="text-moss text-xs sm:text-sm mt-1">
@@ -199,7 +199,7 @@ export default function PayoutsAdmin() {
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-soot/10 shadow-2xs">
             <table className="w-full text-start text-xs sm:text-sm">
-              <thead className="bg-plaster-dark/60 border-b border-soot/10 text-moss uppercase tracking-wider font-semibold">
+              <thead className="bg-plaster-dark/60 border-b border-soot/10 text-moss font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">{t('admin.payo.payoutId')}</th>
                   <th className="py-3.5 px-4">{t('admin.payo.partnerBrand')}</th>

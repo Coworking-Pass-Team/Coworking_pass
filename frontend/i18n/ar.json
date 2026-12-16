@@ -580,7 +580,12 @@
     "terms": "شروط الخدمة",
     "support": "الدعم",
     "tagline": "مساحات عمل متميزة في أنحاء المملكة، تحجزها في ثوانٍ.",
-    "quickLinks": "روابط سريعة"
+    "quickLinks": "روابط سريعة",
+    "exploreByCity": "استكشف حسب المدينة",
+    "partnersSupport": "الشركاء والدعم",
+    "copyright": "© {year} مُتَّكَأ",
+    "supportTickets": "تذاكر الدعم",
+    "contactSupport": "تواصل مع الدعم"
   },
   "landing": {
     "faq": {
@@ -3064,5 +3069,126 @@
     "save": "حفظ",
     "removeLimit": "إزالة الحد",
     "errLimit": "أدخل حدًا شهريًا يساوي صفرًا أو أكثر، أو أزل الحد."
+  },
+  "shell": {
+    "groups": {
+      "overview": "نظرة عامة",
+      "marketplace": "السوق",
+      "revenue": "الإيرادات والفوترة",
+      "engagement": "التفاعل والدعم",
+      "venues": "المساحات",
+      "account": "الحساب",
+      "workspace": "مساحة العمل",
+      "people": "الفريق",
+      "workspaces": "مساحات العمل",
+      "rewards": "المكافآت"
+    },
+    "items": {
+      "hourlyBookings": "الحجوزات بالساعة",
+      "plans": "باقات العضوية",
+      "subscriptions": "الاشتراكات",
+      "payments": "المدفوعات",
+      "payouts": "تحويلات الشركاء",
+      "support": "مكتب الدعم",
+      "settings": "الإعدادات",
+      "profile": "الملف والإعدادات",
+      "companyProfile": "ملف الشركة",
+      "myBookings": "حجوزاتي",
+      "passes": "الباقات الشاملة",
+      "myProfile": "ملفي الشخصي"
+    },
+    "portal": {
+      "admin": "الإدارة العامة",
+      "provider": "بوابة الشريك",
+      "organization": "بوابة الشركة",
+      "individual": "بوابة الأعضاء"
+    },
+    "portalNav": "تنقل البوابة",
+    "collapse": "طي القائمة الجانبية",
+    "expand": "توسيع القائمة الجانبية",
+    "closeMenu": "إغلاق القائمة",
+    "pending": "{count} بانتظار الإجراء",
+    "viewMarketplace": "تصفح السوق",
+    "addSpace": "إضافة مساحة",
+    "bookForTeam": "احجز للفريق"
+  },
+  "bento": {
+    "common": {
+      "thisMonth": "هذا الشهر"
+    },
+    "ind": {
+      "personalWallet": "المحفظة الشخصية",
+      "walletCaption": "الرصيد المتاح",
+      "topUpWallet": "شحن المحفظة",
+      "explorePasses": "استكشف الباقات",
+      "pointsBadge": "{points} نقطة",
+      "noPassHint": "ادفع لكل حجز من محفظتك، أو احصل على ساعات شهرية لقاعات الاجتماعات مع الباقة.",
+      "employeeHint": "تتولى شركتك ترتيب حجوزاتك، وتظهر هنا المبالغ التي تخصصها لك.",
+      "ofHours": "من {total} ساعة",
+      "savedHint": "اضغط على القلب في أي مساحة لحفظها هنا وحجزها بسرعة."
+    },
+    "next": {
+      "eyebrow": "حجزك القادم",
+      "today": "اليوم",
+      "tomorrow": "غدًا",
+      "inDays": "بعد {count} يوم",
+      "showQr": "إظهار تذكرة الدخول",
+      "allBookings": "كل الحجوزات"
+    },
+    "quick": {
+      "eyebrow": "بداية سريعة",
+      "title": "جاهز للعمل اليوم؟",
+      "body": "اختر نوع المساحة واحجز بخطوات قليلة.",
+      "offices": "المكاتب الخاصة",
+      "officesDesc": "مكاتب وأجنحة باليوم",
+      "meeting": "قاعات الاجتماعات",
+      "meetingDesc": "احجز بالساعة",
+      "theaters": "المسارح",
+      "theatersDesc": "فعاليات ومحاضرات وتدريب"
+    },
+    "org": {
+      "members": "أعضاء الفريق: {count}",
+      "allocate": "توزيع الأرصدة",
+      "utilization": "استخدام الفريق",
+      "seatsOf": "من {total} مقعد",
+      "hoursLeft": "متبقي {remaining} من {total} ساعة",
+      "monthlySpend": "إنفاق الفريق الشهري",
+      "noSpend": "لا يوجد إنفاق بعد",
+      "upcoming": "حجوزات الفريق القادمة",
+      "roster": "قائمة الفريق",
+      "rosterEmpty": "ادعُ زملاءك من صفحة الفريق ليتمكنوا من الحجز ضمن باقة الشركة.",
+      "hrRole": "مسؤول الموارد البشرية"
+    },
+    "prov": {
+      "revenueTrend": "الإيرادات · آخر 6 أشهر",
+      "noRevenue": "لا توجد إيرادات بعد",
+      "occupancyTitle": "الإشغال الآن",
+      "booked": "محجوز",
+      "available": "متاح",
+      "viewBookings": "عرض الحجوزات",
+      "totalBookings": "إجمالي الحجوزات",
+      "avgBooking": "متوسط قيمة الحجز",
+      "liveSeats": "توفر المقاعد الآن"
+    },
+    "admin": {
+      "revenueTrend": "مسار الإيرادات · 6 أشهر",
+      "noRevenue": "لم تُسجل إيرادات بعد",
+      "bookingsThisMonth": "حجوزات هذا الشهر: {count}",
+      "mix": "تركيبة المنصة",
+      "mixUsers": "الأعضاء",
+      "mixBookings": "الحجوزات",
+      "mixSpaces": "المساحات",
+      "partners": "الشركاء",
+      "available": "متاحة",
+      "hidden": "مخفية",
+      "queue": "قائمة المهام",
+      "partnersPending": "طلبات الشركاء",
+      "partnersPendingDesc": "بانتظار مراجعتك",
+      "ticketsOpen": "تذاكر دعم مفتوحة",
+      "ticketsDesc": "أعضاء بانتظار الرد",
+      "proposals": "مقترحات الولاء",
+      "proposalsDesc": "قواعد شركاء للمراجعة",
+      "allClear": "لا يوجد ما يحتاج انتباهك الآن."
+    }
   }
 }

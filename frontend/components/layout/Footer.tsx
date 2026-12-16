@@ -1,78 +1,48 @@
 'use client';
 
+import { Mail, MapPin } from 'lucide-react';
 import { useI18n, type TranslationKey } from '@/i18n';
+import { useSpaceText } from '@/i18n/space-text';
 import LogoImage from './Logo';
 import { useApp } from '@/app/store';
 import type { Screen } from '@/types';
 
-type FooterLink = { label: TranslationKey; screen: Screen };
+const CONTACT_EMAIL = 'info@muttakasa.com';
+const CITIES = ['Riyadh', 'Jeddah', 'Makkah', 'Khobar', 'Madinah'] as const;
 
-/**
- * Four essential destinations per account state. Legal pages and support live only in the bottom bar, so nothing
- * is repeated between the two rows.
+/*
+ * Two footers, neither repeating the sticky header or the portal sidebar:
+ *  - Guests get a dark marketplace footer: brand & trust, Explore by city, Partners & support, and a legal bar.
+ *  - Signed-in members get a quiet single-row utility footer (copyright, support, legal, email).
+ * Both pad their end edge on the physical right, where the floating language button sits in either direction.
  */
-const LINKS: Record<'guest' | 'individual' | 'organization' | 'provider' | 'admin', FooterLink[]> = {
-  guest: [
-    { label: 'nav.browseSpaces', screen: 'browse' },
-    { label: 'footer.plansPricing', screen: 'pricing' },
-    { label: 'footer.listYourSpace', screen: 'choose-type' },
-    { label: 'footer.memberLogin', screen: 'login' },
-  ],
-  individual: [
-    { label: 'footer.memberDashboard', screen: 'ind-dashboard' },
-    { label: 'footer.browseWorkspaces', screen: 'browse' },
-    { label: 'footer.myActiveBookings', screen: 'my-bookings' },
-    { label: 'footer.myProfile', screen: 'ind-profile' },
-  ],
-  organization: [
-    { label: 'footer.companyDashboard', screen: 'org-dashboard' },
-    { label: 'nav.browseSpaces', screen: 'browse' },
-    { label: 'footer.teamBookings', screen: 'team-bookings' },
-    { label: 'footer.teamMembers', screen: 'company-team' },
-  ],
-  provider: [
-    { label: 'footer.providerDashboard', screen: 'provider-dashboard' },
-    { label: 'footer.myListedSpaces', screen: 'provider-spaces' },
-    { label: 'footer.reservations', screen: 'provider-bookings' },
-    { label: 'footer.partnerProfile', screen: 'provider-profile' },
-  ],
-  admin: [
-    { label: 'footer.controlPanel', screen: 'admin-dashboard' },
-    { label: 'footer.manageVenues', screen: 'admin-spaces' },
-    { label: 'footer.manageUsers', screen: 'admin-users' },
-    { label: 'footer.globalReports', screen: 'admin-reports' },
-  ],
-};
 
-const LEGAL: FooterLink[] = [
-  { label: 'footer.privacy', screen: 'privacy-policy' },
-  { label: 'footer.terms', screen: 'terms-of-service' },
-  { label: 'footer.support', screen: 'contact' },
-];
+const darkLink =
+  'rounded-md text-sm text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline focus:outline-none focus-visible:text-white focus-visible:ring-2 focus-visible:ring-brand-gold/70';
 
-const linkClass =
-  'rounded-md text-sm text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline focus:outline-none focus-visible:text-white focus-visible:ring-2 focus-visible:ring-brand-gold/70';
-
-export default function Footer() {
+function GuestFooter() {
   const { t } = useI18n();
-  const { navigate, currentUser } = useApp();
+  const st = useSpaceText();
+  const { navigate } = useApp();
+  const year = new Date().getFullYear();
 
-  const role = currentUser?.role;
-  const links = LINKS[role && role in LINKS ? (role as keyof typeof LINKS) : 'guest'];
+  const partnerLinks: Array<{ label: TranslationKey; screen: Screen }> = [
+    { label: 'footer.listYourSpace', screen: 'choose-type' },
+    { label: 'footer.supportDesk', screen: 'contact' },
+    { label: 'footer.createAccount', screen: 'signup' },
+  ];
 
   return (
     <footer className="mt-auto w-full overflow-hidden bg-soot text-white">
-      {/* A thin teal rule ties the footer to the brand accent */}
-      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-eucalyptus/70 to-transparent" />
-
+      <div aria-hidden="true" className="h-px w-full bg-gradient-to-r from-transparent via-eucalyptus/80 to-transparent" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between md:gap-12">
-          {/* Brand lockup + one-line tagline */}
-          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <div className="grid gap-10 py-12 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-12">
+          {/* Brand & trust */}
+          <div className="min-w-0 space-y-4">
             <button
               type="button"
               onClick={() => navigate('landing')}
-              className="group flex shrink-0 items-center gap-3 rounded-xl text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/70"
+              className="flex items-center gap-3 rounded-xl text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/70"
               title={t('nav.goHome')}
               aria-label={t('nav.homeAria')}
             >
@@ -81,16 +51,39 @@ export default function Footer() {
               </span>
               <span className="text-xl font-semibold text-white">{t('common.appName')}</span>
             </button>
-            <span aria-hidden="true" className="hidden h-8 w-px bg-white/15 sm:block" />
-            <p className="max-w-md text-sm leading-relaxed text-white/75">{t('footer.tagline')}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-white/70">{t('footer.tagline')}</p>
+            <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className={`${darkLink} inline-flex items-center gap-2`}>
+              <Mail size={15} className="text-[#8FD9CF]" aria-hidden="true" />
+              <span>{CONTACT_EMAIL}</span>
+            </a>
+            <p className="flex items-center gap-2 text-xs text-white/60">
+              <span className="flag-emoji" aria-hidden="true">🇸🇦</span>
+              <span>{t('footer.madeInSaudi')}</span>
+            </p>
           </div>
 
-          {/* Essential navigation for the current account */}
-          <nav aria-label={t('footer.quickLinks')}>
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7">
-              {links.map((l) => (
+          {/* Explore by city */}
+          <nav aria-label={t('footer.exploreByCity')} className="min-w-0">
+            <h2 className="mb-4 text-xs font-semibold text-[#8FD9CF]">{t('footer.exploreByCity')}</h2>
+            <ul className="space-y-2.5">
+              {CITIES.map((city) => (
+                <li key={city}>
+                  <button type="button" onClick={() => navigate('browse', { city })} className={`${darkLink} inline-flex items-center gap-2`}>
+                    <MapPin size={13} className="text-white/35" aria-hidden="true" />
+                    <span>{st.cityName(city)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Partners & support */}
+          <nav aria-label={t('footer.partnersSupport')} className="min-w-0">
+            <h2 className="mb-4 text-xs font-semibold text-[#8FD9CF]">{t('footer.partnersSupport')}</h2>
+            <ul className="space-y-2.5">
+              {partnerLinks.map((l) => (
                 <li key={l.label}>
-                  <button type="button" onClick={() => navigate(l.screen)} className={linkClass}>
+                  <button type="button" onClick={() => navigate(l.screen)} className={darkLink}>
                     {t(l.label)}
                   </button>
                 </li>
@@ -99,27 +92,76 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Bottom bar (padded on the right so the floating language toggle never covers it) */}
-        <div className="flex flex-col-reverse gap-4 border-t border-white/10 pt-6 pb-20 sm:pb-6 sm:pr-14 2xl:pr-0 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-            <span aria-hidden="true" className="hidden text-white/30 sm:inline">·</span>
-            <span className="inline-flex items-center gap-1.5 text-white/70">
-              <span className="flag-emoji" aria-hidden="true">🇸🇦</span>
-              <span>{t('footer.madeInSaudi')}</span>
-            </span>
-          </div>
+        {/* Legal bar; the end padding keeps the floating language button (bottom-right) clear */}
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 pb-20 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:pb-6 sm:pr-16 2xl:pr-0">
+          <p>{t('footer.copyright', { year })}</p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {LEGAL.map((l) => (
-              <li key={l.label}>
-                <button type="button" onClick={() => navigate(l.screen)} className={`${linkClass} !text-xs font-medium`}>
-                  {t(l.label)}
-                </button>
-              </li>
-            ))}
+            <li>
+              <button type="button" onClick={() => navigate('privacy-policy')} className={`${darkLink} !text-xs`}>
+                {t('footer.privacy')}
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => navigate('terms-of-service')} className={`${darkLink} !text-xs`}>
+                {t('footer.terms')}
+              </button>
+            </li>
           </ul>
         </div>
       </div>
     </footer>
   );
+}
+
+function AppFooter() {
+  const { t } = useI18n();
+  const { navigate, currentUser } = useApp();
+  const year = new Date().getFullYear();
+  const isAdmin = currentUser?.role === 'admin';
+
+  const links: Array<{ label: TranslationKey; screen: Screen }> = [
+    { label: 'footer.supportTickets', screen: isAdmin ? 'admin-support' : 'my-tickets' },
+    ...(isAdmin ? [] : [{ label: 'footer.contactSupport' as TranslationKey, screen: 'contact' as Screen }]),
+    { label: 'footer.privacy', screen: 'privacy-policy' },
+    { label: 'footer.terms', screen: 'terms-of-service' },
+  ];
+  const quiet =
+    'rounded-md text-xs font-medium text-moss transition-colors hover:text-soot focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]';
+
+  return (
+    <footer className="mt-auto w-full border-t border-soot/[0.08] bg-white/70">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col gap-3 pt-5 pb-20 sm:pb-5 sm:pr-20 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2.5 text-xs text-moss">
+          <span className="inline-flex items-center justify-center rounded-lg bg-white p-1 ring-1 ring-soot/10">
+            <LogoImage className="!h-5 sm:!h-5" />
+          </span>
+          <span>{t('footer.copyright', { year })}</span>
+          <span className="flag-emoji" aria-label={t('footer.madeInSaudi')} role="img">🇸🇦</span>
+        </div>
+        <nav aria-label={t('footer.quickLinks')}>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {links.map((l) => (
+              <li key={l.label}>
+                <button type="button" onClick={() => navigate(l.screen)} className={quiet}>
+                  {t(l.label)}
+                </button>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" className={quiet}>
+                {CONTACT_EMAIL}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Footer() {
+  const { currentUser } = useApp();
+  return currentUser ? <AppFooter /> : <GuestFooter />;
 }

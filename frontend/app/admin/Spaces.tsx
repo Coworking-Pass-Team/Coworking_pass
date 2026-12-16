@@ -438,14 +438,14 @@ export default function SpacesAdmin() {
   const fullyBookedCount = spaces.filter((s) => s.availableCapacity === 0).length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
             {t('admin.spaces.eyebrow')}
           </span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {t('admin.spaces.title')}
           </h1>
         </div>
@@ -494,18 +494,18 @@ export default function SpacesAdmin() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
+            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
           >
             <div className="flex items-center gap-3.5">
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
               </div>
             </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-bold shadow-2xs ${stat.badge}`}>
+            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
               {Math.round((stat.count / (spaces.length || 1)) * 100)}%
             </span>
           </div>
@@ -542,7 +542,7 @@ export default function SpacesAdmin() {
               <tab.icon size={15} />
               <span>{translateMessage(tab.label)}</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                   isSelected ? 'bg-plaster/20 text-plaster' : 'bg-plaster-dark/60 text-soot'
                 }`}
               >
@@ -628,10 +628,10 @@ export default function SpacesAdmin() {
       {categoryFilter === 'amenity-requests' ? (
         <div className="space-y-6">
           {/* Amenity Requests Header Card */}
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-2xs">
+          <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-2xs">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="max-w-xl">
-                <h2 className="text-xl font-serif-display font-medium text-soot flex items-center gap-2">
+                <h2 className="text-xl font-medium text-soot flex items-center gap-2 font-semibold">
                   <Sparkles size={20} className="text-amber-600 shrink-0" />
                   <span>{t('admin.spaces.amenityRequests')}</span>
                 </h2>
@@ -678,7 +678,7 @@ export default function SpacesAdmin() {
               .map((req) => (
                 <div
                   key={req.id}
-                  className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-2xs flex flex-col justify-between space-y-4 hover:border-soot/25 transition-all"
+                  className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-2xs flex flex-col justify-between space-y-4 hover:border-soot/25 transition-all"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -686,12 +686,12 @@ export default function SpacesAdmin() {
                         <div className="p-2 rounded-xl bg-eucalyptus/20 text-soot">
                           <Sparkles size={16} />
                         </div>
-                        <h3 className="text-base font-semibold text-soot font-serif-display">
+                        <h3 className="text-base font-semibold text-soot font-semibold">
                           {st.amenity(req.amenityName)}
                         </h3>
                       </div>
                       <span
-                        className={`text-[10px] uppercase font-bold px-2.5 py-1 rounded-full border ${
+                        className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${
                           req.status === 'APPROVED'
                             ? 'bg-emerald-500/10 text-emerald-800 border-emerald-500/30'
                             : req.status === 'REJECTED'
@@ -789,8 +789,8 @@ export default function SpacesAdmin() {
         </div>
       ) : (
         /* Table Layout for Workspaces */
-        <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
-          <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
+          <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
             <div className="col-span-5">{t('mySpaces.colName')}</div>
             <div className="col-span-2">{t('mySpaces.colCity')}</div>
             <div className="col-span-2">{t('mySpaces.colCapacity')}</div>
@@ -959,7 +959,7 @@ export default function SpacesAdmin() {
           <div className="relative w-full max-w-2xl bg-plaster-surface rounded-3xl shadow-2xl border border-soot/15 overflow-hidden z-10 flex flex-col max-h-[88vh]">
             <div className="px-6 sm:px-8 py-5 border-b border-soot/10 flex items-center justify-between bg-plaster-dark/30 shrink-0">
               <div>
-                <h3 className="text-xl font-serif-display font-medium text-soot">
+                <h3 className="text-xl font-medium text-soot font-semibold">
                   {editingSpace ? translateMessage('Edit Workspace') : translateMessage('Add New Workspace')}
                 </h3>
                 <p className="text-xs text-moss mt-0.5">{t('admin.spaces.configure')}</p>
@@ -989,7 +989,7 @@ export default function SpacesAdmin() {
               )}
 
               <div className="space-y-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss block border-b border-soot/10 pb-1.5">
+                <span className="text-[11px] font-bold text-moss block border-b border-soot/10 pb-1.5">
                   {t('admin.spaces.general')}
                 </span>
 
@@ -1158,7 +1158,7 @@ export default function SpacesAdmin() {
                   {/* Bilingual content: authored in both languages, stored as-is (never machine-translated) */}
                   <div className="sm:col-span-2 rounded-2xl border border-soot/10 bg-plaster-dark/30 p-3.5 space-y-3">
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-soot">{t('mySpaces.bilingualTitle')}</div>
+                      <div className="text-[11px] font-bold text-soot">{t('mySpaces.bilingualTitle')}</div>
                       <p className="text-[11px] text-moss mt-0.5 leading-snug">{t('mySpaces.bilingualHint')}</p>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-3">
@@ -1213,7 +1213,7 @@ export default function SpacesAdmin() {
                   {/* Operating hours */}
                   <div className="sm:col-span-2 space-y-3">
                     <div className="flex items-center justify-between border-b border-soot/10 pb-1.5">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-moss">{t('mySpaces.operatingHours')}</span>
+                      <span className="text-[11px] font-bold text-moss">{t('mySpaces.operatingHours')}</span>
                       <label className="flex items-center gap-2 text-xs font-semibold text-soot cursor-pointer">
                         <input
                           type="checkbox"
@@ -1323,7 +1323,7 @@ export default function SpacesAdmin() {
 
             {/* Booking System / Hourly Packages (الزيادة من كودهم بتصميم متناسق) */}
               <div className="rounded-2xl border border-soot/12 bg-plaster-dark/40 p-4 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss block">
+                <span className="text-[11px] font-bold text-moss block">
                   {t('admin.spaces.bookingMode')}
                 </span>
                 {isHourlyOnlySpace(form.type) ? (
@@ -1415,7 +1415,7 @@ export default function SpacesAdmin() {
               {/* Standard Pricing Section */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center justify-between border-b border-soot/10 pb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-moss">
+                  <span className="text-[11px] font-bold text-moss">
                     {isHourlyAllowed(form.type)
                       ? t('admin.spaces.ratesHall')
                       : t('admin.spaces.ratesOffice')}
@@ -1434,7 +1434,7 @@ export default function SpacesAdmin() {
                     : (['hourly', 'daily', 'monthly', 'yearly'] as const)
                   ).map((plan) => (
                     <div key={plan} className="space-y-1">
-                      <span className="block text-[10px] font-bold text-moss uppercase tracking-wider">
+                      <span className="block text-[10px] font-bold text-moss">
                         {plan === 'hourly' ? t('mySpaces.hourBaseRate') : t(`bf.planName.${plan}` as never)}
                       </span>
                       <input
@@ -1451,7 +1451,7 @@ export default function SpacesAdmin() {
                 {!isOfficeSpace(form.type) && (
                   <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
+                      <span className="text-[10px] font-bold text-soot">
                         {translateMessage('Multi-Hour Duration Pricing (‎⃁)')}
                       </span>
                       <span className="text-[10px] text-moss">{t('mySpaces.hourlyCustom')}</span>
@@ -1486,7 +1486,7 @@ export default function SpacesAdmin() {
                 {/* Multi-Month Duration Tiers (Available for ALL space types) */}
                 <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
+                    <span className="text-[10px] font-bold text-soot">
                       {translateMessage('Multi-Month Duration Pricing (‎⃁)')}
                     </span>
                     <span className="text-[10px] text-moss">{t('mySpaces.monthlyCustom')}</span>
@@ -1519,7 +1519,7 @@ export default function SpacesAdmin() {
 
               {/* Amenities */}
               <div className="space-y-3 pt-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss block border-b border-soot/10 pb-1.5">
+                <span className="text-[11px] font-bold text-moss block border-b border-soot/10 pb-1.5">
                   {t('mySpaces.availableAmenities')}
                 </span>
 
@@ -1604,7 +1604,7 @@ export default function SpacesAdmin() {
               {/* Photos Section */}
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between border-b border-soot/10 pb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-moss">
+                  <span className="text-[11px] font-bold text-moss">
                     {t('admin.spaces.photos')}
                   </span>
                   <button
@@ -1716,7 +1716,7 @@ export default function SpacesAdmin() {
                 <AlertCircle size={20} className="text-red-600" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-soot mb-1 font-serif-display">
+                <h3 className="text-base font-semibold text-soot mb-1 font-semibold">
                   {t('admin.spaces.deleteTitle')}
                 </h3>
                 <p className="text-xs text-moss leading-relaxed">
@@ -1758,7 +1758,7 @@ export default function SpacesAdmin() {
           />
           <div className="relative w-full max-w-md bg-plaster-surface rounded-3xl shadow-2xl border border-soot/15 p-6 space-y-4 z-10">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-serif-display font-medium text-soot">
+              <h3 className="text-lg font-medium text-soot font-semibold">
                 {t('admin.spaces.rejectTitle')}
               </h3>
               <button aria-label={t('common.close')}

@@ -87,25 +87,25 @@ export default function PaymentsAdmin() {
     <div className="space-y-8">
       {/* 4 Theme-Aligned Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.pay.automatedPayments')}</span>
             <div className="w-8 h-8 rounded-xl bg-soot/5 flex items-center justify-center text-soot">
               <CreditCard size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-soot">{totalCount}</div>
+          <div className="text-2xl text-soot font-semibold">{totalCount}</div>
           <span className="text-[11px] text-moss mt-1 block">{t('admin.pay.autoSyncedWithPostgresql')}</span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.pay.totalSalesVolume')}</span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700">
               <DollarSign size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-emerald-950">
+          <div className="text-2xl text-emerald-950 font-semibold">
             {t('common.sar')} {totalVolume.toLocaleString()}
           </div>
           <span className="text-[11px] text-emerald-700 font-medium mt-1 block">
@@ -113,20 +113,20 @@ export default function PaymentsAdmin() {
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.pay.failedTransactions')}</span>
             <div className="w-8 h-8 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-700">
               <XCircle size={16} />
             </div>
           </div>
-          <div className="text-2xl font-bold font-serif-display text-rose-950">{failedCount}</div>
+          <div className="text-2xl text-rose-950 font-semibold">{failedCount}</div>
           <span className="text-[11px] text-rose-700 font-medium mt-1 block">
             {t('admin.pay.autoFlaggedGatewayFailures')}
           </span>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-soot/8 shadow-2xs">
+        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-moss">{t('admin.pay.gatewayProtection')}</span>
             <div className="w-8 h-8 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-700">
@@ -139,7 +139,7 @@ export default function PaymentsAdmin() {
       </div>
 
       {/* Main Container */}
-      <div className="bg-white rounded-3xl border border-soot/8 shadow-sm p-6 sm:p-8">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm p-6 sm:p-8">
         {/* Header & Refresh */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-soot/8">
           <div>
@@ -147,7 +147,7 @@ export default function PaymentsAdmin() {
               <Sparkles size={13} className="text-eucalyptus shrink-0" />
               <span>{t('admin.pay.automatedPostgresqlAuditLog')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-serif-display font-normal text-soot tracking-tight">
+            <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
               {t('admin.pay.paymentsFinancialAuditLog')}
             </h2>
             <p className="text-moss text-xs sm:text-sm mt-1">
@@ -236,7 +236,7 @@ export default function PaymentsAdmin() {
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-soot/10 shadow-2xs">
             <table className="w-full text-start text-xs sm:text-sm">
-              <thead className="bg-plaster-dark/60 border-b border-soot/10 text-moss uppercase tracking-wider font-semibold">
+              <thead className="bg-plaster-dark/60 border-b border-soot/10 text-moss font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">{t('admin.pay.paymentId')}</th>
                   <th className="py-3.5 px-4">{t('admin.pay.user')}</th>

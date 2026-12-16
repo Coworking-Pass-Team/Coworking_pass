@@ -181,11 +181,11 @@ function ProviderProfileSettingsContent() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Top Header Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {activeTab === 'profile' ? t('prov.ps.businessProfile') : translateMessage('Provider Settings')}
           </h1>
           <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
@@ -231,7 +231,7 @@ function ProviderProfileSettingsContent() {
       {activeTab === 'profile' ? (
         <div className="space-y-7">
           {/* Card 1: Provider Profile Header Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
             <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
@@ -303,7 +303,7 @@ function ProviderProfileSettingsContent() {
           </div>
 
           {/* Card 2: Business Information Section Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -324,8 +324,8 @@ function ProviderProfileSettingsContent() {
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Business Name */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Building2 size={13} className="text-moss/80" />
                   {t('prov.ps.businessBrandName')}
                 </div>
@@ -335,8 +335,8 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Contact Manager Name */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <User size={13} className="text-moss/80" />
                   {t('prov.ps.authorizedRepresentative')}
                 </div>
@@ -346,8 +346,8 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('prov.ps.registeredEmailAddress')}
                 </div>
@@ -357,8 +357,8 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Phone Number */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('prov.ps.contactPhoneNumber')}
                 </div>
@@ -368,8 +368,8 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* CR Number */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {translateMessage('Commercial Registration (CR)')}
                 </div>
@@ -379,8 +379,8 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Location */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('prov.ps.operatingCity')}
                 </div>
@@ -391,7 +391,7 @@ function ProviderProfileSettingsContent() {
 
               {/* Website */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Globe size={13} className="text-moss/80" />
                   {t('prov.ps.officialWebsiteUrl')}
                 </div>
@@ -402,7 +402,7 @@ function ProviderProfileSettingsContent() {
 
               {/* Business Overview */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('prov.ps.businessDescriptionOperations')}
                 </div>
@@ -413,7 +413,7 @@ function ProviderProfileSettingsContent() {
 
               {/* Partner Since */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('prov.ps.partnerNetworkMemberSince')}
                 </div>
@@ -425,7 +425,7 @@ function ProviderProfileSettingsContent() {
           </div>
 
           {/* Card 3: Managed Spaces Overview */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -479,7 +479,7 @@ function ProviderProfileSettingsContent() {
         /* Provider Settings Tab */
         <div className="space-y-6">
           {/* Notification Preferences */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('prov.ps.hostingNotificationPreferences')}
             </h3>
@@ -521,7 +521,7 @@ function ProviderProfileSettingsContent() {
           </div>
 
           {/* Hosting Policies & Payouts */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('prov.ps.payoutHostingPolicies')}
             </h3>
@@ -654,7 +654,7 @@ function ProviderProfileSettingsContent() {
           <div className="space-y-5">
             {/* Business / Brand Name */}
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                 <span>{t('prov.ps.businessBrandName')} <span className="text-red-500">*</span></span>
                 <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
               </label>
@@ -673,7 +673,7 @@ function ProviderProfileSettingsContent() {
             {/* Manager Name & Phone */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                   <span>{t('prov.ps.managerContactName')} <span className="text-red-500">*</span></span>
                   <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
                 </label>
@@ -690,7 +690,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                   <span>{t('prov.ps.phoneNumber')}</span>
                   <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
                 </label>
@@ -706,7 +706,7 @@ function ProviderProfileSettingsContent() {
 
             {/* Email Address (Non-Editable) */}
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
                   <Mail size={12} />
                   <span>{t('prov.ps.registeredContactEmail')}</span>
@@ -726,7 +726,7 @@ function ProviderProfileSettingsContent() {
             {/* CR Number & Operating City */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                   <span>{t('prov.ps.crRegistrationNumber')}</span>
                   <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
                 </label>
@@ -745,7 +745,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+                <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                   <span>{t('prov.ps.operatingCity')}</span>
                   <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
                 </label>
@@ -761,7 +761,7 @@ function ProviderProfileSettingsContent() {
 
             {/* Website URL */}
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                 <span>{t('prov.ps.officialWebsite')}</span>
                 <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
               </label>
@@ -776,7 +776,7 @@ function ProviderProfileSettingsContent() {
 
             {/* Business Description */}
             <div>
-              <label className="block text-xs font-medium uppercase tracking-wider text-moss mb-1.5 flex items-center justify-between">
+              <label className="block text-xs font-medium text-moss mb-1.5 flex items-center justify-between">
                 <span>{t('prov.ps.businessSpaceOverview')}</span>
                 <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">{t('prov.ps.editable')}</span>
               </label>

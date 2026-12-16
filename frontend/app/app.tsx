@@ -7,7 +7,9 @@ import { AppProvider, useApp } from './store';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ChromeContext } from '@/components/layout/Chrome';
+import PortalShell from '@/components/layout/PortalShell';
 import CartDrawer from './CartDrawer';
+import { DashboardPage, DashboardHeader } from '@/components/ui/Dashboard';
 
 // Guest screens
 import Landing from './Landing';
@@ -70,7 +72,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export const DashboardLayout = AppLayout;
+/** The signed-in workspace shell (sidebar + utility bar) for the admin, partner and company portals. */
+export function DashboardLayout({ role, children }: { role?: string; children: React.ReactNode }) {
+  if (role === 'admin' || role === 'provider' || role === 'organization') return <PortalShell role={role}>{children}</PortalShell>;
+  // Individual members (and company employees) get the same workspace shell
+  return <PortalShell role="individual">{children}</PortalShell>;
+}
 
 export function Toast() {
   const { toast } = useApp();
@@ -106,8 +113,19 @@ function EmployeePassesRedirect() {
   return null;
 }
 
+/** Gives admin tools that are also embedded in other screens a page frame and header when opened on their own. */
+function PortalPage({ eyebrow, title, children }: { eyebrow?: string; title?: string; children: React.ReactNode }) {
+  return (
+    <DashboardPage>
+      {title && <DashboardHeader eyebrow={eyebrow} title={title} />}
+      {children}
+    </DashboardPage>
+  );
+}
+
 function Router() {
   const { nav, currentUser, logout } = useApp();
+  const { t } = useI18n();
   const publicScreens = ['landing', 'browse', 'space-details', 'pricing', 'contact', 'legal', 'privacy-policy', 'terms-of-service', 'login', 'signup', 'choose-type', 'forgot-password', 'otp-verify', 'reset-password', 'account-suspended'];
   const dashboard = currentUser?.role === 'admin' ? 'admin-dashboard' : currentUser?.role === 'organization' ? 'org-dashboard' : currentUser?.role === 'provider' ? 'provider-dashboard' : 'ind-dashboard';
   const screen = !currentUser && !publicScreens.includes(nav.screen) ? 'login'
@@ -161,16 +179,16 @@ function Router() {
   // Admin flow
   if (role === 'admin') {
     return (
-      <AppLayout>
+      <DashboardLayout role="admin">
         {screen === 'admin-dashboard' && <AdminDashboard />}
         {screen === 'admin-spaces' && <SpacesAdmin />}
         {screen === 'admin-users' && <UsersAdmin />}
         {screen === 'admin-bookings' && <BookingsAdmin />}
-        {screen === 'admin-hourly-bookings' && <HourlyBookingsAdmin />}
-        {screen === 'admin-plans' && <MembershipPlansAdmin />}
-        {screen === 'admin-subscriptions' && <SubscriptionsAdmin />}
-        {screen === 'admin-payments' && <PaymentsAdmin />}
-        {screen === 'admin-payouts' && <PayoutsAdmin />}
+        {screen === 'admin-hourly-bookings' && <PortalPage eyebrow={t('shell.groups.marketplace')} title={t('shell.items.hourlyBookings')}><HourlyBookingsAdmin /></PortalPage>}
+        {screen === 'admin-plans' && <PortalPage><MembershipPlansAdmin /></PortalPage>}
+        {screen === 'admin-subscriptions' && <PortalPage><SubscriptionsAdmin /></PortalPage>}
+        {screen === 'admin-payments' && <PortalPage eyebrow={t('shell.groups.revenue')} title={t('shell.items.payments')}><PaymentsAdmin /></PortalPage>}
+        {screen === 'admin-payouts' && <PortalPage eyebrow={t('shell.groups.revenue')} title={t('shell.items.payouts')}><PayoutsAdmin /></PortalPage>}
         {screen === 'admin-loyalty-proposals' && <LoyaltyProposalsAdmin />}
         {screen === 'admin-support' && <SupportAdmin />}
         {screen === 'admin-reports' && <Reports />}
@@ -183,14 +201,14 @@ function Router() {
         {screen === 'pricing' && <Pricing />}
         {screen === 'contact' && <Contact />}
         {(screen === 'privacy-policy' || screen === 'terms-of-service' || screen === 'legal') && <LegalPage />}
-      </AppLayout>
+      </DashboardLayout>
     );
   }
 
   // Organization flow
   if (role === 'organization') {
     return (
-      <AppLayout>
+      <DashboardLayout role="organization">
         {screen === 'org-dashboard' && <OrgDashboard />}
         {screen === 'company-bookings' && <TeamBookings />}
         {screen === 'company-team' && <CompanyTeam />}
@@ -207,14 +225,14 @@ function Router() {
         {screen === 'pricing' && <Pricing />}
         {screen === 'contact' && <Contact />}
         {(screen === 'privacy-policy' || screen === 'terms-of-service' || screen === 'legal') && <LegalPage />}
-      </AppLayout>
+      </DashboardLayout>
     );
   }
 
   // Provider flow
   if (role === 'provider') {
     return (
-      <AppLayout>
+      <DashboardLayout role="provider">
         {screen === 'provider-dashboard' && <ProviderDashboard />}
         {screen === 'provider-spaces' && <ProviderMySpaces />}
         {screen === 'provider-bookings' && <ProviderSpaceBookings />}
@@ -230,13 +248,13 @@ function Router() {
         {screen === 'pricing' && <Pricing />}
         {screen === 'contact' && <Contact />}
         {(screen === 'privacy-policy' || screen === 'terms-of-service' || screen === 'legal') && <LegalPage />}
-      </AppLayout>
+      </DashboardLayout>
     );
   }
 
   // Individual Member flow
   return (
-    <AppLayout>
+    <DashboardLayout role="individual">
       {screen === 'ind-dashboard' && <IndividualDashboard />}
       {screen === 'browse' && <Browse />}
       {screen === 'space-details' && <SpaceDetails />}
@@ -253,7 +271,7 @@ function Router() {
       {screen === 'pricing' && (currentUser.companyId ? <EmployeePassesRedirect /> : <Pricing />)}
       {screen === 'contact' && <Contact />}
       {(screen === 'privacy-policy' || screen === 'terms-of-service' || screen === 'legal') && <LegalPage />}
-    </AppLayout>
+    </DashboardLayout>
   );
 }
 

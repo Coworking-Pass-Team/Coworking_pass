@@ -15,24 +15,29 @@ import {
   AlertCircle,
   CalendarX,
   HelpCircle,
-  Sparkles
+  Sparkles,
+  PieChart,
+  ListChecks,
+  CheckCircle2,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
 import { useSpaceText } from '@/i18n/space-text';
 import { useLabels } from '@/i18n/labels';
 import { getBookingPrice } from '@/types';
 import PriceTag from '@/components/ui/PriceTag';
+import { TrendAreaChart, SegmentedBar, MiniSparkline, bucketByMonth } from '@/components/ui/DashboardCharts';
 import {
   DashboardPage,
   DashboardHeader,
   StatusPill,
-  MetricCard,
   HeroPanel,
+  BentoCard,
+  TrendBadge,
   SectionCard,
   SectionList,
+  listRowClass,
   LinkAction,
   EmptyState,
-  QuickAction,
 } from '@/components/ui/Dashboard';
 
 export interface GrowthRateResult {
@@ -130,14 +135,15 @@ export function calculateGrowthRate(
 }
 
 export default function AdminDashboard() {
-  const { t, translateMessage } = useI18n();
+  const { t, translateMessage, lang } = useI18n();
   const st = useSpaceText();
   const lb = useLabels();
-  const { spaces, users, bookings, loyaltyRules, navigate, partners, fetchPartners, fetchUsers } = useApp();
+  const { spaces, users, bookings, loyaltyRules, navigate, partners, fetchPartners, fetchUsers, supportTickets, fetchTickets } = useApp();
 
   React.useEffect(() => {
     fetchPartners().catch(() => {});
     if (fetchUsers) fetchUsers().catch(() => {});
+    if (fetchTickets) fetchTickets().catch(() => {});
   }, []);
 
   const pendingPartnersCount = partners.filter((p) => p.status === 'PENDING_APPROVAL').length;
@@ -234,12 +240,21 @@ export default function AdminDashboard() {
   const prevSpacesCount = visibleSpaces.length - newSpacesInPeriod;
   const spacesGrowth = calculateGrowthRate(visibleSpaces.length, prevSpacesCount);
 
-  // Growth badges keep the colors calculateGrowthRate picks; on the gradient card they become a solid white pill for contrast
-  const growthBadge = (g: GrowthRateResult, onDark = false) => (
-    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] tabular-nums ${onDark ? 'bg-white font-semibold text-soot' : g.badgeClass}`} dir="ltr">
-      {translateMessage(g.formatted)}
-    </span>
-  );
+  const providers = users.filter(u => u.role === 'provider');
+  const previousBookings = bookings.filter(b => b.status === 'previous');
+  const openTickets = (supportTickets || []).filter(tk => tk.status === 'open' || tk.status === 'in-progress').length;
+  const pendingProposals = (loyaltyRules || []).filter(r => r.status === 'PENDING_APPROVAL').length;
+  const queueTotal = pendingPartnersCount + openTickets + pendingProposals;
+
+  // Six-month series anchored on the latest activity month, for the hero chart and KPI sparklines
+  const paidBookings = bookings.filter(b => b.status !== 'cancelled');
+  const revenueSeries = bucketByMonth(paidBookings, b => b.createdAt || b.startDate, b => getBookingPrice(b, spaces), 6, lang, anchorDate);
+  const bookingsSeries = bucketByMonth(paidBookings, b => b.createdAt || b.startDate, () => 1, 6, lang, anchorDate).map(p => p.value);
+  const cumulative = (arr: number[], base: number) => arr.reduce<number[]>((acc, v, i) => [...acc, (i === 0 ? base : acc[i - 1]) + v], []);
+  const newUsers = bucketByMonth(nonAdminUsers, u => u.joinDate || (u as any).createdAt, () => 1, 6, lang, anchorDate).map(p => p.value);
+  const usersSeries = cumulative(newUsers, Math.max(0, nonAdminUsers.length - newUsers.reduce((a, b) => a + b, 0)));
+  const newSpaces = bucketByMonth(visibleSpaces, sp => (sp as any).createdAt, () => 1, 6, lang, anchorDate).map(p => p.value);
+  const spacesSeries = cumulative(newSpaces, Math.max(0, visibleSpaces.length - newSpaces.reduce((a, b) => a + b, 0)));
 
   return (
     <DashboardPage>
@@ -261,69 +276,157 @@ export default function AdminDashboard() {
         }
       />
 
-      {/* Pending Space Provider Requests Banner */}
-      {pendingPartnersCount > 0 && (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-brand-gold/40 bg-brand-gold-soft p-5">
-          <div className="flex items-start gap-3.5">
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-amber-700 ring-1 ring-brand-gold/40">
-              <AlertCircle size={20} aria-hidden="true" />
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold text-soot">
-                  {t('admin.dash.pendingApplications', { count: pendingPartnersCount })}
+      {/* Top tier: revenue hero with trajectory + KPI cluster */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <HeroPanel className="xl:col-span-8">
+          <div className="flex h-full flex-col gap-5">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/20">
+                  <TrendingUp size={20} aria-hidden="true" />
                 </span>
-                <StatusPill tone="warning">{t('admin.dash.actionRequired')}</StatusPill>
+                <div>
+                  <div className="text-sm font-semibold text-white">{t('admin.dash.totalRevenue')}</div>
+                  <div className="text-xs text-white/70">{t('bento.admin.revenueTrend')}</div>
+                </div>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-moss max-w-2xl">
-                {t('admin.dash.actionBody')}
-              </p>
+              <div className="text-end">
+                <div className="text-[11px] font-medium text-white/70">{t('bento.common.thisMonth')}</div>
+                <div className="mt-0.5 flex items-center justify-end gap-2">
+                  <span className="text-sm font-semibold tabular-nums text-white"><PriceTag amount={currentMonthRevenue} /></span>
+                  <TrendBadge direction={revenueGrowth.direction} onDark>{translateMessage(revenueGrowth.formatted)}</TrendBadge>
+                </div>
+              </div>
             </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate('admin-users', { filter: 'pending' })}
-            className="ui-btn-primary shrink-0 !text-xs"
-          >
-            <span>{t('admin.dash.reviewRequests')}</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
-      {/* Primary KPIs: revenue on the brand gradient, then bookings, users and spaces */}
-      <div className="space-y-3 sm:space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <HeroPanel className="!rounded-2xl !p-5">
-            <div className="flex h-full flex-col">
-              <div className="flex items-start justify-between gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/20">
-                  <TrendingUp size={18} aria-hidden="true" />
-                </span>
-                {growthBadge(revenueGrowth, true)}
-              </div>
-              <div className="mt-4 text-[1.75rem] font-semibold leading-none tabular-nums truncate">
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
+              <div className="text-4xl sm:text-5xl font-semibold leading-none tabular-nums text-white">
                 <PriceTag amount={totalRevenue} />
               </div>
-              <div className="mt-2 text-[13px] font-medium text-white/75">{t('admin.dash.totalRevenue')}</div>
+              <div className="pb-1 text-xs text-white/70 tabular-nums">
+                {t('bento.admin.bookingsThisMonth', { count: currentMonthBookings })}
+              </div>
             </div>
-          </HeroPanel>
-          <MetricCard icon={CalendarDays} tone="teal" label={t('admin.dash.activeBookings')} value={activeBookings.length} trend={growthBadge(bookingsGrowth)} />
-          <MetricCard icon={Users} tone="navy" label={t('admin.dash.totalUsers')} value={nonAdminUsers.length} trend={growthBadge(usersGrowth)} />
-          <MetricCard icon={Building2} tone="neutral" label={t('admin.dash.activeSpaces')} value={visibleSpaces.length} trend={growthBadge(spacesGrowth)} />
-        </div>
+            <TrendAreaChart
+              data={revenueSeries}
+              onDark
+              height={140}
+              ariaLabel={t('bento.admin.revenueTrend')}
+              emptyLabel={t('bento.admin.noRevenue')}
+              formatValue={(v) => <PriceTag amount={v} />}
+            />
+          </div>
+        </HeroPanel>
 
-        {/* Secondary breakdown */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <MetricCard size="sm" icon={UserCheck} tone="neutral" label={t('admin.dash.individuals')} value={individuals.length} />
-          <MetricCard size="sm" icon={Building} tone="teal" label={t('admin.dash.organizations')} value={orgs.length} />
-          <MetricCard size="sm" icon={AlertCircle} tone={fullyBooked > 0 ? 'warning' : 'neutral'} label={t('admin.dash.fullyBooked')} value={fullyBooked} />
-          <MetricCard size="sm" icon={CalendarX} tone={cancelledBookings.length > 0 ? 'danger' : 'neutral'} label={t('admin.dash.cancelled')} value={cancelledBookings.length} />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:col-span-4 xl:grid-cols-1">
+          {[
+            { key: 'bookings', icon: CalendarDays, label: t('admin.dash.activeBookings'), value: activeBookings.length, growth: bookingsGrowth, spark: bookingsSeries, tone: 'teal' as const, screen: 'admin-bookings' as const },
+            { key: 'users', icon: Users, label: t('admin.dash.totalUsers'), value: nonAdminUsers.length, growth: usersGrowth, spark: usersSeries, tone: 'royal' as const, screen: 'admin-users' as const },
+            { key: 'spaces', icon: Building2, label: t('admin.dash.activeSpaces'), value: visibleSpaces.length, growth: spacesGrowth, spark: spacesSeries, tone: 'gold' as const, screen: 'admin-spaces' as const },
+          ].map((k) => (
+            <button
+              key={k.key}
+              type="button"
+              onClick={() => navigate(k.screen)}
+              className="group flex min-w-0 items-center gap-4 rounded-[1.25rem] border border-soot/[0.08] bg-white px-5 py-4 text-start shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:-translate-y-0.5 hover:border-eucalyptus/30 hover:shadow-ambient focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--ring-focus)]"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-xs font-medium text-moss">
+                  <k.icon size={14} className="shrink-0 text-soot-light" aria-hidden="true" />
+                  <span className="truncate">{k.label}</span>
+                </span>
+                <span className="mt-1.5 flex items-center gap-2">
+                  <span className="text-2xl font-semibold leading-none tabular-nums text-soot">{k.value}</span>
+                  <TrendBadge direction={k.growth.direction}>{translateMessage(k.growth.formatted)}</TrendBadge>
+                </span>
+              </span>
+              <MiniSparkline data={k.spark} tone={k.tone} width={84} height={36} />
+            </button>
+          ))}
         </div>
       </div>
 
+      {/* Middle tier: platform mix + action queue */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+        <BentoCard className="lg:col-span-7" eyebrow={t('admin.dash.eyebrow')} title={t('bento.admin.mix')} icon={PieChart}>
+          <div className="space-y-6">
+            <div>
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-semibold text-soot">{t('bento.admin.mixUsers')}</span>
+                <span className="font-medium tabular-nums text-moss">{nonAdminUsers.length}</span>
+              </div>
+              <SegmentedBar
+                label={t('bento.admin.mixUsers')}
+                segments={[
+                  { key: 'ind', label: t('admin.dash.individuals'), value: individuals.length, tone: 'teal' },
+                  { key: 'org', label: t('admin.dash.organizations'), value: orgs.length, tone: 'royal' },
+                  { key: 'prov', label: t('bento.admin.partners'), value: providers.length, tone: 'gold' },
+                ]}
+              />
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-semibold text-soot">{t('bento.admin.mixBookings')}</span>
+                <span className="font-medium tabular-nums text-moss">{bookings.length}</span>
+              </div>
+              <SegmentedBar
+                label={t('bento.admin.mixBookings')}
+                segments={[
+                  { key: 'active', label: lb.status('active'), value: activeBookings.length, tone: 'teal' },
+                  { key: 'previous', label: lb.status('previous'), value: previousBookings.length, tone: 'navy' },
+                  { key: 'cancelled', label: t('admin.dash.cancelled'), value: cancelledBookings.length, tone: 'mist' },
+                ]}
+              />
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between text-xs">
+                <span className="font-semibold text-soot">{t('bento.admin.mixSpaces')}</span>
+                <span className="font-medium tabular-nums text-moss">{spaces.length}</span>
+              </div>
+              <SegmentedBar
+                label={t('bento.admin.mixSpaces')}
+                segments={[
+                  { key: 'available', label: t('bento.admin.available'), value: Math.max(0, visibleSpaces.length - fullyBooked), tone: 'teal' },
+                  { key: 'full', label: t('admin.dash.fullyBooked'), value: fullyBooked, tone: 'gold' },
+                  { key: 'hidden', label: t('bento.admin.hidden'), value: spaces.length - visibleSpaces.length, tone: 'mist' },
+                ]}
+              />
+            </div>
+          </div>
+        </BentoCard>
+
+        <BentoCard className="lg:col-span-5" eyebrow={t('admin.dash.actionRequired')} title={t('bento.admin.queue')} icon={ListChecks} bodyClassName="-mx-5 sm:-mx-6 -mb-5 sm:-mb-6">
+          <ul className="divide-y divide-soot/[0.06] border-t border-soot/[0.06]">
+            {[
+              { key: 'partners', icon: UserCheck, label: t('bento.admin.partnersPending'), desc: t('bento.admin.partnersPendingDesc'), count: pendingPartnersCount, onClick: () => navigate('admin-users', { filter: 'pending' }) },
+              { key: 'tickets', icon: HelpCircle, label: t('bento.admin.ticketsOpen'), desc: t('bento.admin.ticketsDesc'), count: openTickets, onClick: () => navigate('admin-support') },
+              { key: 'proposals', icon: Sparkles, label: t('bento.admin.proposals'), desc: t('bento.admin.proposalsDesc'), count: pendingProposals, onClick: () => navigate('admin-loyalty-proposals') },
+            ].map((q) => (
+              <li key={q.key}>
+                <button type="button" onClick={q.onClick} className={listRowClass}>
+                  <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${q.count > 0 ? 'bg-brand-gold-soft text-amber-700 ring-1 ring-brand-gold/40' : 'bg-mist-light text-soot-light'}`}>
+                    <q.icon size={17} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-soot">{q.label}</span>
+                    <span className="block truncate text-xs text-moss">{q.desc}</span>
+                  </span>
+                  {q.count > 0 ? (
+                    <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full bg-brand-gold px-2 text-xs font-bold tabular-nums text-soot">{q.count}</span>
+                  ) : (
+                    <CheckCircle2 size={18} className="shrink-0 text-eucalyptus" aria-hidden="true" />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {queueTotal === 0 && (
+            <p className="border-t border-soot/[0.06] px-5 py-3 text-xs font-medium text-eucalyptus-dark sm:px-6">{t('bento.admin.allClear')}</p>
+          )}
+        </BentoCard>
+      </div>
+
       {/* Recent bookings & members */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         <SectionCard
           title={t('admin.dash.recentBookings')}
           description={t('admin.dash.latestTransactions')}
@@ -386,21 +489,6 @@ export default function AdminDashboard() {
         </SectionCard>
       </div>
 
-      {/* Quick actions */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-soot">{t('dash.quickActions')}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-          {[
-            { label: t('admin.dash.qa.spaces'), desc: t('admin.dash.qa.spacesDesc'), screen: 'admin-spaces' as const, icon: Building2 },
-            { label: t('admin.dash.qa.users'), desc: t('admin.dash.qa.usersDesc'), screen: 'admin-users' as const, icon: Users },
-            { label: t('admin.dash.qa.support'), desc: t('admin.dash.qa.supportDesc'), screen: 'admin-support' as const, icon: HelpCircle },
-            { label: t('admin.dash.qa.loyalty'), desc: t('admin.dash.qa.loyaltyDesc'), screen: 'admin-loyalty-proposals' as const, icon: Sparkles },
-            { label: t('admin.dash.qa.reports'), desc: t('admin.dash.qa.reportsDesc'), screen: 'admin-reports' as const, icon: BarChart3 },
-          ].map(l => (
-            <QuickAction key={l.screen} icon={l.icon} label={l.label} description={l.desc} onClick={() => navigate(l.screen)} />
-          ))}
-        </div>
-      </section>
     </DashboardPage>
   );
 }

@@ -50,7 +50,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <DashboardLayout>
+    <DashboardLayout role={currentUser.role}>
       {currentUser.role === 'admin' && <AdminSettings />}
       {currentUser.role === 'organization' && <OrgProfile />}
       {currentUser.role === 'provider' && <ProviderProfileSettings />}

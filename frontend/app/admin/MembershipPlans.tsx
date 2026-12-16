@@ -180,13 +180,13 @@ export default function MembershipPlansAdmin() {
   return (
     <div className="space-y-6">
       {/* Header and Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-3xl p-6 sm:p-8 border border-soot/8 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-[1.25rem] p-6 sm:p-7 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
         <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-1">
             <CreditCard size={14} className="text-emerald-700" />
             <span>{t('admin.mp.productCatalog')}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-normal text-soot font-serif-display">
+          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
             {t('admin.mp.membershipPlans')}
           </h2>
           <p className="text-xs sm:text-sm text-moss mt-1">
@@ -271,7 +271,7 @@ export default function MembershipPlansAdmin() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                       isB2B 
                         ? 'bg-soot text-plaster' 
                         : 'bg-eucalyptus/20 text-soot border border-eucalyptus/30'
@@ -300,13 +300,13 @@ export default function MembershipPlansAdmin() {
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-normal font-serif-display text-soot group-hover:text-emerald-900 transition-colors">
+                  <h3 className="text-xl text-soot group-hover:text-emerald-900 transition-colors font-semibold">
                     {translateMessage(plan.planName)}
                   </h3>
 
                   <div className="mt-4 mb-5 pb-4 border-b border-soot/8">
                     <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-serif-display font-normal text-soot tracking-tight">
+                      <span className="text-3xl text-soot font-semibold">
                         {t('common.sar')} {plan.price.toLocaleString()}
                       </span>
                       <span className="text-xs text-moss">{t('admin.mp.plan')}</span>
@@ -354,7 +354,7 @@ export default function MembershipPlansAdmin() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.mp.planName')} <span className="text-rose-600">*</span>
             </label>
             <input
@@ -368,7 +368,7 @@ export default function MembershipPlansAdmin() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.mp.audienceType')} <span className="text-rose-600">*</span>
               </label>
               <select
@@ -382,7 +382,7 @@ export default function MembershipPlansAdmin() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.mp.totalAllowedVisits')} <span className="text-rose-600">*</span>
               </label>
               <input
@@ -397,7 +397,7 @@ export default function MembershipPlansAdmin() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.mp.priceSar')} <span className="text-rose-600">*</span>
             </label>
             <div className="relative">
@@ -458,7 +458,7 @@ export default function MembershipPlansAdmin() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.mp.planName')} <span className="text-rose-600">*</span>
             </label>
             <input
@@ -472,7 +472,7 @@ export default function MembershipPlansAdmin() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.mp.audienceType')} <span className="text-rose-600">*</span>
               </label>
               <select
@@ -486,7 +486,7 @@ export default function MembershipPlansAdmin() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1">
                 {t('admin.mp.totalAllowedVisits')} <span className="text-rose-600">*</span>
               </label>
               <input
@@ -501,7 +501,7 @@ export default function MembershipPlansAdmin() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-semibold text-soot mb-1">
               {t('admin.mp.priceSar')} <span className="text-rose-600">*</span>
             </label>
             <div className="relative">

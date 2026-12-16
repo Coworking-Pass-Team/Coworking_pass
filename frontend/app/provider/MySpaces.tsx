@@ -238,6 +238,18 @@ function ProviderMySpacesContent() {
     setSaved(false);
   };
 
+  // The portal's "Add space" quick action opens the new-space form directly
+  const handledAddRef = useRef(false);
+  useEffect(() => {
+    if (nav?.params?.add && !handledAddRef.current) {
+      handledAddRef.current = true;
+      openAdd();
+    }
+    if (!nav?.params?.add) handledAddRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nav?.params?.add]);
+
+
   const openEdit = (e: React.MouseEvent, space: Space) => {
     e.stopPropagation();
     setEditingSpace(space);
@@ -491,14 +503,14 @@ function ProviderMySpacesContent() {
   const fullyBookedCount = mySpaces.filter((s) => s.availableCapacity === 0).length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
             {t('mySpaces.eyebrow')}
           </span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {t('mySpaces.title')}
           </h1>
           <p className="text-moss text-sm mt-1">{t('mySpaces.subtitle')}</p>
@@ -544,18 +556,18 @@ function ProviderMySpacesContent() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
+            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
           >
             <div className="flex items-center gap-3.5">
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
               </div>
             </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-bold shadow-2xs ${stat.badge}`}>
+            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
               {Math.round((stat.count / (mySpaces.length || 1)) * 100)}%
             </span>
           </div>
@@ -585,7 +597,7 @@ function ProviderMySpacesContent() {
               <tab.icon size={15} />
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                   isSelected ? 'bg-plaster/20 text-plaster' : 'bg-plaster-dark/60 text-soot'
                 }`}
               >
@@ -661,8 +673,8 @@ function ProviderMySpacesContent() {
       </div>
 
       {/* Table Layout */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
-        <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
+        <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
           <div className="col-span-5">{t('mySpaces.colName')}</div>
           <div className="col-span-2">{t('mySpaces.colCity')}</div>
           <div className="col-span-2">{t('mySpaces.colCapacity')}</div>
@@ -854,7 +866,7 @@ function ProviderMySpacesContent() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                <label className="block text-xs font-semibold text-moss mb-1">
                   {t('mySpaces.nameEn')} <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -875,7 +887,7 @@ function ProviderMySpacesContent() {
 
               {/* City Custom Dropdown */}
               <div className="relative" ref={modalCityRef}>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                <label className="block text-xs font-semibold text-moss mb-1">
                   {t('mySpaces.colCity')} <span className="text-rose-600">*</span>
                 </label>
                 <button
@@ -982,12 +994,12 @@ function ProviderMySpacesContent() {
             {/* Bilingual content: authored in both languages, stored as-is (never machine-translated) */}
             <div className="rounded-2xl border border-soot/10 bg-plaster-dark/30 p-3.5 space-y-3">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-soot">{t('mySpaces.bilingualTitle')}</div>
+                <div className="text-[11px] font-bold text-soot">{t('mySpaces.bilingualTitle')}</div>
                 <p className="text-[11px] text-moss mt-0.5 leading-snug">{t('mySpaces.bilingualHint')}</p>
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                  <label className="block text-xs font-semibold text-moss mb-1">
                     {t('mySpaces.nameAr')}
                   </label>
                   <input
@@ -1000,7 +1012,7 @@ function ProviderMySpacesContent() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                  <label className="block text-xs font-semibold text-moss mb-1">
                     {t('mySpaces.cityAr')}
                   </label>
                   <input
@@ -1016,7 +1028,7 @@ function ProviderMySpacesContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+              <label className="block text-xs font-semibold text-moss mb-1">
                 {t('mySpaces.addressEn')} <span className="text-rose-600">*</span>
               </label>
               <input
@@ -1036,7 +1048,7 @@ function ProviderMySpacesContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+              <label className="block text-xs font-semibold text-moss mb-1">
                 {t('mySpaces.addressAr')}
               </label>
               <input
@@ -1050,7 +1062,7 @@ function ProviderMySpacesContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+              <label className="block text-xs font-semibold text-moss mb-1">
                 {t('mySpaces.descriptionEn')}
               </label>
               <textarea
@@ -1065,7 +1077,7 @@ function ProviderMySpacesContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+              <label className="block text-xs font-semibold text-moss mb-1">
                 {t('mySpaces.descriptionAr')}
               </label>
               <textarea
@@ -1082,7 +1094,7 @@ function ProviderMySpacesContent() {
             {/* Type & Capacity */}
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="relative" ref={modalTypeRef}>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                <label className="block text-xs font-semibold text-moss mb-1">
                   {t('mySpaces.type')}
                 </label>
                 <button
@@ -1132,7 +1144,7 @@ function ProviderMySpacesContent() {
 
               {currentUnits.length === 0 && (
 <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">
+                <label className="block text-xs font-semibold text-moss mb-1">
                   {t('mySpaces.totalCapacity')}
                 </label>
                 <input
@@ -1159,7 +1171,7 @@ function ProviderMySpacesContent() {
             {/* Operating hours */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between border-b border-soot/10 pb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss">{t('mySpaces.operatingHours')}</span>
+                <span className="text-[11px] font-bold text-moss">{t('mySpaces.operatingHours')}</span>
                 <label className="flex items-center gap-2 text-xs font-semibold text-soot cursor-pointer">
                   <input
                     type="checkbox"
@@ -1173,7 +1185,7 @@ function ProviderMySpacesContent() {
               {!form.is24Hours && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('mySpaces.openingTime')}</label>
+                    <label className="block text-xs font-semibold text-moss mb-1">{t('mySpaces.openingTime')}</label>
                     <input
                       type="time"
                       value={form.openingTime || '08:00'}
@@ -1182,7 +1194,7 @@ function ProviderMySpacesContent() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1">{t('mySpaces.closingTime')}</label>
+                    <label className="block text-xs font-semibold text-moss mb-1">{t('mySpaces.closingTime')}</label>
                     <input
                       type="time"
                       value={form.closingTime || '22:00'}
@@ -1198,7 +1210,7 @@ function ProviderMySpacesContent() {
             {/* Pricing Section */}
             <div className="space-y-4 pt-2">
               <div className="flex items-center justify-between border-b border-soot/10 pb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss">
+                <span className="text-[11px] font-bold text-moss">
                   {isHourlyAllowed(form.type)
                     ? t('mySpaces.ratesGroup', { category: getSpaceCategory(form.type).toUpperCase() })
                     : t('mySpaces.ratesOffice')}
@@ -1217,7 +1229,7 @@ function ProviderMySpacesContent() {
                   : (['hourly', 'daily', 'monthly', 'yearly'] as const)
                 ).map((plan) => (
                   <div key={plan} className="space-y-1">
-                    <span className="block text-[10px] font-bold text-moss uppercase tracking-wider">
+                    <span className="block text-[10px] font-bold text-moss">
                       {plan === 'hourly' ? t('mySpaces.hourBaseRate') : t(`bf.planName.${plan}` as never)}
                     </span>
                     <input
@@ -1234,7 +1246,7 @@ function ProviderMySpacesContent() {
               {!isOfficeSpace(form.type) && (
                 <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
+                    <span className="text-[10px] font-bold text-soot">
                       {t('mySpaces.multiHour')}
                     </span>
                     <span className="text-[10px] text-moss">{t('mySpaces.hourlyCustom')}</span>
@@ -1269,7 +1281,7 @@ function ProviderMySpacesContent() {
               {/* Multi-Month Duration Tiers */}
               <div className="p-3.5 rounded-2xl bg-plaster-dark/40 border border-soot/10 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-soot">
+                  <span className="text-[10px] font-bold text-soot">
                     {t('mySpaces.multiMonth')}
                   </span>
                   <span className="text-[10px] text-moss">{t('mySpaces.monthlyCustom')}</span>
@@ -1302,7 +1314,7 @@ function ProviderMySpacesContent() {
 
             {/* Images Section */}
             <div className="space-y-3 pt-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-moss block border-b border-soot/10 pb-1.5">
+              <span className="text-[11px] font-bold text-moss block border-b border-soot/10 pb-1.5">
                 {t('mySpaces.photos')}
               </span>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -1361,7 +1373,7 @@ function ProviderMySpacesContent() {
             {/* Amenities Section */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-moss block border-b border-soot/10 pb-1.5">
+                <span className="text-[11px] font-bold text-moss block border-b border-soot/10 pb-1.5">
                   {t('mySpaces.availableAmenities')}
                 </span>
                 <span className="text-[11px] text-moss">{t('mySpaces.amenityApproval')}</span>
@@ -1415,7 +1427,7 @@ function ProviderMySpacesContent() {
               {/* Provider's Custom Amenity Requests Status */}
               {myAmenityRequests && myAmenityRequests.length > 0 && (
                 <div className="mt-3 pt-3 border-t border-soot/10">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-moss block mb-2">
+                  <span className="text-[11px] font-bold text-moss block mb-2">
                     {t('mySpaces.amenityRequests')}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -1447,7 +1459,7 @@ function ProviderMySpacesContent() {
                           }
                         >
                           <span className="font-semibold">{st.amenity(req.amenityName)}</span>
-                          <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-md bg-white/60">
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/60">
                             {isApproved ? 'Approved' : isRejected ? 'Rejected' : 'Pending Admin'}
                           </span>
                           {isApproved && isSelected && (

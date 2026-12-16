@@ -16,6 +16,7 @@ import {
   CalendarRange,
   ShieldCheck,
   Search,
+  Plus,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
 import { useCompanyTeam } from '@/hooks/useCompanyTeam';
@@ -25,13 +26,15 @@ import { useSpaceText } from '@/i18n/space-text';
 import BookingQrModal from '@/components/bookings/BookingQrModal';
 import SharedWalletModal from '@/components/wallet/SharedWalletModal';
 import PriceTag from '@/components/ui/PriceTag';
+import UserAvatar from '@/components/ui/UserAvatar';
+import { RadialGauge, TrendAreaChart, bucketByMonth } from '@/components/ui/DashboardCharts';
 import {
   DashboardPage,
   DashboardHeader,
   StatusPill,
-  MetricCard,
-  MetricGrid,
   HeroPanel,
+  BentoCard,
+  StatStrip,
   ProgressBar,
   SectionCard,
   SectionList,
@@ -43,7 +46,6 @@ import {
   SectionHeading,
   FilterChips,
   SpaceTile,
-  QuickAction,
 } from '@/components/ui/Dashboard';
 import {
   Space,
@@ -121,6 +123,18 @@ export default function OrgDashboard() {
       : null;
   const daysToRenewal = passRenewalDate ? Math.ceil((passRenewalDate.getTime() - Date.now()) / (24 * 60 * 60 * 1000)) : null;
 
+  const upcomingBookings = activeBookings.slice().sort((a, b) => (a.startDate || '').localeCompare(b.startDate || ''));
+  const spendSeries = bucketByMonth(
+    orgBookings.filter((b: Booking) => b.status !== 'cancelled'),
+    (b: Booking) => b.createdAt || b.startDate,
+    (b: Booking) => getBookingPrice(b, spaces),
+    6,
+    lang,
+  );
+  const dateLocale = lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB';
+  const monthShort = (d?: string) => (d ? new Date(d + (d.length === 10 ? 'T00:00:00' : '')).toLocaleDateString(dateLocale, { month: 'short' }) : '');
+  const dayNum = (d?: string) => (d ? new Date(d + (d.length === 10 ? 'T00:00:00' : '')).getDate() : '');
+
   const orgTierName = currentUser.membershipTier || (currentUser.hasActivePass ? t('dash.org.corporateFallback') : t('dash.org.corporatePlan'));
   const walletBalance = companyWalletBalance ?? companyData?.balance ?? 0;
 
@@ -149,169 +163,163 @@ export default function OrgDashboard() {
         }
       />
 
-      {/* Wallet hero + pass details */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <HeroPanel className="lg:col-span-5 flex flex-col">
-          <div className="flex h-full flex-col justify-between gap-8">
-            <div className="flex items-start justify-between gap-3">
+      {/* Executive bento: corporate wallet hero + team utilization & spend */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <HeroPanel className="lg:col-span-7">
+          <div className="flex h-full flex-col justify-between gap-7">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/12 ring-1 ring-white/20">
                   <Wallet size={20} aria-hidden="true" />
                 </span>
                 <div>
-                  <div className="text-sm font-semibold">{t('sharedWallet.title')}</div>
+                  <div className="text-sm font-semibold text-white">{t('sharedWallet.title')}</div>
                   <div className="text-xs text-white/70">{t('dash.org.sharedPool')}</div>
                 </div>
               </div>
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${hasPass ? 'bg-white/12 text-white ring-white/25' : 'bg-brand-gold text-soot ring-brand-gold'}`}>
+                <ShieldCheck size={12} aria-hidden="true" />
+                <span className="max-w-[14rem] truncate">{passPlanName}</span>
+                <span aria-hidden="true">·</span>
+                <span>{hasPass ? t('dash.org.active') : t('dash.org.inactive')}</span>
+              </span>
             </div>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="text-4xl sm:text-[2.75rem] font-semibold leading-none tabular-nums">
+
+            <div>
+              <div className="text-4xl sm:text-5xl font-semibold leading-none tabular-nums text-white">
                 <PriceTag amount={walletBalance} />
               </div>
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-white/75">
+                <span className="inline-flex items-center gap-1.5"><Users size={13} aria-hidden="true" /> {t('bento.org.members', { count: totalMembers })}</span>
+                {hasPass && passRenewalDate && (
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <CalendarRange size={13} aria-hidden="true" />
+                    {daysToRenewal !== null && daysToRenewal > 0
+                      ? t(daysToRenewal === 1 ? 'dash.org.daysRemaining' : 'dash.org.daysRemainingMany', { count: daysToRenewal })
+                      : t('dash.org.renewalDue')}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setIsSharedWalletOpen(true)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-soot shadow-sm transition-colors hover:bg-plaster focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
+                <Plus size={13} aria-hidden="true" />
                 <span>{t('dash.org.topUp')}</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
               </button>
+              <button
+                type="button"
+                onClick={() => navigate('company-team')}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <ArrowUpRight size={13} aria-hidden="true" />
+                <span>{t('bento.org.allocate')}</span>
+              </button>
+              {!hasPass && (
+                <button
+                  type="button"
+                  onClick={() => navigate('pricing')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  {t('dash.org.viewPlans')}
+                </button>
+              )}
             </div>
           </div>
         </HeroPanel>
 
-        <SectionCard
-          className="lg:col-span-7"
-          title={passPlanName}
-          description={t('dash.org.passDetails')}
-          icon={ShieldCheck}
-          action={
-            <StatusPill tone={hasPass ? 'teal' : 'warning'} dot>
-              {hasPass ? t('dash.org.active') : t('dash.org.inactive')}
-            </StatusPill>
-          }
-        >
-          {hasPass ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-soot/[0.06]">
-              {/* Meeting room / theater hours */}
-              <div className="p-5 sm:p-6">
-                <div className="text-xs font-medium text-moss mb-2">{t('dash.org.hours')}</div>
-                {isUnlimitedHours ? (
-                  <>
-                    <div className="text-xl font-semibold text-soot">{t('dash.org.unlimited')}</div>
-                    <div className="text-[11px] text-moss mt-1.5 leading-relaxed">{t('dash.org.fairUse', { count: FAIR_USE_WEEKLY_LIMIT })}</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-xl font-semibold text-soot tabular-nums">
-                      {remainingHours} <span className="text-moss text-xs font-medium">{t('dash.org.of', { total: totalHours })}</span>
-                    </div>
-                    <div className="mt-3"><ProgressBar value={usedHours} max={totalHours} label={t('dash.org.hours')} /></div>
-                    <div className="text-[11px] text-moss mt-1.5">{t('dash.org.usedCycle', { count: usedHours })}</div>
-                  </>
+        <BentoCard className="lg:col-span-5" eyebrow={t('dash.org.passDetails')} title={t('bento.org.utilization')} icon={ShieldCheck}>
+          <div className="flex items-center gap-5">
+            <RadialGauge value={usedSeats} max={totalSeats || Math.max(usedSeats, 1)} size={112} thickness={11} tone="teal" label={t('dash.org.seatAllocation')}>
+              <span className="text-2xl font-semibold tabular-nums text-soot">{usedSeats}</span>
+              <span className="mt-1 text-[10px] font-medium text-moss">{t('bento.org.seatsOf', { total: totalSeats || '—' })}</span>
+            </RadialGauge>
+            <dl className="min-w-0 flex-1 space-y-3 text-xs">
+              <div>
+                <dt className="font-medium text-moss">{t('dash.org.hours')}</dt>
+                <dd className="mt-0.5 text-sm font-semibold tabular-nums text-soot">
+                  {!hasPass ? '—' : isUnlimitedHours ? t('dash.org.unlimited') : t('bento.org.hoursLeft', { remaining: remainingHours, total: totalHours })}
+                </dd>
+                {hasPass && !isUnlimitedHours && totalHours > 0 && (
+                  <div className="mt-1.5"><ProgressBar value={usedHours} max={totalHours} label={t('dash.org.hours')} /></div>
                 )}
               </div>
-
-              {/* Renewal */}
-              <div className="p-5 sm:p-6">
-                <div className="text-xs font-medium text-moss mb-2">{t('dash.org.renewal')}</div>
-                <div className="text-xl font-semibold text-soot tabular-nums">
+              <div>
+                <dt className="font-medium text-moss">{t('dash.org.renewal')}</dt>
+                <dd className="mt-0.5 text-sm font-semibold tabular-nums text-soot">
                   {passRenewalDate ? passRenewalDate.toLocaleDateString(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
-                </div>
-                {daysToRenewal !== null && (
-                  <div className="mt-2">
-                    <StatusPill tone={daysToRenewal <= 7 ? 'warning' : 'neutral'}>
-                      {daysToRenewal > 0 ? t(daysToRenewal === 1 ? 'dash.org.daysRemaining' : 'dash.org.daysRemainingMany', { count: daysToRenewal }) : t('dash.org.renewalDue')}
-                    </StatusPill>
-                  </div>
-                )}
+                </dd>
               </div>
-
-              {/* Seats */}
-              <div className="p-5 sm:p-6">
-                <div className="text-xs font-medium text-moss mb-2">{t('dash.org.seatAllocation')}</div>
-                <div className="text-xl font-semibold text-soot tabular-nums">
-                  {usedSeats} <span className="text-moss text-xs font-medium">{t('dash.org.seatsUsed', { total: totalSeats || '—' })}</span>
-                </div>
-                <div className="mt-3"><ProgressBar value={usedSeats} max={totalSeats} tone="navy" label={t('dash.org.seatAllocation')} /></div>
-                <div className="text-[11px] text-moss mt-1.5">{totalSeats > 0 ? t('dash.org.seatsAvailable', { count: Math.max(0, totalSeats - usedSeats) }) : t('dash.org.noSeatAllocation')}</div>
-              </div>
+            </dl>
+          </div>
+          <div className="mt-5 border-t border-soot/[0.06] pt-4">
+            <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-soot">{t('bento.org.monthlySpend')}</span>
+              <span className="font-semibold tabular-nums text-eucalyptus-dark"><PriceTag amount={spendSeries[spendSeries.length - 1]?.value || 0} /></span>
             </div>
-          ) : (
-            <div className="flex h-full flex-col items-start justify-center gap-4 p-5 sm:p-6">
-              <p className="text-sm text-moss leading-relaxed max-w-md">{t('dash.org.noPass')}</p>
-              <button type="button" onClick={() => navigate('pricing')} className="ui-btn-accent !text-xs">
-                {t('dash.org.viewPlans')}
-              </button>
-            </div>
-          )}
-        </SectionCard>
+            <TrendAreaChart
+              data={spendSeries}
+              height={108}
+              ariaLabel={t('bento.org.monthlySpend')}
+              emptyLabel={t('bento.org.noSpend')}
+              formatValue={(v) => <PriceTag amount={v} />}
+            />
+          </div>
+        </BentoCard>
       </div>
 
       {/* Employees asking to join the team */}
       <CompanyJoinRequestsPanel />
 
-      {/* Key metrics */}
-      <MetricGrid cols={5}>
-        <MetricCard icon={CalendarDays} tone="teal" label={t('dash.activeBookings')} value={activeBookings.length} />
-        <MetricCard icon={Bookmark} tone="navy" label={t('dash.totalBookings')} value={orgBookings.length} />
-        <MetricCard icon={Users} tone="neutral" label={t('footer.teamMembers')} value={totalMembers} onClick={() => navigate('company-team')} />
-        <MetricCard icon={CalendarRange} tone="neutral" label={t('dash.daysBooked')} value={totalDaysBooked} />
-        <MetricCard
-          icon={Sparkles}
-          tone="gold"
-          label={t('dash.loyaltyPoints')}
-          value={(currentUser.loyaltyPoints || 0).toLocaleString('en-US')}
-          onClick={() => navigate('loyalty')}
-          className="col-span-2 md:col-span-1"
-        />
-      </MetricGrid>
+      {/* Compact summary strip */}
+      <StatStrip
+        items={[
+          { key: 'active', icon: CalendarDays, tone: 'teal', label: t('dash.activeBookings'), value: activeBookings.length, onClick: () => navigate('team-bookings') },
+          { key: 'total', icon: Bookmark, tone: 'navy', label: t('dash.totalBookings'), value: orgBookings.length },
+          { key: 'days', icon: CalendarRange, tone: 'neutral', label: t('dash.daysBooked'), value: totalDaysBooked },
+          { key: 'points', icon: Sparkles, tone: 'gold', label: t('dash.loyaltyPoints'), value: (currentUser.loyaltyPoints || 0).toLocaleString('en-US'), onClick: () => navigate('loyalty') },
+        ]}
+      />
 
-      {/* Active bookings & saved spaces */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      {/* Operations grid: upcoming team bookings timeline + team roster */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
         <SectionCard
-          title={t('dash.org.activeTeamBookings')}
+          className="lg:col-span-7"
+          title={t('bento.org.upcoming')}
           icon={CalendarDays}
           action={<LinkAction onClick={() => navigate('team-bookings')}>{t('landing.viewAll')}</LinkAction>}
         >
-          {activeBookings.length === 0 ? (
+          {upcomingBookings.length === 0 ? (
             <EmptyState icon={CalendarDays} title={t('dash.org.noTeamBookings')} actionLabel={t('nav.browseSpaces')} onAction={() => navigate('browse')} />
           ) : (
-            <SectionList>
-              {activeBookings.slice(0, 3).map(b => (
-                <li key={b.id} className={splitRowClass}>
-                  <button type="button" onClick={() => setSelectedBookingForQr(b)} className={splitRowMainClass}>
-                    <img
-                      src={b.spaceImage || FALLBACK_SPACE_IMAGE}
-                      alt={st.bookingName(b)}
-                      className="h-12 w-12 shrink-0 rounded-xl border border-soot/[0.08] object-cover"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-soot group-hover:text-eucalyptus-dark transition-colors">{st.bookingName(b)}</span>
-                      <span className="mt-0.5 flex items-center gap-1.5 text-xs text-moss">
-                        <MapPin size={12} className="shrink-0" aria-hidden="true" />
-                        <span className="truncate">{st.bookingCity(b)}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="truncate tabular-nums">{b.startDate} {b.plan === 'hourly' && b.startTime ? `(${localizeTime(b.startTime)} – ${localizeTime(b.endTime || '')})` : (b.endDate && b.endDate !== b.startDate ? `→ ${b.endDate}` : '')}</span>
-                      </span>
-                      <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <StatusPill tone="teal">
-                          {b.plan === 'hourly' ? t(b.durationHours === 1 ? 'booking.hourlyHrs' : 'booking.hourlyHrsMany', { count: b.durationHours || 1 }) : t(('booking.planPass.' + b.plan) as never)} · {t(b.seats > 1 ? 'booking.seatMany' : 'booking.seatOne', { count: b.seats })}
-                        </StatusPill>
+            <ol className="relative px-5 py-4 sm:px-6">
+              <span aria-hidden="true" className="absolute inset-y-6 start-[2.15rem] w-px bg-soot/[0.08] sm:start-[2.4rem]" />
+              {upcomingBookings.slice(0, 4).map(b => (
+                <li key={b.id} className="relative flex items-start gap-4 py-2.5">
+                  <span className="relative z-10 flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-white text-center ring-1 ring-soot/10 shadow-2xs">
+                    <span className="text-[9px] font-semibold leading-none text-eucalyptus-dark">{monthShort(b.startDate)}</span>
+                    <span className="text-sm font-semibold leading-tight tabular-nums text-soot">{dayNum(b.startDate)}</span>
+                  </span>
+                  <div className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-soot/[0.06] bg-plaster/50 p-2.5 pe-3">
+                    <img src={b.spaceImage || FALLBACK_SPACE_IMAGE} alt={st.bookingName(b)} className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-sm font-semibold text-soot">{st.bookingName(b)}</div>
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-moss">
+                        <span className="inline-flex items-center gap-1"><MapPin size={11} aria-hidden="true" />{st.bookingCity(b)}</span>
+                        {b.plan === 'hourly' && b.startTime && <span className="tabular-nums">{localizeTime(b.startTime)} – {localizeTime(b.endTime || '')}</span>}
                         {b.employees && b.employees.length > 0 && (
-                          <StatusPill tone="neutral" icon={Users}>
-                            {getEmpName(b.employees[0]).split(' ')[0]} {b.employees.length > 1 ? `+${b.employees.length - 1}` : ''}
-                          </StatusPill>
+                          <span className="inline-flex items-center gap-1"><Users size={11} aria-hidden="true" />{getEmpName(b.employees[0]).split(' ')[0]}{b.employees.length > 1 ? ` +${b.employees.length - 1}` : ''}</span>
                         )}
-                      </span>
-                    </span>
-                  </button>
-                  <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <div className="text-sm font-semibold text-soot"><PriceTag amount={getBookingPrice(b, spaces)} /></div>
+                      </div>
+                    </div>
                     <button
                       type="button"
                       onClick={() => setSelectedBookingForQr(b)}
-                      className="inline-flex items-center gap-1 rounded-full bg-eucalyptus-dark px-2.5 py-1 text-[11px] font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-eucalyptus-dark px-2.5 py-1 text-[11px] font-semibold text-white shadow-2xs transition-colors hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
                     >
                       <QrCode size={12} aria-hidden="true" />
                       <span>{t('booking.qrPass')}</span>
@@ -319,69 +327,84 @@ export default function OrgDashboard() {
                   </div>
                 </li>
               ))}
-            </SectionList>
+            </ol>
           )}
         </SectionCard>
 
+        <SectionCard
+          className="lg:col-span-5"
+          title={t('bento.org.roster')}
+          description={t('bento.org.members', { count: totalMembers })}
+          icon={Users}
+          action={<LinkAction onClick={() => navigate('company-team')}>{t('dash.org.manageTeam')}</LinkAction>}
+        >
+          <SectionList>
+            <li className="flex items-center gap-3 px-5 py-3 sm:px-6">
+              <UserAvatar src={currentUser.avatar} name={currentUser.name} size="sm" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-semibold text-soot">{currentUser.name}</div>
+                <div className="truncate text-xs text-moss" dir="ltr">{currentUser.email}</div>
+              </div>
+              <StatusPill tone="navy">{t('bento.org.hrRole')}</StatusPill>
+            </li>
+            {employees.slice(0, 4).map((e: Employee) => (
+              <li key={e.id} className="flex items-center gap-3 px-5 py-3 sm:px-6">
+                <UserAvatar name={e.name} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold text-soot">{e.name}</div>
+                  <div className="truncate text-xs text-moss" dir="ltr">{e.email}</div>
+                </div>
+                {e.department && <StatusPill tone="neutral">{e.department}</StatusPill>}
+              </li>
+            ))}
+          </SectionList>
+          {employees.length === 0 && (
+            <p className="px-5 pb-5 pt-1 text-xs leading-relaxed text-moss sm:px-6">{t('bento.org.rosterEmpty')}</p>
+          )}
+        </SectionCard>
+      </div>
+
+      {/* Saved workspaces */}
+      {favoriteSpaces.length > 0 && (
         <SectionCard
           title={t('dash.org.savedWorkspaces')}
           icon={Star}
           action={<LinkAction onClick={() => navigate('browse')}>{t('dash.browseMore')}</LinkAction>}
         >
-          {favoriteSpaces.length === 0 ? (
-            <EmptyState icon={Star} title={t('dash.noSaved')} actionLabel={t('nav.browseSpaces')} onAction={() => navigate('browse')} />
-          ) : (
-            <SectionList>
-              {favoriteSpaces.map(space => {
-                const isHourly = isHourlyAllowed(space);
-                const targetPlan = isHourly ? 'hourly' : 'daily';
-                const planInfo = getEffectiveSpacePrice(currentUser, space, targetPlan);
-                const unitLabel = t(isHourly ? 'dash.org.perHour' : 'dash.org.perDay');
-                const displayPrice = isHourly
-                  ? (space.pricing?.hourly ?? (space.pricing?.daily ? Math.round(space.pricing.daily / 4) : 150))
-                  : (space.pricing?.daily ?? 0);
-                return (
-                  <li key={space.id}>
-                    <button type="button" onClick={() => navigate('space-details', { spaceId: space.id })} className={listRowClass}>
-                      <img
-                        src={space.images?.[0] || FALLBACK_SPACE_IMAGE}
-                        alt={st.name(space)}
-                        className="h-12 w-12 shrink-0 rounded-xl border border-soot/[0.08] object-cover"
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-soot group-hover:text-eucalyptus-dark transition-colors">{st.name(space)}</span>
-                        <span className="mt-0.5 flex items-center gap-1.5 text-xs text-moss">
-                          <MapPin size={12} className="shrink-0" aria-hidden="true" />
-                          <span className="truncate">{st.city(space)}</span>
-                          {(space.reviewCount ?? 0) > 0 && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <Star size={12} className="shrink-0 fill-brand-gold text-brand-gold" aria-hidden="true" />
-                              <span className="tabular-nums">{space.rating}</span>
-                            </>
-                          )}
-                        </span>
+          <SectionList>
+            {favoriteSpaces.slice(0, 4).map(space => {
+              const isHourly = isHourlyAllowed(space);
+              const targetPlan = isHourly ? 'hourly' : 'daily';
+              const planInfo = getEffectiveSpacePrice(currentUser, space, targetPlan);
+              const unitLabel = t(isHourly ? 'dash.org.perHour' : 'dash.org.perDay');
+              const displayPrice = isHourly
+                ? (space.pricing?.hourly ?? (space.pricing?.daily ? Math.round(space.pricing.daily / 4) : 150))
+                : (space.pricing?.daily ?? 0);
+              return (
+                <li key={space.id}>
+                  <button type="button" onClick={() => navigate('space-details', { spaceId: space.id })} className={listRowClass}>
+                    <img src={space.images?.[0] || FALLBACK_SPACE_IMAGE} alt={st.name(space)} className="h-12 w-12 shrink-0 rounded-xl border border-soot/[0.08] object-cover" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-soot group-hover:text-eucalyptus-dark transition-colors">{st.name(space)}</span>
+                      <span className="mt-0.5 flex items-center gap-1.5 text-xs text-moss">
+                        <MapPin size={12} className="shrink-0" aria-hidden="true" />
+                        <span className="truncate">{st.city(space)}</span>
                       </span>
-                      <span className="shrink-0 text-end">
-                        {planInfo.isCovered ? (
-                          <StatusPill tone="teal" icon={Check}>{t('dash.org.corporatePass')}</StatusPill>
-                        ) : planInfo.hasDiscount ? (
-                          <span className="block">
-                            <span className="block text-sm font-semibold text-soot"><PriceTag amount={planInfo.effectivePrice} /> <span className="text-xs font-normal text-moss">{unitLabel}</span></span>
-                            <span className="block text-[10px] font-semibold text-amber-800">{t('dash.passDiscount', { percent: planInfo.discountPercentage ?? 0 })}</span>
-                          </span>
-                        ) : (
-                          <span className="block text-sm font-semibold text-soot"><PriceTag amount={displayPrice} /> <span className="text-xs font-normal text-moss">{unitLabel}</span></span>
-                        )}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </SectionList>
-          )}
+                    </span>
+                    <span className="shrink-0 text-end">
+                      {planInfo.isCovered ? (
+                        <StatusPill tone="teal" icon={Check}>{t('dash.org.corporatePass')}</StatusPill>
+                      ) : (
+                        <span className="block text-sm font-semibold text-soot"><PriceTag amount={planInfo.hasDiscount ? planInfo.effectivePrice : displayPrice} /> <span className="text-xs font-normal text-moss">{unitLabel}</span></span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </SectionList>
         </SectionCard>
-      </div>
+      )}
 
       {/* Book for the team, by category */}
       <section className="space-y-5 pt-2">
@@ -428,22 +451,6 @@ export default function OrgDashboard() {
               />
             );
           })}
-        </div>
-      </section>
-
-      {/* Quick actions */}
-      <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-soot">{t('dash.quickActions')}</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <QuickAction icon={Building2} label={t('nav.browseSpaces')} description={t('dash.org.qa2')} onClick={() => navigate('browse')} />
-          <QuickAction icon={CalendarDays} label={t('footer.teamBookings')} description={t('dash.org.qa3')} onClick={() => navigate('team-bookings')} />
-          <QuickAction icon={Users} label={t('dash.org.manageTeam')} description={t('dash.org.qa4')} onClick={() => navigate('company-team')} />
-          <QuickAction
-            icon={Wallet}
-            label={t('dash.org.sharedWallet')}
-            description={t('dash.org.walletDesc', { currency: t('common.sar'), amount: walletBalance.toLocaleString() })}
-            onClick={() => setIsSharedWalletOpen(true)}
-          />
         </div>
       </section>
 

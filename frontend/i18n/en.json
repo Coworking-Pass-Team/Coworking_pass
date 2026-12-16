@@ -580,7 +580,12 @@
     "terms": "Terms of Service",
     "support": "Support",
     "tagline": "Premium workspaces across Saudi Arabia, booked in seconds.",
-    "quickLinks": "Quick links"
+    "quickLinks": "Quick links",
+    "exploreByCity": "Explore by city",
+    "partnersSupport": "Partners & support",
+    "copyright": "© {year} Muttaka",
+    "supportTickets": "Support tickets",
+    "contactSupport": "Contact support"
   },
   "landing": {
     "faq": {
@@ -3064,5 +3069,126 @@
     "save": "Save",
     "removeLimit": "Remove limit",
     "errLimit": "Enter a monthly limit of zero or more, or remove the limit."
+  },
+  "shell": {
+    "groups": {
+      "overview": "Overview",
+      "marketplace": "Marketplace",
+      "revenue": "Revenue & billing",
+      "engagement": "Engagement & care",
+      "venues": "Venues",
+      "account": "Account",
+      "workspace": "Workspace",
+      "people": "People",
+      "workspaces": "Workspaces",
+      "rewards": "Rewards"
+    },
+    "items": {
+      "hourlyBookings": "Hourly bookings",
+      "plans": "Membership plans",
+      "subscriptions": "Subscriptions",
+      "payments": "Payments",
+      "payouts": "Payouts",
+      "support": "Support desk",
+      "settings": "Settings",
+      "profile": "Profile & settings",
+      "companyProfile": "Company profile",
+      "myBookings": "My bookings",
+      "passes": "Universal passes",
+      "myProfile": "My profile"
+    },
+    "portal": {
+      "admin": "Super Admin",
+      "provider": "Partner portal",
+      "organization": "Company portal",
+      "individual": "Member portal"
+    },
+    "portalNav": "Portal navigation",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "closeMenu": "Close menu",
+    "pending": "{count} pending",
+    "viewMarketplace": "View marketplace",
+    "addSpace": "Add space",
+    "bookForTeam": "Book for team"
+  },
+  "bento": {
+    "common": {
+      "thisMonth": "This month"
+    },
+    "ind": {
+      "personalWallet": "Personal wallet",
+      "walletCaption": "Available balance",
+      "topUpWallet": "Top up wallet",
+      "explorePasses": "Explore passes",
+      "pointsBadge": "{points} pts",
+      "noPassHint": "Pay per booking from your wallet, or unlock monthly meeting-room hours with a pass.",
+      "employeeHint": "Your company arranges your bookings; funds it allocates to you appear here.",
+      "ofHours": "of {total} hrs",
+      "savedHint": "Tap the heart on any space to keep it here for one-tap booking."
+    },
+    "next": {
+      "eyebrow": "Next booking",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "In {count} days",
+      "showQr": "Show QR Pass",
+      "allBookings": "All bookings"
+    },
+    "quick": {
+      "eyebrow": "Quick start",
+      "title": "Ready to work today?",
+      "body": "Pick a space type and book in a few taps.",
+      "offices": "Private offices",
+      "officesDesc": "Desks and suites by the day",
+      "meeting": "Meeting rooms",
+      "meetingDesc": "Book by the hour",
+      "theaters": "Theaters",
+      "theatersDesc": "Events, talks and trainings"
+    },
+    "org": {
+      "members": "{count} team members",
+      "allocate": "Allocate funds",
+      "utilization": "Team utilization",
+      "seatsOf": "of {total} seats",
+      "hoursLeft": "{remaining} of {total} hrs left",
+      "monthlySpend": "Monthly team spend",
+      "noSpend": "No spend yet",
+      "upcoming": "Upcoming team bookings",
+      "roster": "Team roster",
+      "rosterEmpty": "Invite colleagues from the team page so they can book on the company plan.",
+      "hrRole": "HR admin"
+    },
+    "prov": {
+      "revenueTrend": "Revenue · last 6 months",
+      "noRevenue": "No revenue yet",
+      "occupancyTitle": "Live occupancy",
+      "booked": "Booked",
+      "available": "Available",
+      "viewBookings": "View bookings",
+      "totalBookings": "Total bookings",
+      "avgBooking": "Avg. booking value",
+      "liveSeats": "Live seat availability"
+    },
+    "admin": {
+      "revenueTrend": "Revenue trajectory · 6 months",
+      "noRevenue": "No revenue recorded yet",
+      "bookingsThisMonth": "{count} bookings this month",
+      "mix": "Platform mix",
+      "mixUsers": "Members",
+      "mixBookings": "Bookings",
+      "mixSpaces": "Spaces",
+      "partners": "Partners",
+      "available": "Available",
+      "hidden": "Hidden",
+      "queue": "Action queue",
+      "partnersPending": "Partner applications",
+      "partnersPendingDesc": "Awaiting your review",
+      "ticketsOpen": "Open support tickets",
+      "ticketsDesc": "Members waiting for a reply",
+      "proposals": "Loyalty proposals",
+      "proposalsDesc": "Partner rules to review",
+      "allClear": "All clear: nothing needs your attention right now."
+    }
   }
 }

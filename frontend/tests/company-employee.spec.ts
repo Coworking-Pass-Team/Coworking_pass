@@ -138,7 +138,7 @@ test.describe('Company employee', () => {
     test(`a booking made by the company shows in the employee's bookings with a QR code (${lang})`, async ({ page }) => {
       test.skip(!bookingVenue, 'The seeded Test Partner Hub was not available to book');
       await signIn(page, TEAM.employee1.email, lang);
-      await clickNav(page, lang === 'ar' ? '^الحجوزات$' : '^Bookings$');
+      await clickNav(page, lang === 'ar' ? '^(حجوزاتي|الحجوزات)$' : '^(My bookings|Bookings)$');
       await page.waitForTimeout(2000);
       await clickNav(page, lang === 'ar' ? 'الحجوزات بالساعة' : 'Hourly bookings');
       await expect(page.locator('body')).toContainText(lang === 'ar' ? 'مركز الشريك التجريبي' : bookingVenue, { timeout: 15000 });
@@ -184,7 +184,7 @@ test.describe('My tickets and rescheduling', () => {
 
   test('an upcoming booking can be rescheduled from My bookings (dialog opens with the rules) (en)', async ({ page }) => {
     await signIn(page, TEAM.individual.email, 'en');
-    await clickNav(page, '^Bookings$');
+    await clickNav(page, '^(My bookings|Bookings)$');
     await page.waitForTimeout(2500);
     const button = page.getByRole('button', { name: 'Reschedule' }).first();
     test.skip((await button.count()) === 0, 'The seeded account has no upcoming direct booking to move today');

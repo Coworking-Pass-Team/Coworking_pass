@@ -82,11 +82,11 @@ export default function MyTickets() {
   const isClosed = selected?.status === 'closed' || selected?.status === 'resolved';
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="portal-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">{t('tickets.eyebrow')}</span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">{t('tickets.title')}</h1>
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">{t('tickets.eyebrow')}</span>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">{t('tickets.title')}</h1>
           <p className="text-moss text-sm mt-1">{t('tickets.subtitle')}</p>
         </div>
         <div className="flex items-center gap-2">
@@ -107,12 +107,12 @@ export default function MyTickets() {
       </div>
 
       {loading && mine.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-soot/8 py-14 flex items-center justify-center gap-2 text-moss text-sm">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] py-14 flex items-center justify-center gap-2 text-moss text-sm">
           <Loader2 size={16} className="animate-spin" />
           {t('tickets.loading')}
         </div>
       ) : mine.length === 0 ? (
-        <div className="bg-white rounded-3xl border border-soot/8 py-14 px-6 text-center space-y-3">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] py-14 px-6 text-center space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-soot/8 text-moss flex items-center justify-center mx-auto">
             <LifeBuoy size={22} />
           </div>
@@ -152,7 +152,7 @@ export default function MyTickets() {
 
           {/* Conversation */}
           {selected && (
-            <div className="bg-white rounded-3xl border border-soot/10 shadow-xs flex flex-col min-h-[420px]">
+            <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-xs flex flex-col min-h-[420px]">
               <div className="p-5 border-b border-soot/8 flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">

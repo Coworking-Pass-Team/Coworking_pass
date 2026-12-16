@@ -523,3 +523,46 @@ html[dir="rtl"] input[type="password"] {
 
 /* Reserve both icon gutters even when input and wrapper directions differ. */
 .relative:has(> .absolute) > input { padding-left: 3rem; padding-right: 3rem; }
+
+/* ------------------------------------------------------------------
+   Inner portal pages (.portal-page): one calm table and list language
+   across admin, partner, company and member screens.
+   ------------------------------------------------------------------ */
+.portal-page table thead th {
+  background-color: var(--color-plaster);
+  color: var(--color-moss);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: 1px solid rgba(19, 43, 71, 0.08);
+}
+
+.portal-page table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.portal-page table tbody tr:hover {
+  background-color: rgba(246, 248, 250, 0.9);
+}
+
+.portal-page table tbody td {
+  border-bottom: 1px solid rgba(19, 43, 71, 0.05);
+}
+
+.portal-page table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.portal-page input[type='text'],
+.portal-page input[type='search'],
+.portal-page select {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.portal-page input[type='text']:focus,
+.portal-page input[type='search']:focus,
+.portal-page select:focus {
+  border-color: rgba(24, 134, 125, 0.55);
+  box-shadow: 0 0 0 4px var(--ring-focus);
+}

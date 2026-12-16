@@ -210,11 +210,11 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Top Header Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {activeTab === 'profile' ? t('ind.ps.memberProfile') : translateMessage('Account Settings')}
           </h1>
           <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
@@ -261,7 +261,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
         <div className="space-y-7">
           <CompanyMembershipCard />
           {/* Card 1: Main User Header Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 shadow-sm overflow-hidden">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
             <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
               <div
@@ -340,7 +340,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
           </div>
 
           {/* Card 2: Personal Information Section Card */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -361,8 +361,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
             {/* Information Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               {/* Full Name */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <User size={13} className="text-moss/80" />
                   {t('ind.ps.fullName')}
                 </div>
@@ -372,8 +372,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Username */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <AtSign size={13} className="text-moss/80" />
                   {t('ind.ps.username')}
                 </div>
@@ -383,8 +383,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Registered Email */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Mail size={13} className="text-moss/80" />
                   {t('ind.ps.registeredEmailAddress')}
                 </div>
@@ -394,8 +394,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Phone Number */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Phone size={13} className="text-moss/80" />
                   {t('ind.ps.contactPhoneNumber')}
                 </div>
@@ -405,8 +405,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* University / Education */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <GraduationCap size={13} className="text-moss/80" />
                   {t('ind.ps.universityEducation')}
                 </div>
@@ -416,8 +416,8 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
               </div>
 
               {/* Location */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+              <div className="bg-white rounded-2xl p-4 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <MapPin size={13} className="text-moss/80" />
                   {t('ind.ps.operatingCityLocation')}
                 </div>
@@ -428,7 +428,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
 
               {/* Bio Summary */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('ind.ps.personalBioWorkspaceFocus')}
                 </div>
@@ -439,7 +439,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
 
               {/* Member Since */}
               <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
-                <div className="text-[11px] font-medium uppercase tracking-wider text-moss mb-1 flex items-center gap-1.5">
+                <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('ind.ps.memberSince')}
                 </div>
@@ -454,7 +454,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
           <CompanyJoinRequestCard showJoinForm />
 
           {/* Card 3: Active Bookings Overview */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
@@ -509,7 +509,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
         /* Individual Settings Tab */
         <div className="space-y-6">
           {/* Notification Preferences */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('ind.ps.notificationPreferences')}
             </h3>
@@ -551,7 +551,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
           </div>
 
           {/* Security & Password */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
               {t('ind.ps.securityPassword')}
             </h3>
@@ -640,7 +640,7 @@ export default function ProfileSettings({ mode = 'profile' }: { mode?: 'profile'
           </div>
 
           {/* Payment Methods */}
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-soot/8 gap-4 flex-wrap">
               <div>
                 <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>

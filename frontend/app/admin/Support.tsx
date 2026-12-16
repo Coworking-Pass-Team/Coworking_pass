@@ -153,7 +153,7 @@ export default function SupportAdmin() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Page Title Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -161,7 +161,7 @@ export default function SupportAdmin() {
             <ShieldAlert size={14} className="text-soot" />
             <span>{t('support.eyebrow')}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {translateMessage('Support & Complaints Desk')}
           </h1>
           <p className="text-moss text-xs sm:text-sm mt-1">
@@ -208,18 +208,18 @@ export default function SupportAdmin() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
+            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
           >
             <div className="flex items-center gap-3.5">
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
               </div>
             </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-bold shadow-2xs ${stat.badge}`}>
+            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
               {stat.pct}
             </span>
           </div>
@@ -227,7 +227,7 @@ export default function SupportAdmin() {
       </div>
 
       {/* Filter & Search Toolbar */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 p-5 shadow-2xs space-y-4">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-2xs space-y-4">
         {/* Row 1: Search Input Bar & Filter Dropdowns Inline */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 relative z-30">
           {/* Search Box */}
@@ -244,7 +244,7 @@ export default function SupportAdmin() {
 
           {/* Custom Filter Dropdowns Inline */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-semibold text-soot uppercase text-xs tracking-wider flex items-center gap-1.5">
+            <span className="font-semibold text-soot text-xs flex items-center gap-1.5">
               <Filter size={13} /> {t('support.filterBy')}
             </span>
 
@@ -426,7 +426,7 @@ export default function SupportAdmin() {
       </div>
 
       {/* Tickets List Table - Full Readable Text, No Truncation */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
         {filteredTickets.length === 0 ? (
           <div className="py-16 text-center text-moss space-y-3">
             <HelpCircle size={38} className="mx-auto opacity-30 text-moss" />
@@ -439,7 +439,7 @@ export default function SupportAdmin() {
           <div className="w-full overflow-x-auto">
             <table className="w-full text-start border-collapse min-w-[900px] lg:min-w-0">
               <thead>
-                <tr className="bg-plaster-dark/40 text-moss border-b border-soot/10 font-semibold uppercase text-xs tracking-wider">
+                <tr className="bg-plaster-dark/40 text-moss border-b border-soot/10 font-semibold text-xs">
                   <th className="px-4 py-4 min-w-[130px]">{t('support.colTicket')}</th>
                   <th className="px-4 py-4 min-w-[180px]">{t('support.colCustomer')}</th>
                   <th className="px-4 py-4 min-w-[280px]">{translateMessage('Topic & Subject')}</th>
@@ -463,7 +463,7 @@ export default function SupportAdmin() {
                     >
                       {/* Ticket Number & Category Tag */}
                       <td className="px-4 py-4 align-top whitespace-nowrap">
-                        <div className="font-mono font-bold text-soot text-sm tracking-wide">
+                        <div className="font-mono font-bold text-soot text-sm">
                           {ticket.ticketNumber}
                         </div>
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg border border-soot/12 bg-soot/6 text-soot mt-1.5 whitespace-nowrap">
@@ -579,7 +579,7 @@ export default function SupportAdmin() {
               </div>
 
               <div>
-                <h3 className="text-lg font-serif-display font-medium text-soot leading-snug">
+                <h3 className="text-lg font-medium text-soot leading-snug font-semibold">
                   {selectedTicket.subject}
                 </h3>
                 <p className="text-xs text-moss mt-1 font-mono">
@@ -604,7 +604,7 @@ export default function SupportAdmin() {
 
             {/* Original Complaint / Question Message */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-soot uppercase tracking-wider block">
+              <label className="text-xs font-semibold text-soot block">
                 {t('support.memberMessage')}
               </label>
               <div className="p-4 rounded-2xl bg-plaster-surface border border-soot/12 text-xs sm:text-sm text-soot leading-relaxed whitespace-pre-wrap">
@@ -615,7 +615,7 @@ export default function SupportAdmin() {
             {/* Reply thread saved in the TicketReply table */}
             {selectedTicket.replies && selectedTicket.replies.length > 0 && (
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-soot uppercase tracking-wider block">{t('support.conversation')}</label>
+                <label className="text-xs font-semibold text-soot block">{t('support.conversation')}</label>
                 <div className="space-y-2 max-h-52 overflow-y-auto">
                   {selectedTicket.replies.map((r) => (
                     <div key={r.id} className={`p-3 rounded-2xl border text-xs sm:text-sm whitespace-pre-wrap ${r.userId === selectedTicket.userId ? 'bg-plaster-surface border-soot/12' : 'bg-eucalyptus/15 border-eucalyptus/30'}`}>
@@ -630,7 +630,7 @@ export default function SupportAdmin() {
             {/* Proof Attachment Image */}
             {selectedTicket.attachedImage && (
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-soot uppercase tracking-wider block flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-soot block flex items-center gap-1.5">
                   <Paperclip size={13} className="text-moss" />
                   {t('support.proofDoc')}
                 </label>
@@ -652,7 +652,7 @@ export default function SupportAdmin() {
 
             {/* Admin Response Input */}
             <div className="space-y-2 pt-2 border-t border-soot/10">
-              <label className="text-xs font-semibold text-soot uppercase tracking-wider block flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-soot block flex items-center gap-1.5">
                 <MessageSquare size={13} className="text-moss" />
                 {t('support.sendResponse')}
               </label>
@@ -678,7 +678,7 @@ export default function SupportAdmin() {
 
             {/* Internal Admin Notes */}
             <div className="space-y-2 pt-2 border-t border-soot/10">
-              <label className="text-xs font-semibold text-soot uppercase tracking-wider block flex items-center gap-1.5">
+              <label className="text-xs font-semibold text-soot block flex items-center gap-1.5">
                 <FileText size={13} className="text-moss" />
                 {translateMessage('Internal Admin Notes (Staff only)')}
               </label>
@@ -693,7 +693,7 @@ export default function SupportAdmin() {
 
             {/* Quick Status Update Buttons - Matching Bookings Admin */}
             <div className="space-y-2 pt-3 border-t border-soot/10">
-              <span className="text-xs font-semibold text-soot block uppercase tracking-wider">
+              <span className="text-xs font-semibold text-soot block">
                 {t('support.updateStatus')}
               </span>
               <div className="grid grid-cols-3 gap-2.5">

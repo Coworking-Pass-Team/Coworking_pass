@@ -148,19 +148,19 @@ export default function ProviderLoyaltyProposals() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header Banner */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-soot/8">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-xs font-semibold tracking-wider uppercase text-moss bg-soot/5 px-2.5 py-0.5 rounded-md">
+            <span className="text-xs font-semibold text-moss bg-soot/5 px-2.5 py-0.5 rounded-md">
               {t('prov.loy.spacePartnerRewardsProgram')}
             </span>
             <span className="text-xs font-medium text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
               {t('prov.loy.adminModerated')}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display tracking-tight flex items-center gap-3">
+          <h1 className="text-3xl sm:text-4xl text-soot flex items-center gap-3 font-semibold">
             <span>{t('prov.loy.loyaltyPointsProposals')}</span>
             <Sparkles className="text-emerald-700 w-7 h-7 shrink-0 hidden sm:inline" />
           </h1>
@@ -181,7 +181,7 @@ export default function ProviderLoyaltyProposals() {
 
       {/* Metrics Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md transition-all">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-soot/10 text-soot border border-soot/15 shrink-0">
               <Award size={20} />
@@ -193,7 +193,7 @@ export default function ProviderLoyaltyProposals() {
           </div>
         </div>
 
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md transition-all">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 shrink-0">
               <CheckCircle2 size={20} />
@@ -207,7 +207,7 @@ export default function ProviderLoyaltyProposals() {
           </div>
         </div>
 
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md transition-all">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-amber-500/15 text-amber-800 border border-amber-500/30 shrink-0">
               <Clock size={20} />
@@ -221,7 +221,7 @@ export default function ProviderLoyaltyProposals() {
           </div>
         </div>
 
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md transition-all">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-rose-500/15 text-rose-800 border border-rose-500/30 shrink-0">
               <XCircle size={20} />
@@ -300,12 +300,12 @@ export default function ProviderLoyaltyProposals() {
 
       {/* Proposals List */}
       {filteredProposals.length === 0 ? (
-        <div className="bg-plaster-surface rounded-3xl border border-soot/10 p-12 text-center shadow-2xs space-y-4">
+        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-12 text-center shadow-2xs space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs">
             <Sparkles size={26} className="text-moss" />
           </div>
           <div className="max-w-md mx-auto">
-            <h3 className="text-lg font-serif-display text-soot">{t('prov.loy.noLoyaltyProposalsFound')}</h3>
+            <h3 className="text-lg text-soot font-semibold">{t('prov.loy.noLoyaltyProposalsFound')}</h3>
             <p className="text-moss text-xs sm:text-sm mt-1">
               {searchQuery || statusFilter !== 'ALL' || typeFilter !== 'ALL'
                 ? translateMessage('Try adjusting your search criteria or filter options.')
@@ -314,7 +314,7 @@ export default function ProviderLoyaltyProposals() {
           </div>
 
           <div className="pt-4 border-t border-soot/8 max-w-2xl mx-auto text-start">
-            <span className="text-xs font-bold text-moss uppercase tracking-wider block mb-3 text-center">
+            <span className="text-xs font-bold text-moss block mb-3 text-center">
               {t('prov.loy.orStartFromAPopular')}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -369,12 +369,12 @@ export default function ProviderLoyaltyProposals() {
               <div
                 key={rule.id}
                 onClick={() => setSelectedRuleDetail(rule)}
-                className="bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
+                className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${
+                      className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full font-semibold ${
                         isEarning
                           ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
                           : 'bg-blue-500/15 text-blue-800 border border-blue-500/30'
@@ -403,7 +403,7 @@ export default function ProviderLoyaltyProposals() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-serif-display font-medium text-soot group-hover:text-emerald-950 transition-colors">
+                    <h3 className="text-lg font-medium text-soot group-hover:text-emerald-950 transition-colors font-semibold">
                       {rule.ruleName}
                     </h3>
                     <p className="text-moss text-xs sm:text-sm line-clamp-2 mt-1.5 leading-relaxed">
@@ -474,7 +474,7 @@ export default function ProviderLoyaltyProposals() {
 
           {/* Rule Type Selector */}
           <div>
-            <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-soot mb-2">
               {t('prov.loy.ruleType2')}
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -518,7 +518,7 @@ export default function ProviderLoyaltyProposals() {
 
           {/* Rule Name */}
           <div>
-            <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-soot mb-1.5">
               {t('prov.loy.proposalRuleName')}
             </label>
             <input
@@ -533,7 +533,7 @@ export default function ProviderLoyaltyProposals() {
 
           {/* Applicable Workspace */}
           <div>
-            <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-soot mb-1.5">
               {t('prov.loy.targetWorkspace')}
             </label>
             <select
@@ -553,7 +553,7 @@ export default function ProviderLoyaltyProposals() {
           {/* Numeric Values Row with whitespace-nowrap and truncation protection */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5 truncate">
+              <label className="block text-xs font-bold text-soot mb-1.5 truncate">
                 {translateMessage(ruleType === 'EARNING' ? 'Points Earned *' : 'Points Required to Redeem *')}
               </label>
               <input
@@ -568,7 +568,7 @@ export default function ProviderLoyaltyProposals() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5 whitespace-nowrap">
+              <label className="block text-xs font-bold text-soot mb-1.5 whitespace-nowrap">
                 {ruleType === 'EARNING' ? 'Per Spend Amount (‎⃁) *' : 'Discount Given (‎⃁) *'}
               </label>
               <input
@@ -585,7 +585,7 @@ export default function ProviderLoyaltyProposals() {
 
           {/* Description & Business Rationale */}
           <div>
-            <label className="block text-xs font-bold text-soot uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-bold text-soot mb-1.5">
               {t('prov.loy.descriptionBusinessRationale')}
             </label>
             <textarea
@@ -648,15 +648,15 @@ export default function ProviderLoyaltyProposals() {
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-soot/8">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-moss">
+                <span className="text-[10px] font-bold text-moss">
                   {t('prov.loy.ruleName')}
                 </span>
-                <h3 className="text-xl font-serif-display text-soot font-medium">
+                <h3 className="text-xl text-soot font-medium font-semibold">
                   {selectedRuleDetail.ruleName}
                 </h3>
               </div>
               <span
-                className={`text-xs px-3 py-1 rounded-full font-bold ${
+                className={`text-xs px-3 py-1 rounded-full font-semibold ${
                   selectedRuleDetail.status === 'PENDING_APPROVAL'
                     ? 'bg-amber-500/15 text-amber-900 border border-amber-500/30'
                     : selectedRuleDetail.status === 'APPROVED'

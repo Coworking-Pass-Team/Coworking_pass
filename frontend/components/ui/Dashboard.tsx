@@ -19,7 +19,7 @@ const cx = (...parts: Array<string | false | null | undefined>) => parts.filter(
 
 export function DashboardPage({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cx('max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8', className)}>
+    <div className={cx('portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7', className)}>
       {children}
     </div>
   );
@@ -478,5 +478,144 @@ export function QuickAction({
       </span>
       <ArrowUpRight size={15} className="mt-0.5 shrink-0 text-moss/60 transition-colors group-hover:text-eucalyptus-dark" aria-hidden="true" />
     </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Bento surfaces                                                       */
+/* ------------------------------------------------------------------ */
+
+/** A white bento tile with an optional compact header (eyebrow, title, action). */
+export function BentoCard({
+  eyebrow,
+  title,
+  action,
+  icon: Icon,
+  children,
+  className = '',
+  bodyClassName = '',
+}: {
+  eyebrow?: React.ReactNode;
+  title?: React.ReactNode;
+  action?: React.ReactNode;
+  icon?: LucideIcon;
+  children: React.ReactNode;
+  className?: string;
+  bodyClassName?: string;
+}) {
+  return (
+    <section className={cx('flex min-w-0 flex-col rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]', className)}>
+      {(title || eyebrow || action) && (
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            {Icon && (
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-eucalyptus-dark">
+                <Icon size={17} aria-hidden="true" />
+              </span>
+            )}
+            <div className="min-w-0">
+              {eyebrow && <div className="truncate text-[11px] font-semibold text-eucalyptus-dark">{eyebrow}</div>}
+              {title && <h2 className="truncate text-base font-semibold text-soot">{title}</h2>}
+            </div>
+          </div>
+          {action}
+        </div>
+      )}
+      <div className={cx('min-w-0 flex-1', bodyClassName)}>{children}</div>
+    </section>
+  );
+}
+
+export type StatItem = {
+  key: string;
+  label: React.ReactNode;
+  value: React.ReactNode;
+  icon?: LucideIcon;
+  tone?: Tone;
+  hint?: React.ReactNode;
+  onClick?: () => void;
+};
+
+/**
+ * A single quiet strip of stats, divided by hairlines instead of separate boxes. Hairlines come from a 1px grid gap
+ * over a tinted background, so dividers stay correct however the columns wrap, in RTL and LTR alike.
+ * On phones the strip is two columns; an odd last item spans the full row so nothing is left orphaned.
+ */
+export function StatStrip({ items, className = '' }: { items: StatItem[]; className?: string }) {
+  if (items.length === 0) return null;
+  const n = Math.min(6, items.length) as 1 | 2 | 3 | 4 | 5 | 6;
+  const cols = {
+    1: 'grid-cols-1',
+    2: 'grid-cols-2',
+    3: 'grid-cols-2 sm:grid-cols-3',
+    4: 'grid-cols-2 lg:grid-cols-4',
+    5: 'grid-cols-2 md:grid-cols-5',
+    6: 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6',
+  }[n];
+  // Where every item fits on one row, the odd last item goes back to a single cell
+  const lastSpan = n === 3 ? 'col-span-2 sm:col-span-1' : n === 5 ? 'col-span-2 md:col-span-1' : '';
+  return (
+    <div className={cx('grid gap-px overflow-hidden rounded-[1.25rem] border border-soot/[0.08] bg-soot/[0.06] shadow-[0_1px_2px_rgba(19,43,71,0.04)]', cols, className)}>
+      {items.map((it, i) => {
+        const Icon = it.icon;
+        const inner = (
+          <>
+            {Icon && (
+              <span className={cx('inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', iconTones[it.tone || 'neutral'])}>
+                <Icon size={16} aria-hidden="true" />
+              </span>
+            )}
+            <span className="min-w-0">
+              <span className="block truncate text-lg font-semibold leading-tight text-soot tabular-nums">{it.value}</span>
+              <span className="mt-0.5 block truncate text-xs font-medium text-moss">{it.label}</span>
+              {it.hint && <span className="mt-0.5 block truncate text-[11px] font-medium text-eucalyptus-dark">{it.hint}</span>}
+            </span>
+          </>
+        );
+        const base = cx('flex min-w-0 items-center gap-3 bg-white px-4 py-4 text-start', i === items.length - 1 && lastSpan);
+        return it.onClick ? (
+          <button key={it.key} type="button" onClick={it.onClick} className={cx(base, 'transition-colors hover:bg-plaster focus:outline-none focus-visible:bg-plaster')}>
+            {inner}
+          </button>
+        ) : (
+          <div key={it.key} className={base}>{inner}</div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A growth badge (e.g. "+12% MoM"), green when up, rose when down, quiet when flat. */
+export function TrendBadge({ direction, children, onDark = false }: { direction: 'up' | 'down' | 'neutral'; children: React.ReactNode; onDark?: boolean }) {
+  const tone = onDark
+    ? direction === 'down' ? 'bg-rose-100 text-rose-800' : 'bg-white text-soot'
+    : direction === 'up' ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100' : direction === 'down' ? 'bg-rose-50 text-rose-800 ring-1 ring-rose-100' : 'bg-soot/5 text-moss ring-1 ring-soot/10';
+  return (
+    <span dir="ltr" className={cx('inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums', tone)}>
+      {direction === 'up' ? '\u2197 ' : direction === 'down' ? '\u2198 ' : ''}
+      {children}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Inner portal pages                                                   */
+/* ------------------------------------------------------------------ */
+
+/** A refined search / filter toolbar surface for list pages. */
+export function PageToolbar({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cx('flex flex-col gap-3 rounded-[1.25rem] border border-soot/[0.08] bg-white p-3 sm:p-4 shadow-[0_1px_2px_rgba(19,43,71,0.04)] md:flex-row md:flex-wrap md:items-center', className)}>
+      {children}
+    </div>
+  );
+}
+
+/** A card frame for a data table or list; tables inside get the shared `ui-table` look. */
+export function DataCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cx('overflow-hidden rounded-[1.25rem] border border-soot/[0.08] bg-white shadow-[0_1px_2px_rgba(19,43,71,0.04)]', className)}>
+      {children}
+    </div>
   );
 }

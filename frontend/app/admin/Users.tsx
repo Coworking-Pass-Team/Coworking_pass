@@ -297,14 +297,14 @@ export default function UsersAdmin() {
   const orgCount = nonAdmins.filter((u) => u.role === 'organization').length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
             {t('admin.users.eyebrow')}
           </span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {t('footer.manageUsers')}
           </h1>
         </div>
@@ -351,7 +351,7 @@ export default function UsersAdmin() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <span className="font-bold text-base text-soot font-serif-display">
+                    <span className="text-base text-soot font-semibold">
                       {partner.brandName}
                     </span>
                     <span className="text-[10px] font-semibold bg-amber-500/15 text-amber-900 border border-amber-500/30 px-2 py-0.5 rounded-full shrink-0">
@@ -468,11 +468,11 @@ export default function UsersAdmin() {
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
               </div>
             </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-bold shadow-2xs ${stat.badge}`}>
+            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
               {Math.round((stat.count / (nonAdmins.length || 1)) * 100)}%
             </span>
           </div>
@@ -598,8 +598,8 @@ export default function UsersAdmin() {
       </div>
 
       {/* Clean Table Layout Matching SpacesAdmin */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
-        <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
+        <div className="hidden md:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
           <div className="col-span-5">{t('admin.users.colUser')}</div>
           <div className="col-span-2">{t('admin.users.colRole')}</div>
           <div className="col-span-2">{t('admin.users.colStatus')}</div>
@@ -833,7 +833,7 @@ export default function UsersAdmin() {
             {/* Modal Header (Fixed) */}
             <div className="px-6 sm:px-8 py-5 border-b border-soot/10 flex items-center justify-between bg-plaster-dark/30 shrink-0 rounded-t-3xl">
               <div>
-                <h3 className="text-xl font-serif-display font-medium text-soot">
+                <h3 className="text-xl font-medium text-soot font-semibold">
                   {editingUser ? t('admin.users.editProfile') : t('admin.users.addNew')}
                 </h3>
                 <p className="text-xs text-moss mt-0.5">{t('admin.users.formSubtitle')}</p>
@@ -925,7 +925,7 @@ export default function UsersAdmin() {
 
               {role === 'organization' && (
                 <div className="p-4 rounded-2xl bg-plaster-dark/30 border border-soot/12 space-y-3.5 mt-3">
-                  <span className="text-[11px] font-bold text-soot uppercase tracking-wider block">
+                  <span className="text-[11px] font-bold text-soot block">
                     {translateMessage('Organization Details (B2B)')}
                   </span>
                   <div>
@@ -998,7 +998,7 @@ export default function UsersAdmin() {
           <div className="relative w-full max-w-lg bg-plaster-surface rounded-3xl shadow-2xl border border-soot/15 overflow-hidden z-10">
             <div className="px-6 sm:px-8 py-5 border-b border-soot/10 flex items-center justify-between bg-plaster-dark/30">
               <div>
-                <h3 className="text-xl font-serif-display font-medium text-soot">
+                <h3 className="text-xl font-medium text-soot font-semibold">
                   {t('admin.users.overview')}
                 </h3>
                 <p className="text-xs text-moss mt-0.5">{t('admin.users.profileDetails')}</p>
@@ -1166,7 +1166,7 @@ export default function UsersAdmin() {
                 <AlertCircle size={20} />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-soot mb-1 font-serif-display">
+                <h3 className="text-base font-semibold text-soot mb-1 font-semibold">
                   {selectedUser.isBlocked ? translateMessage('Unblock User Account?') : translateMessage('Block User Account?')}
                 </h3>
                 <p className="text-xs text-moss leading-relaxed">

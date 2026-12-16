@@ -129,14 +129,14 @@ function ProviderSpaceBookingsContent() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <span className="text-xs font-semibold tracking-wider uppercase text-moss block mb-1">
+          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
             {t('prov.bk.eyebrow')}
           </span>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
             {t('prov.bk.title')}
           </h1>
           <p className="text-moss text-sm mt-1">
@@ -179,14 +179,14 @@ function ProviderSpaceBookingsContent() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
+            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
           >
             <div className="flex items-center gap-3.5">
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
                 <stat.icon size={20} />
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-normal text-soot tracking-tight font-serif-display">{stat.count}</div>
+                <div className="text-2xl sm:text-3xl text-soot font-semibold">{stat.count}</div>
                 <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
               </div>
             </div>
@@ -330,8 +330,8 @@ function ProviderSpaceBookingsContent() {
       />
 
       {/* Table Layout */}
-      <div className="bg-plaster-surface rounded-3xl border border-soot/10 overflow-hidden shadow-2xs relative z-10">
-        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
+        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
           <div className="col-span-4 flex items-center gap-3">
             <input
               type="checkbox"
@@ -430,7 +430,7 @@ function ProviderSpaceBookingsContent() {
                 {/* Status & Actions */}
                 <div className="col-span-2 mt-4 lg:mt-0 flex items-center justify-end gap-3">
                   <span
-                    className={`text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider ${
+                    className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${
                       b.status === 'active'
                         ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
                         : b.status === 'previous'
@@ -471,7 +471,7 @@ function ProviderSpaceBookingsContent() {
                   className="w-14 h-14 rounded-2xl object-cover border border-soot/12 shadow-2xs"
                 />
                 <div>
-                  <h3 className="text-xl font-normal text-soot font-serif-display">
+                  <h3 className="text-xl text-soot font-semibold">
                     {sx.bookingName(selectedBooking)}
                   </h3>
                   <div className="flex items-center gap-2 text-xs text-moss mt-0.5 font-medium">
@@ -496,13 +496,13 @@ function ProviderSpaceBookingsContent() {
             <div className="p-6 space-y-6 text-sm text-soot">
               <div className="grid grid-cols-2 gap-4 bg-white/60 p-4 rounded-2xl border border-soot/8">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-moss block mb-0.5">
+                  <span className="text-[11px] font-semibold text-moss block mb-0.5">
                     {t('prov.bk.colCustomer')}
                   </span>
                   <span className="font-semibold text-soot text-base">{getUserName(selectedBooking.userId)}</span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-moss block mb-0.5">
+                  <span className="text-[11px] font-semibold text-moss block mb-0.5">
                     {t('prov.bk.bookingId')}
                   </span>
                   <span className="font-mono text-xs text-soot">{selectedBooking.id}</span>
@@ -545,12 +545,12 @@ function ProviderSpaceBookingsContent() {
               <div className="flex items-center justify-between p-4 bg-soot text-plaster rounded-2xl">
                 <div>
                   <span className="text-xs text-plaster/70 block">{t('prov.bk.totalRevenue')}</span>
-                  <span className="text-2xl font-serif-display font-normal">
+                  <span className="text-2xl font-semibold">
                     {t('common.sar')} {getBookingPrice(selectedBooking, spaces).toLocaleString()}
                   </span>
                 </div>
                 <span
-                  className={`text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider ${
+                  className={`text-xs px-3 py-1 rounded-full font-semibold ${
                     selectedBooking.status === 'active'
                       ? 'bg-emerald-500 text-slate-950'
                       : selectedBooking.status === 'previous'
@@ -564,7 +564,7 @@ function ProviderSpaceBookingsContent() {
 
               {/* Status Action Buttons */}
               <div className="pt-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-moss block mb-2">
+                <span className="text-xs font-semibold text-moss block mb-2">
                   {t('prov.bk.updateStatus')}
                 </span>
                 <div className="grid grid-cols-3 gap-2">
