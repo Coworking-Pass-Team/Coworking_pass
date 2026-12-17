@@ -1440,7 +1440,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         newWalletBalance = serverRefund.walletBalance;
       }
       fetchNotifications().catch(() => { }); // the server already recorded the refund
-      showToast(`Subscription cancelled. SAR ${(serverRefund.refundAmount ?? eligibility.refundAmount).toLocaleString()} refunded to your ${serverRefund.walletTarget === 'COMPANY' ? 'corporate shared wallet' : 'wallet'}!`, 'success');
+      showToast(`Subscription cancelled. ‎⃁ ${(serverRefund.refundAmount ?? eligibility.refundAmount).toLocaleString()} refunded to your ${serverRefund.walletTarget === 'COMPANY' ? 'corporate shared wallet' : 'wallet'}!`, 'success');
     } else if (eligibility.isEligible && eligibility.refundAmount > 0) {
       // No server subscription was found, so there is no recorded payment to refund: the server would refuse a wallet credit
       showToast('Subscription cancelled. No payment was found to refund; please contact support if you were charged.', 'info');
@@ -1492,7 +1492,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       refunded: eligibility.isEligible,
       refundAmount: eligibility.refundAmount,
       message: eligibility.isEligible
-        ? `Subscription cancelled. SAR ${eligibility.refundAmount.toLocaleString()} refunded to your wallet.`
+        ? `Subscription cancelled. ‎⃁ ${eligibility.refundAmount.toLocaleString()} refunded to your wallet.`
         : 'Subscription cancelled without refund as per policy.',
       reasons: eligibility.ineligibleReasons,
     };
@@ -2081,7 +2081,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const newBal = res.data?.company?.newBalance ?? (companyWalletBalance + amount);
       setCompanyWalletBalance(newBal);
       setCompanyData((prev: any) => prev ? { ...prev, balance: newBal } : { id: targetCompId, balance: newBal });
-      showToast(`Successfully deposited SAR ${amount.toLocaleString()} into shared wallet`, 'success');
+      showToast(`Successfully deposited ‎⃁ ${amount.toLocaleString()} into shared wallet`, 'success');
       return { success: true, message: 'Deposit successful', balance: newBal };
     } catch (err: any) {
       const msg = err.message || 'Error depositing to company wallet';
@@ -2194,7 +2194,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setCompanyWalletBalance(newBal);
         setCompanyData((prev: any) => prev ? { ...prev, balance: newBal } : { id: targetCompId, balance: newBal });
       }
-      showToast(`SAR ${amount.toLocaleString()} debited from corporate shared wallet`, 'success');
+      showToast(`‎⃁ ${amount.toLocaleString()} debited from corporate shared wallet`, 'success');
       return { success: true, message: 'Withdrawal successful', balance: newBal };
     } catch (err: any) {
       const msg = err.message || 'Failed to debit corporate wallet';
@@ -4758,7 +4758,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
       const suffix = paid
         ? refunded
-          ? `SAR ${Math.round(paid.amount * 100) / 100} was returned to your wallet.`
+          ? `‎⃁ ${Math.round(paid.amount * 100) / 100} was returned to your wallet.`
           : 'The wallet refund did not complete; please contact support.'
         : '';
       showToast(`${translateMessage(reason)}${suffix ? ' ' + translateMessage(suffix) : ''}`, 'error');
@@ -5133,9 +5133,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (eligible) {
         if (refundMethod === 'wallet') {
           // The wallet balance is updated from the server response once the refund is credited
-          msg = `Booking cancelled. SAR ${price.toLocaleString()} refund is being credited to your ${currentUser.role === 'organization' ? 'corporate shared wallet' : 'wallet'}.`;
+          msg = `Booking cancelled. ‎⃁ ${price.toLocaleString()} refund is being credited to your ${currentUser.role === 'organization' ? 'corporate shared wallet' : 'wallet'}.`;
         } else {
-          msg = `Booking cancelled. Refund of SAR ${price.toLocaleString()} initiated to original card (5-14 business days).`;
+          msg = `Booking cancelled. Refund of ‎⃁ ${price.toLocaleString()} initiated to original card (5-14 business days).`;
         }
       } else {
         msg = `Booking cancelled. As per Legal Policy, cancellations within ${requiredHours}h of start time are non-refundable.`;
@@ -5943,7 +5943,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         userId: currentUser.id,
         type: 'REDEEMED',
         points: safePointsToUse,
-        description: `Redeemed points for checkout discount (SAR ${pointsDiscount} off)`,
+        description: `Redeemed points for checkout discount (‎⃁ ${pointsDiscount} off)`,
       }).then(res => {
         if (res.success) {
           getLoyaltyPointsApi(currentUser.id).then(ptsRes => {
@@ -5964,7 +5964,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       userId: currentUser.id,
       title: 'Batch Checkout Successful',
       message: `Payment confirmed for ${newBookings.length} workspace pass${newBookings.length > 1 ? 'es' : ''
-        }.${safePointsToUse > 0 ? ` Redeemed ${safePointsToUse} points for SAR ${pointsDiscount} off.` : ''} Earned ${earned} loyalty points!`,
+        }.${safePointsToUse > 0 ? ` Redeemed ${safePointsToUse} points for ‎⃁ ${pointsDiscount} off.` : ''} Earned ${earned} loyalty points!`,
       type: 'payment',
     });
 

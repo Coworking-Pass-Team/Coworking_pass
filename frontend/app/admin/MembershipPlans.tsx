@@ -82,7 +82,7 @@ export default function MembershipPlansAdmin() {
       return;
     }
     if (price === '' || Number(price) < 0) {
-      setFormError('Please enter a valid price in SAR.');
+      setFormError('Please enter a valid price in ‎⃁.');
       return;
     }
 
@@ -402,7 +402,7 @@ export default function MembershipPlansAdmin() {
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 start-0 ps-3.5 flex items-center text-xs text-moss font-semibold pointer-events-none">
-                SAR
+                ‎⃁
               </span>
               <input
                 type="number"
@@ -506,7 +506,7 @@ export default function MembershipPlansAdmin() {
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 start-0 ps-3.5 flex items-center text-xs text-moss font-semibold pointer-events-none">
-                SAR
+                ‎⃁
               </span>
               <input
                 type="number"

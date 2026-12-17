@@ -82,12 +82,12 @@ export default function Modal({ open, onClose, title, subtitle, children, footer
             }
           }
         }}
-        className={`bg-plaster-surface rounded-3xl border border-soot/15 shadow-2xl w-full ${widths[size]} max-h-[90vh] flex flex-col overflow-hidden relative z-10 animate-in zoom-in-95 duration-200`}
+        className={`bg-plaster-surface rounded-3xl border border-eucalyptus/30 shadow-2xl w-full ${widths[size]} max-h-[90vh] flex flex-col overflow-hidden relative z-10 animate-in zoom-in-95 duration-200`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Section */}
         {title ? (
-          <div className="px-6 sm:px-8 py-5 border-b border-soot/10 flex items-center justify-between bg-plaster-dark/30 shrink-0 rounded-t-3xl">
+          <div className="px-6 sm:px-8 py-5 border-b border-eucalyptus/25 border-t-4 border-t-brand-gold flex items-center justify-between bg-gradient-to-r from-accent-soft to-plaster-surface shrink-0 rounded-t-3xl">
             <div>
               <h3 id={titleId} className="text-xl font-serif-display font-normal text-soot tracking-tight">{title}</h3>
               {subtitle && <p id={subtitleId} className="text-xs text-moss mt-0.5">{subtitle}</p>}
@@ -95,7 +95,7 @@ export default function Modal({ open, onClose, title, subtitle, children, footer
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-full text-moss hover:text-soot hover:bg-soot/8 transition-colors cursor-pointer focus:outline-none"
+              className="p-2 rounded-full text-moss hover:text-eucalyptus-dark hover:bg-accent-soft transition-colors cursor-pointer focus:outline-none"
               aria-label={t('common.close')}
             >
               <X size={18} />
@@ -106,7 +106,7 @@ export default function Modal({ open, onClose, title, subtitle, children, footer
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-full text-moss hover:text-soot hover:bg-soot/8 transition-colors cursor-pointer focus:outline-none"
+              className="p-2 rounded-full text-moss hover:text-eucalyptus-dark hover:bg-accent-soft transition-colors cursor-pointer focus:outline-none"
               aria-label={t('common.close')}
             >
               <X size={18} />
@@ -121,7 +121,7 @@ export default function Modal({ open, onClose, title, subtitle, children, footer
 
         {/* Footer Section */}
         {footer && (
-          <div className="px-6 sm:px-8 py-4 border-t border-soot/10 bg-plaster-dark/30 flex items-center justify-end gap-3 shrink-0 rounded-b-3xl">
+          <div className="px-6 sm:px-8 py-4 border-t border-eucalyptus/25 bg-accent-soft/50 flex items-center justify-end gap-3 shrink-0 rounded-b-3xl">
             {footer}
           </div>
         )}

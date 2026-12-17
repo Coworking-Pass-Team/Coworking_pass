@@ -32,7 +32,7 @@ export default function LandingSpaceCard({ space }: LandingSpaceCardProps) {
   const availability = space.availableCapacity === 0
     ? { label: t('landing.fullyBooked'), cls: 'bg-soot text-white' }
     : space.availableCapacity <= 5
-    ? { label: t('landing.almostFull'), cls: 'bg-amber-100 text-amber-900' }
+    ? { label: t('landing.almostFull'), cls: 'bg-brand-gold text-soot' }
     : null;
   const tags = [
     t(`landing.category.${getSpaceCategory(space)}.title` as const),
@@ -43,7 +43,7 @@ export default function LandingSpaceCard({ space }: LandingSpaceCardProps) {
     <Link
       href={`/spaces/${space.id}`}
       onClick={handleClick}
-      className="group flex flex-col gap-4 p-2.5 pb-5 bg-white rounded-[28px] border border-zinc-200/70 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-float focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      className="group flex min-w-0 flex-col gap-4 p-2.5 pb-5 bg-gradient-to-b from-accent-soft/50 to-white rounded-[28px] border border-eucalyptus/25 hover:border-eucalyptus transition-all duration-300 hover:-translate-y-1.5 hover:shadow-float focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
       aria-label={t('landing.viewDetails', { name: st.name(space), city: st.city(space) })}
     >
       <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden bg-plaster-dark">
@@ -85,7 +85,7 @@ export default function LandingSpaceCard({ space }: LandingSpaceCardProps) {
         </div>
       </div>
 
-      <div className="mx-2.5 pt-3.5 border-t border-zinc-200/70 flex items-center justify-between gap-3">
+      <div className="mx-2.5 pt-3.5 border-t border-eucalyptus/25 flex items-center justify-between gap-3">
         {planInfo.isCovered ? (
           <span className="text-sm text-soot-light">
             {primaryPrice ? `${t('common.sar')} ${primaryPrice}` : ''} {primaryPrice ? (hourly ? t('space.perHour') : t('space.perDay')) : ''}
@@ -97,7 +97,7 @@ export default function LandingSpaceCard({ space }: LandingSpaceCardProps) {
           </span>
         ) : primaryPrice ? (
           <span className="text-[15px]">
-            <span className="font-semibold text-soot">{t('common.sar')} {primaryPrice}</span>
+            <span className="font-semibold text-eucalyptus-dark">{t('common.sar')} {primaryPrice}</span>
             <span className="text-soot-light"> {hourly ? t('space.perHour') : t('space.perDay')}</span>
           </span>
         ) : (

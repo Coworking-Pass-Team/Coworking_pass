@@ -122,9 +122,11 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
                   <Coins size={14} className="text-[#648099]" />
                   <span>{t('wallet.availableBalance')}</span>
                 </span>
-                <div className="text-3xl sm:text-4xl font-serif-display font-normal mt-1 tracking-tight flex items-baseline gap-2 text-plaster">
-                  <span className="text-base font-sans font-medium text-plaster/70">{t('common.sar')}</span>
-                  <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <div className="text-3xl sm:text-4xl font-serif-display font-normal mt-1 tracking-tight text-plaster">
+                  <span dir="ltr" className="inline-flex items-baseline gap-2">
+                    <span className="text-xl font-sans font-medium text-plaster/70">{t('common.sar')}</span>
+                    <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </span>
                 </div>
                 <div className="text-xs text-plaster/60 mt-1 font-sans">
                   {t('sharedWallet.subtitle')}

@@ -135,7 +135,7 @@ test.describe('03 - Workspaces / Spaces Listing', () => {
     await waitForStable(page, 3000);
 
     // Look for workspace cards — common patterns
-    const cards = page.locator('[class*="card"], [class*="workspace"], [class*="space"], article, .grid > div').filter({ hasText: /SAR|ريال|hour|يوم|space/i });
+    const cards = page.locator('[class*="card"], [class*="workspace"], [class*="space"], article, .grid > div').filter({ hasText: /SAR|\u20C1|ريال|hour|يوم|space/i });
     const count = await cards.count();
     console.log(`  Found ${count} workspace-like cards on spaces page`);
 

@@ -110,9 +110,11 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
             <div className="flex justify-between items-start mb-4">
               <div>
                 <span className="text-xs font-medium text-emerald-200/80 tracking-wide uppercase">{t('wallet.availableBalance')}</span>
-                <div className="text-3xl font-extrabold mt-1 tracking-tight flex items-baseline gap-1.5">
-                  <span className="text-sm font-semibold text-emerald-300">{t('common.sar')}</span>
-                  <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <div className="text-3xl font-extrabold mt-1 tracking-tight">
+                  <span dir="ltr" className="inline-flex items-baseline gap-1.5">
+                    <span className="text-lg font-semibold text-emerald-300">{t('common.sar')}</span>
+                    <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                  </span>
                 </div>
                 {companyFunds && (companyFunds.companyCredit > 0 || companyFunds.companySpendLimit !== null) && (
                   <div className="text-[11px] text-emerald-100/80 mt-1.5 space-y-0.5" data-testid="wallet-company-funds">
@@ -183,7 +185,7 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
               {/* Quick Amount Buttons */}
               <div>
-                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-2">{translateMessage('Quick Amounts (SAR)')}</label>
+                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-2">{translateMessage('Quick Amounts (‎⃁)')}</label>
                 <div className="grid grid-cols-4 gap-2">
                   {[50, 100, 250, 500].map((val) => (
                     <button
@@ -204,7 +206,7 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
               {/* Amount Input */}
               <div>
-                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-1">{translateMessage('Amount (SAR)')}</label>
+                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-1">{translateMessage('Amount (‎⃁)')}</label>
                 <input
                   type="number"
                   min="1"
@@ -264,7 +266,7 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
               {/* Amount Input */}
               <div>
-                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-1">{translateMessage('Amount to Withdraw (SAR)')}</label>
+                <label className="block text-xs font-semibold text-soot/70 dark:text-white/70 mb-1">{translateMessage('Amount to Withdraw (‎⃁)')}</label>
                 <input
                   type="number"
                   min="1"
@@ -389,7 +391,7 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
                         <div className={`text-sm font-extrabold ${
                           isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                         }`}>
-                          {isPositive ? '+' : '-'}{tx.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })} SAR
+                          {isPositive ? '+' : '-'}{tx.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })} ‎⃁
                         </div>
                         <div className="text-[10px] text-soot/50 dark:text-white/50">
                           Balance after: {t('common.sar')} {displayBalanceAfter.toLocaleString('en-US')}

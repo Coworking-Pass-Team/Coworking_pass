@@ -17,7 +17,7 @@ export default function ReconnectingBadge() {
       role="status"
       aria-live="polite"
       data-testid="reconnecting-badge"
-      className="fixed bottom-5 start-5 z-40 ui-glass rounded-full ps-3 pe-4 py-2 shadow-md flex items-center gap-2 text-xs text-soot animate-[reveal_0.35s_ease-out_both]"
+      className="fixed bottom-5 left-5 z-40 ui-glass rounded-full ps-3 pe-4 py-2 shadow-md flex items-center gap-2 text-xs text-soot animate-[reveal_0.35s_ease-out_both]"
     >
       <RefreshCw size={13} className="text-emerald-700 animate-spin" style={{ animationDuration: '2.4s' }} aria-hidden="true" />
       <span>{t('common.reconnecting')}</span>

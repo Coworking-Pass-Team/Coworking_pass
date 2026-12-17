@@ -113,15 +113,15 @@ export default async function Page() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="min-h-screen flex flex-col bg-plaster">
+      <div className="min-h-screen flex flex-col bg-gradient-to-b from-accent-soft/60 via-plaster to-brand-gold-soft/30">
         <Navbar />
 
         <main className="flex-1">
           {/* Hero Section */}
           <section className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 w-full">
             <div className="flex flex-col items-center text-center gap-5 max-w-5xl mx-auto">
-              <span className="inline-flex items-center gap-2 h-8 ps-1.5 pe-3.5 rounded-full bg-white border border-zinc-200/80 shadow-sm text-xs sm:text-[13px] text-soot-light">
-                <span className="inline-flex items-center gap-1 h-5 px-2 rounded-full bg-accent-soft text-accent font-semibold text-[11px]">
+              <span className="inline-flex items-center gap-2 h-8 ps-1.5 pe-3.5 rounded-full bg-accent-soft border border-eucalyptus/30 shadow-sm text-xs sm:text-[13px] text-soot-light">
+                <span className="inline-flex items-center gap-1 h-5 px-2 rounded-full bg-brand-gold text-soot font-bold text-[11px]">
                   <Zap size={11} fill="currentColor" />
                   <T k="landing.newBadge" />
                 </span>
@@ -163,7 +163,7 @@ export default async function Page() {
           {/* Space Categories Section */}
           <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 w-full">
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <p className="text-moss text-xs font-semibold uppercase tracking-wider mb-2"><T k="landing.categoriesEyebrow" /></p>
+              <p className="text-eucalyptus-dark text-xs font-semibold uppercase tracking-wider mb-2"><T k="landing.categoriesEyebrow" /></p>
               <h2 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
                 <T k="landing.categoriesTitle" />
               </h2>
@@ -192,13 +192,13 @@ export default async function Page() {
           <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6 w-full">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-moss text-xs font-semibold uppercase tracking-wider mb-2"><T k="landing.featuredEyebrow" /></p>
+                <p className="text-eucalyptus-dark text-xs font-semibold uppercase tracking-wider mb-2"><T k="landing.featuredEyebrow" /></p>
                 <h2 className="text-4xl sm:text-5xl text-soot font-normal font-serif-display"><T k="landing.featuredTitle" /></h2>
               </div>
               <LandingViewAllButton />
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {featuredSpaces.map(space => (
                 <LandingSpaceCard key={space.id} space={space} />
               ))}
@@ -210,11 +210,11 @@ export default async function Page() {
           </section>
 
           {/* How It Works Section */}
-          <section className="py-24 bg-plaster-dark/25 border-y border-soot/8 relative overflow-hidden">
+          <section className="py-24 bg-gradient-to-b from-accent-soft/70 via-mist-light to-brand-gold-soft/50 border-y border-eucalyptus/25 relative overflow-hidden">
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
               <div className="text-center max-w-2xl mx-auto mb-16">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-plaster-surface border border-soot/10 text-moss text-xs font-semibold mb-3 shadow-xs">
-                  <Zap size={13} className="text-eucalyptus shrink-0" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold-soft border border-brand-gold/40 text-brand-gold-dark text-xs font-semibold mb-3 shadow-xs">
+                  <Zap size={13} className="text-brand-gold-dark shrink-0" />
                   <span><T k="landing.howEyebrow" /></span>
                 </div>
                 <h2 className="text-4xl sm:text-5xl text-soot font-normal font-serif-display tracking-tight mb-4">
@@ -227,9 +227,9 @@ export default async function Page() {
 
               <div className="grid md:grid-cols-3 gap-8">
                 {/* Step 1 */}
-                <div className="group bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                <div className="group bg-plaster-surface rounded-3xl border border-eucalyptus/25 hover:border-eucalyptus p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-soot/8">
+                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-eucalyptus/25">
                       <img
                         src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=80"
                         alt={translateServer(lang, 'landing.alt.browse')}
@@ -243,12 +243,12 @@ export default async function Page() {
                           <MapPin size={13} className="text-moss shrink-0" />
                           <span className="text-[11px] font-semibold text-soot"><T k="landing.step1.place" /></span>
                         </div>
-                        <span className="text-[10px] font-bold text-eucalyptus uppercase bg-soot/90 px-2 py-0.5 rounded-md"><T k="landing.step1.count" /></span>
+                        <span className="text-[10px] font-bold text-brand-gold uppercase bg-soot/90 px-2 py-0.5 rounded-md"><T k="landing.step1.count" /></span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="w-6 h-6 rounded-full bg-soot text-plaster text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center shrink-0">
                         1
                       </span>
                       <h3 className="text-xl font-semibold text-soot font-serif-display">
@@ -262,9 +262,9 @@ export default async function Page() {
                 </div>
 
                 {/* Step 2 */}
-                <div className="group bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                <div className="group bg-plaster-surface rounded-3xl border border-eucalyptus/25 hover:border-eucalyptus p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-soot/8">
+                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-eucalyptus/25">
                       <img
                         src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80"
                         alt={translateServer(lang, 'landing.alt.plan')}
@@ -278,12 +278,12 @@ export default async function Page() {
                           <Zap size={13} className="text-moss shrink-0" />
                           <span className="text-[11px] font-semibold text-soot"><T k="landing.step2.place" /></span>
                         </div>
-                        <span className="text-[10px] font-bold text-soot bg-eucalyptus/30 border border-soot/10 px-2 py-0.5 rounded-md"><T k="landing.step2.count" /></span>
+                        <span className="text-[10px] font-bold text-soot bg-brand-gold border border-brand-gold-dark/30 px-2 py-0.5 rounded-md"><T k="landing.step2.count" /></span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="w-6 h-6 rounded-full bg-soot text-plaster text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center shrink-0">
                         2
                       </span>
                       <h3 className="text-xl font-semibold text-soot font-serif-display">
@@ -297,9 +297,9 @@ export default async function Page() {
                 </div>
 
                 {/* Step 3 */}
-                <div className="group bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                <div className="group bg-plaster-surface rounded-3xl border border-eucalyptus/25 hover:border-eucalyptus p-6 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-soot/8">
+                    <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-eucalyptus/25">
                       <img
                         src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=600&auto=format&fit=crop&q=80"
                         alt={translateServer(lang, 'landing.alt.access')}
@@ -313,12 +313,12 @@ export default async function Page() {
                           <Shield size={13} className="text-eucalyptus shrink-0 stroke-[3]" />
                           <span className="text-[11px] font-semibold text-soot"><T k="landing.step3.place" /></span>
                         </div>
-                        <span className="text-[10px] font-mono font-bold text-plaster bg-soot px-2 py-0.5 rounded-md"><T k="landing.step3.count" /></span>
+                        <span className="text-[10px] font-mono font-bold text-brand-gold bg-soot px-2 py-0.5 rounded-md"><T k="landing.step3.count" /></span>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="w-6 h-6 rounded-full bg-soot text-plaster text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center shrink-0">
                         3
                       </span>
                       <h3 className="text-xl font-semibold text-soot font-serif-display">

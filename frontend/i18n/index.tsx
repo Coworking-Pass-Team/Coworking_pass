@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import en from './en.json';
 import ar from './ar.json';
 import { translateMessageToArabic } from './messages';
+import { normalizeCurrency } from './messages-registry';
 import { applyArabicNumberAgreement } from './arabic-numbers';
 
 export type Lang = 'ar' | 'en';
@@ -133,7 +134,7 @@ export function I18nProvider({ children, initialLang }: { children: React.ReactN
     translateMessage: (message) =>
       lang === 'ar'
         ? applyArabicNumberAgreement(translateMessageToArabic(message).replace(/\bAM\b/g, 'ص').replace(/\bPM\b/g, 'م'))
-        : message,
+        : normalizeCurrency(message),
     formatDate: (value, options = { month: 'short', day: 'numeric', year: 'numeric' }) => {
       const date = value instanceof Date ? value : new Date(value);
       if (isNaN(date.getTime())) return String(value ?? '');
