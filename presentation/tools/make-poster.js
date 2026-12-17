@@ -1,5 +1,5 @@
-// Renders poster/poster.html to muttaka-poster-1080x1920.png (1080 × 1920 CSS px, captured at 2× then saved as-is
-// when SCALE=2, or at 1× by default to keep the published file at exactly 1080 × 1920).
+// Renders poster/poster.html to muttaka-poster-1080x1920.pdf (one 1080 × 1920 px page with vector text)
+// and muttaka-poster-1080x1920.png (1080 × 1920 pixels, or SCALE × that size when SCALE is set).
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -15,4 +15,8 @@ require('./browser')(async ({call,evaluate,until,delay,root})=>{
   const out=process.env.OUT||path.join(root,'muttaka-poster-1080x1920.png');
   fs.writeFileSync(out,Buffer.from(data,'base64'));
   console.log('Saved '+path.relative(process.cwd(),out));
+  const pdf=await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,marginTop:0,marginBottom:0,marginLeft:0,marginRight:0});
+  const pdfOut=out.replace(/\.png$/i,'.pdf');
+  fs.writeFileSync(pdfOut,Buffer.from(pdf.data,'base64'));
+  console.log('Saved '+path.relative(process.cwd(),pdfOut));
 }).catch(e=>{console.error(e);process.exitCode=1});

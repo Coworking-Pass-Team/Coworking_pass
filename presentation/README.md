@@ -59,7 +59,7 @@ The tools launch a temporary headless browser and open the same local file the a
 
 ## Regenerate the poster
 
-The 1080 × 1920 poster is an HTML page at `poster/poster.html` that uses the same fonts, logos and screen captures as the deck. After editing it, render it again from the repository root. The tool fails if the content overflows the frame.
+The poster ships as `muttaka-poster-1080x1920.pdf` (one 1080 × 1920 px page with vector text, for printing and sharing) and `muttaka-poster-1080x1920.png` (1080 × 1920 pixels). Both are rendered from the layout source `poster/poster.html`, which uses the same fonts, logos and screen captures as the deck. After editing the source, render both files again from the repository root. The tool fails if the content overflows the frame.
 
 ```powershell
 node presentation/tools/make-poster.js

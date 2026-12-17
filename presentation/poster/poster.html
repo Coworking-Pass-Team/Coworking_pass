@@ -14,7 +14,8 @@
   --gold:#F2B03F;--paper:#F6F8FA;--line:#D4E1EB;--sans:Tajawal,Geist,sans-serif;--latin:Geist,Tajawal,sans-serif;
   --m:76px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+@page{size:1080px 1920px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .poster{position:relative;width:1080px;height:1920px;display:flex;flex-direction:column}
