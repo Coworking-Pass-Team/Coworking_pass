@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مُتَّكَأ · Poster 1080×1920</title>
+<style>
+@font-face{font-family:Tajawal;font-weight:400;src:url('../assets/fonts/tajawal-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:500;src:url('../assets/fonts/tajawal-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:700;src:url('../assets/fonts/tajawal-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:800;src:url('../assets/fonts/tajawal-arabic-800.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Geist;font-weight:100 900;src:url('../assets/fonts/geist-latin.woff2') format('woff2')}
+:root{
+  --ink:#132B47;--navy:#18456E;--mute:#4E677E;--teal:#18867D;--teal-dark:#0D6D69;--teal-soft:#E4F4F2;
+  --gold:#F2B03F;--paper:#F6F8FA;--line:#D4E1EB;--sans:Tajawal,Geist,sans-serif;--latin:Geist,Tajawal,sans-serif;
+  --m:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.poster{position:relative;width:1080px;height:1920px;display:flex;flex-direction:column}
+.poster>*{flex-shrink:0}
+.latin{font-family:var(--latin);direction:ltr;unicode-bidi:isolate}
+
+/* Masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;padding:48px var(--m) 28px;border-bottom:1px solid var(--line);margin:0 var(--m);padding-left:0;padding-right:0}
+.mast .muttaka{height:74px}
+.mast .wadi{height:66px}
+
+/* Hero */
+.hero{position:relative;padding:46px var(--m) 0;display:grid;grid-template-columns:1fr;gap:0}
+.kicker{display:flex;align-items:center;gap:14px;font:700 22px var(--sans);color:var(--teal)}
+.kicker::before{content:'';width:44px;height:3px;background:var(--teal)}
+.kicker .latin{font:600 17px var(--latin);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+h1{font:800 90px/1.04 var(--sans);letter-spacing:-.005em;margin-top:22px;color:var(--ink)}
+h1 span{color:var(--teal)}
+.dek{margin-top:26px;max-width:860px}
+.dek p{font:500 28px/1.6 var(--sans);color:var(--navy)}
+.dek p b{font-weight:800;color:var(--ink)}
+.dek .en{font:500 19px/1.55 var(--latin);color:var(--mute);direction:ltr;text-align:left;border-left:3px solid var(--gold);padding-left:20px}
+
+/* Hero facts column (left) */
+.facts{position:absolute;left:var(--m);top:112px;width:240px;list-style:none;border-top:2px solid var(--ink)}
+.facts li{padding:11px 0 11px;border-bottom:1px solid var(--line)}
+.facts b{display:block;font:700 36px/1 var(--latin);letter-spacing:-.03em;color:var(--ink);direction:ltr;text-align:right}
+.facts li:first-child b{color:var(--teal)}
+.facts span{display:block;font:500 17px/1.35 var(--sans);color:var(--mute);margin-top:5px}
+
+/* Product band */
+.band{position:relative;margin-top:52px;height:424px;background:var(--ink)}
+.band::after{content:'';position:absolute;left:0;right:0;bottom:0;height:110px;background:var(--paper)}
+.browser{position:absolute;z-index:1;left:var(--m);top:56px;width:700px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -40px rgba(5,18,33,.7),0 0 0 1px rgba(255,255,255,.06)}
+.browser .bar{direction:ltr;height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#EEF3F7;border-bottom:1px solid var(--line)}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#C6D4E0}
+.browser .bar span{margin:0 auto;transform:translateX(-14px);font:500 12.5px var(--latin);color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 26px;direction:ltr}
+.browser img{display:block;width:100%;height:322px;object-fit:cover;object-position:top}
+.phone{position:absolute;z-index:2;right:var(--m);top:30px;width:188px;height:388px;border-radius:36px;background:#0B1D31;padding:8px;box-shadow:0 44px 70px -34px rgba(5,18,33,.75),0 0 0 1px rgba(255,255,255,.1)}
+.phone .view{width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fff;position:relative}
+.phone .view::before{content:'';position:absolute;top:7px;left:50%;width:62px;height:16px;margin-left:-31px;border-radius:10px;background:#0B1D31}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.band .caption{position:absolute;z-index:3;right:var(--m);top:-0px;transform:translateY(-100%)}
+.band-label{position:absolute;z-index:1;right:calc(var(--m) + 226px + 34px);top:34px;width:150px;font:700 19px/1.45 var(--sans);color:#C9D7E4;text-align:right}
+.band-label b{display:block;font:600 13px var(--latin);letter-spacing:.18em;color:var(--gold);margin-bottom:8px;text-transform:uppercase;direction:ltr;text-align:right}
+
+/* Section heading */
+.sec{padding:0 var(--m)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.sec-head h2{font:800 38px var(--sans);color:var(--ink)}
+.sec-head small{font:500 20px var(--sans);color:var(--mute)}
+
+/* Single workflow */
+.flow{margin-top:54px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0}
+.step{padding:22px 0 0 20px;position:relative}
+.step + .step{padding-right:20px;border-right:1px solid var(--line)}
+.step .n{font:700 40px/1 var(--latin);color:var(--teal);letter-spacing:-.03em}
+.step:last-child .n{color:var(--ink)}
+.step h3{font:800 25px/1.25 var(--sans);margin-top:12px;color:var(--ink)}
+.step p{font:500 18.5px/1.5 var(--sans);color:var(--mute);margin-top:6px}
+
+/* Value + QR */
+.value{display:grid;grid-template-columns:1fr 1fr 236px;gap:40px;margin-top:58px;padding:0 var(--m)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.col h4{font:800 27px var(--sans);color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.col h4 .latin{font:600 13px var(--latin);letter-spacing:.18em;color:var(--mute);margin-right:10px;text-transform:uppercase}
+.col ul{list-style:none}
+.col li{font:500 19.5px/1.45 var(--sans);color:var(--navy);padding:11px 0;border-bottom:1px solid var(--line)}
+.col li b{font-weight:800;color:var(--ink)}
+.qr{display:flex;flex-direction:column}
+.qr h4{font:800 27px var(--sans);color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--teal)}
+.qr .code{margin-top:14px;align-self:flex-start;background:#fff;padding:10px;border:1px solid var(--line)}
+.qr img{width:156px;height:156px;display:block}
+.qr .s{font:500 16px/1.45 var(--sans);color:var(--mute);margin-top:12px}
+.qr .u{font:600 16px var(--latin);color:var(--teal-dark);direction:ltr;text-align:right;margin-top:6px;letter-spacing:-.01em}
+
+/* Footer */
+.foot{margin-top:auto;background:var(--ink);color:#fff;padding:30px var(--m) 34px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.foot .lab{font:600 14px var(--latin);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);direction:ltr;text-align:right}
+.foot .names{display:flex;gap:0;margin-top:10px}
+.foot .names span{font:700 25px var(--sans);white-space:nowrap;color:#fff;padding-left:22px;margin-left:22px;border-left:1px solid rgba(255,255,255,.25)}
+.foot .names span:last-child{border-left:0;margin-left:0;padding-left:0}
+.foot .org{text-align:left;white-space:nowrap;font:500 19px/1.5 var(--sans);color:#B9CADA}
+.foot .org .latin{display:block;font:500 15px var(--latin);color:#8EA6BC}
+</style>
+</head>
+<body>
+<main class="poster">
+  <header class="mast">
+    <img class="muttaka" src="../assets/logos/muttaka-lockup.png" alt="مُتَّكَأ">
+    <img class="wadi" src="../assets/logos/wadi-makkah-mark.png" alt="شركة وادي مكة للتقنية">
+  </header>
+
+  <section class="hero">
+    <div class="kicker">منصة مساحات العمل المرنة في المملكة <span class="latin">Coworking Pass</span></div>
+    <ul class="facts">
+      <li><b>0s</b><span>استرداد فوري للمحفظة</span></li>
+      <li><b>4</b><span>مدن رئيسية عند الإطلاق</span></li>
+      <li><b>AR · EN</b><span>واجهة ثنائية اللغة بالكامل</span></li>
+    </ul>
+    <h1>استأجر مكتبك<br><span>في أي مكان</span><br>في السعودية.</h1>
+    <div class="dek">
+      <p>حساب واحد يفتح لك <b>شبكة مساحات العمل الشريكة</b> في مدن المملكة، مكاتب وقاعات ومسارح باشتراك شامل أو بحجز مباشر.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-label="واجهة المنصة">
+    <figure class="browser">
+      <div class="bar"><i></i><i></i><i></i><span>coworking-pass-sa.vercel.app</span></div>
+      <img src="../assets/screens/desktop-home.jpg" alt="">
+    </figure>
+    <figure class="phone"><div class="view"><img src="../assets/screens/mobile-spaces.jpg" alt=""></div></figure>
+  </section>
+
+  <section class="sec flow">
+    <div class="sec-head"><h2>من البحث إلى الدخول</h2><small>أربع خطوات، بلا اتصال ولا انتظار</small></div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>ابحث وقارن</h3><p>حسب المدينة ونوع المساحة، مع السعة المتاحة لحظياً.</p></div>
+      <div class="step"><div class="n">02</div><h3>اختر وقتك</h3><p>القسم والمدة أو جلسة الساعتين، والسعر النهائي أمامك.</p></div>
+      <div class="step"><div class="n">03</div><h3>ادفع فوراً</h3><p>من المحفظة أو رصيد الباقة، مع استرداد فوري للمحفظة.</p></div>
+      <div class="step"><div class="n">04</div><h3>ادخل برمز QR</h3><p>يمسحه الشريك عند وصولك، وتُضاف نقاط الولاء تلقائياً.</p></div>
+    </div>
+  </section>
+
+  <section class="value">
+    <div class="col">
+      <h4>للعميل <span class="latin">Members</span></h4>
+      <ul>
+        <li><b>Universal Pass</b> لكل الشبكة</li>
+        <li>باقات <b>Team Pass</b> للفرق والشركات</li>
+        <li>استرداد فوري ونقاط ولاء</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h4>للشريك <span class="latin">Partners</span></h4>
+      <ul>
+        <li>طلب إضافي على السعة الشاغرة</li>
+        <li>انضمام موثّق بالسجل التجاري</li>
+        <li>مسح QR وتسوية شهرية</li>
+      </ul>
+    </div>
+    <aside class="qr">
+      <h4>جرّب المنصة</h4>
+      <div class="code"><img src="../assets/screens/platform-qr.svg" alt="QR"></div>
+      <div class="u">coworking-pass-sa.vercel.app</div>
+    </aside>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <div class="lab">Project Team · فريق المشروع</div>
+      <div class="names"><span>أنس سعيد الغامدي</span><span>محمد القرشي</span><span>عبدالله مالكي</span></div>
+    </div>
+    <div class="org">شركة وادي مكة للتقنية<span class="latin">Wadi Makkah Company for Technology</span></div>
+  </footer>
+</main>
+</body>
+</html>

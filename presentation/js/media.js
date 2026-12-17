@@ -3,6 +3,7 @@ window.SceneMedia = (function () {
   const shots = {
     '2:1': {kind:'photo', src:'workspace-hero', tag:'سعة قائمة تنتظر من يراها', label:'مساحة عمل مشتركة'},
     '4:1': {kind:'market', label:'مقارنة سوق مساحات العمل ونموذج الإيراد'},
+    '4:2': {kind:'swot', label:'تحليل SWOT لمنصة مُتَّكَأ: نقاط القوة والضعف والفرص والتهديدات'},
     '6:0': {kind:'combo', src:'desktop-home', phone:'mobile-home', label:'واجهة الويب والجوال لمنصة مُتَّكَأ'},
     '6:1': {kind:'fan4', label:'شاشات الجوال الأربع لمنصة مُتَّكَأ'},
     '7:0': {kind:'qr', label:'رمز QR للوصول المباشر إلى منصة مُتَّكَأ'}
@@ -56,6 +57,45 @@ window.SceneMedia = (function () {
     card.append(head, table, rev);
     return card;
   }
+  function swotCard() {
+    const card = el('div', 'swot-card');
+    const head = el('div', 'swot-head');
+    head.append(el('h3', '', 'تحليل SWOT · مُتَّكَأ'), el('span', '', 'الصف الأول عوامل داخلية · الصف الثاني عوامل خارجية'));
+    const grid = el('div', 'swot-grid');
+    [
+      ['s', 'S', 'نقاط القوة', 'Strengths', [
+        'نموذج مزدوج يجمع العضوية الشاملة والحجز المباشر',
+        'استرداد فوري للمحفظة خلال 0 ثانية',
+        'تزامن لحظي للسعة ودخول بـ QR',
+        'شركاء موثّقون بالسجل التجاري (CR)',
+        'واجهة ثنائية اللغة: العربية والإنجليزية'
+      ]],
+      ['w', 'W', 'نقاط الضعف', 'Weaknesses', [
+        'بناء شبكة شركاء واسعة عند الإطلاق لتوازن العرض والطلب',
+        'الاعتماد على تحديث الشركاء لبيانات التوافر',
+        'منصة ناشئة تحتاج بناء الثقة والوعي بالسوق'
+      ]],
+      ['o', 'O', 'الفرص', 'Opportunities', [
+        'نمو العمل الهجين والشركات الناشئة ضمن رؤية 2030',
+        'توجّه الشركات لحلول B2B مرنة بدل العقود السنوية',
+        'سهولة التوسع بين مدن المملكة الرئيسية'
+      ]],
+      ['t', 'T', 'التهديدات', 'Threats', [
+        'منافسة سلاسل المساحات الكبرى وتطبيقاتها',
+        'حساسية الأسعار وضغط الهوامش',
+        'تحوّل العميل للحجز المباشر مع الشريك، وتحدّ منه العضوية والمحفظة ونقاط الولاء'
+      ]]
+    ].forEach(([cls, letter, title, en, items]) => {
+      const q = el('section', 'swot-q swot-' + cls), top = el('header'), names = el('div', 'swot-name');
+      names.append(el('h4', '', title), el('small', '', en));
+      top.append(el('b', 'swot-letter', letter), names);
+      const ul = el('ul');
+      items.forEach(item => ul.append(el('li', '', item)));
+      q.append(top, ul); grid.append(q);
+    });
+    card.append(head, grid);
+    return card;
+  }
   function fan4() {
     const wrap = el('div', 'fan4');
     const screens = [
@@ -98,6 +138,8 @@ window.SceneMedia = (function () {
       root.append(browser(spec.src, spec.label).frame, phone(spec.phone, spec.label).frame);
     } else if (spec.kind === 'market') {
       root = marketCard();
+    } else if (spec.kind === 'swot') {
+      root = swotCard();
     } else if (spec.kind === 'fan4') {
       root = fan4();
     } else if (spec.kind === 'qr') {
