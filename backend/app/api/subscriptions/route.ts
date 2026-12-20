@@ -3,6 +3,7 @@ import { idempotent } from "@/lib/security/idempotency";
 import { money, positiveInteger, inputResponse, InputError } from "@/lib/security/input";
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { isRetiredPlan } from '@/lib/membership/retired-plan';
 import { getTokenFromRequest, unauthorizedResponse } from "@/lib/auth/verify-token";
 import type { Prisma } from "@prisma/client";
 
@@ -105,7 +106,7 @@ export const POST = idempotent("subscriptions", async (request, db) => {
       }),
       db.membershipPlan.findUnique({
         where: { id: planId },
-        select: { id: true, type: true, planName: true, price: true, durationDays: true }
+        select: { id: true, type: true, planName: true, price: true, durationDays: true, totalVisitsAllowed: true }
       })
     ]);
 
@@ -116,7 +117,8 @@ export const POST = idempotent("subscriptions", async (request, db) => {
       );
     }
 
-    if (!plan) {
+    // A retired plan kept for its old subscriptions cannot be sold again
+    if (!plan || isRetiredPlan(plan)) {
       return NextResponse.json(
         { error: 'Plan not found.' },
         { status: 404 }

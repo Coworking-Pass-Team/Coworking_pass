@@ -29,6 +29,7 @@ import {
   SubscriptionItemApi, 
   MembershipPlan 
 } from '@/services/api';
+import { isRetiredPlan } from '@/lib/retired-plan';
 import Modal from '@/components/ui/Modal';
 import PriceTag from '@/components/ui/PriceTag';
 import { PortalHero, SegmentTabs, Toolbar, heroGhostBtn, heroPrimaryBtn, portalPageClass, toolbarInputClass } from '@/components/ui/PortalKit';
@@ -316,7 +317,7 @@ export default function SubscriptionsAdmin({ embedded = false }: { embedded?: bo
                   </div>
 
                   <h3 className="text-lg font-semibold text-soot leading-snug font-semibold">
-                    {sub.plan?.planName || 'Membership Subscription'}
+                    {(!isRetiredPlan(sub.plan) && sub.plan?.planName) || 'Membership Subscription'}
                   </h3>
 
                   <div className="mt-2 text-xs text-moss space-y-1">

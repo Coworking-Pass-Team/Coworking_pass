@@ -8,7 +8,7 @@ type Tx = Prisma.TransactionClient;
  */
 export const FAIR_USE_WEEKLY_LIMIT = 5;
 
-/** Plans sold as "Unlimited*": the Business Pass and Custom Enterprise (same rule as the HR dashboard). */
+/** Plans sold as "Unlimited*": the Business Pass and the legacy Enterprise Pass (same rule as the HR dashboard). */
 const UNLIMITED_PLAN_KEYWORDS = ["business", "enterprise"];
 
 export function isUnlimitedPlan(planName: string | null | undefined): boolean {

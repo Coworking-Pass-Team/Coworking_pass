@@ -4,6 +4,7 @@
  */
 
 import { apiOrigin, fetchWithRetry } from '@/lib/api-config';
+import { isRetiredPlan } from '@/lib/retired-plan';
 
 /** Backend origin (NEXT_PUBLIC_API_URL, see lib/api-config.ts). */
 function getAuthBaseUrl(): string {
@@ -767,7 +768,7 @@ export async function getMembershipPlansApi() {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) return { success: false, error: data.error || 'Failed to fetch membership plans', data: [] };
-    return { success: true, data: Array.isArray(data) ? data : [] };
+    return { success: true, data: Array.isArray(data) ? data.filter((p) => !isRetiredPlan(p)) : [] };
   } catch (err: any) {
     return { success: false, error: err.message || 'Network error', data: [] };
   }

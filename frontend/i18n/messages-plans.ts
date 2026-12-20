@@ -4,7 +4,7 @@ import { registerMessages } from './messages-registry';
 registerMessages({
   // names
   'Day Pass': 'باقة اليوم', 'Monthly Pass': 'الباقة الشهرية', 'Yearly Pass': 'الباقة السنوية', 'Team Pass': 'باقة الفريق',
-  'Business Pass': 'باقة الأعمال', 'Custom Enterprise': 'باقة المؤسسات المخصصة',
+  'Business Pass': 'باقة الأعمال',
   // tiers / periods / badges / CTAs
   '5–20 Members': '5–20 عضواً', '21–50 Members': '21–50 عضواً', '50+ Members': 'أكثر من 50 عضواً',
   '/day': '/يوم', '/month': '/شهر', '/year': '/سنة', 'Custom Quote': 'عرض سعر مخصص',

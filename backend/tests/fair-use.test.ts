@@ -16,9 +16,9 @@ describe("fair-use week", () => {
 });
 
 describe("unlimited plans", () => {
-  it("are the Business Pass and Custom Enterprise", () => {
+  it("are the Business Pass and the legacy Enterprise Pass", () => {
     expect(isUnlimitedPlan("Business Pass")).toBe(true);
-    expect(isUnlimitedPlan("Custom Enterprise")).toBe(true);
+    expect(isUnlimitedPlan("Enterprise Pass")).toBe(true);
     for (const name of ["Team Pass", "Monthly Pass", "Yearly Pass", "Day Pass", "", null]) {
       expect(isUnlimitedPlan(name)).toBe(false);
     }

@@ -202,7 +202,7 @@ registerMessages({
   'Session Booked': 'تم حجز الجلسة',
   'Loyalty Points Earned': 'تم كسب نقاط الولاء',
   'New support ticket': 'تذكرة دعم جديدة',
-  'New Custom Enterprise inquiry': 'استفسار جديد عن باقة مؤسسية مخصصة',
+  'New enterprise inquiry': 'استفسار مؤسسي جديد',
   'Pass Expiring Soon': 'باقتك على وشك الانتهاء',
   'Your pass will renew in 3 days.': 'ستتجدد باقتك خلال 3 أيام.',
 }, []);

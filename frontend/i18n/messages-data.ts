@@ -71,7 +71,6 @@ registerMessages({
   'Yearly Pass': 'الباقة السنوية',
   'Team Pass': 'باقة الفريق',
   'Business Pass': 'باقة الأعمال',
-  'Custom Enterprise': 'باقة المؤسسات المخصصة',
   'Enterprise Pass': 'باقة المؤسسات',
   'All-Access Pass': 'باقة الدخول الشامل',
   'Corporate Plan': 'باقة الشركات',

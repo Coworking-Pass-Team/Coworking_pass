@@ -98,7 +98,7 @@ export async function POST(request: Request) {
           data: admins.map((a) => ({
             userId: a.id,
             type: "SUPPORT_TICKET" as const,
-            title: category === "enterprise" ? "New Custom Enterprise inquiry" : "New support ticket",
+            title: category === "enterprise" ? "New enterprise inquiry" : "New support ticket",
             message: ticket.subject,
             channel: "IN_APP" as const,
           })),

@@ -1284,7 +1284,7 @@ export function getEffectiveSpacePrice(
   const tierStr = (user.membershipTier || '').toLowerCase().trim();
   const isOrg = user.role === 'organization' || user.role === 'HR_ADMIN';
 
-  const isEnterprisePass = tierStr.includes('enterprise') || tierStr.includes('custom enterprise');
+  const isEnterprisePass = tierStr.includes('enterprise');
   const isBusinessPass = tierStr.includes('business');
   const isTeamPass = tierStr.includes('team') || tierStr.includes('corporate') || (isOrg && !isBusinessPass && !isEnterprisePass);
   const isAnnualPass = tierStr.includes('annual') || tierStr.includes('yearly') || tierStr.includes('executive');
@@ -1960,7 +1960,7 @@ export function isValidSaudiCrNumber(cr: string): boolean {
   return /^(7\d{9}|[1-5]\d{9})$/.test(normalizeCrNumber(cr));
 }
 
-/** "Unlimited*" plans (Business Pass, Custom Enterprise) allow this many meeting room or theater bookings per person each week. */
+/** "Unlimited*" plans (Business Pass, legacy Enterprise Pass) allow this many meeting room or theater bookings per person each week. */
 export const FAIR_USE_WEEKLY_LIMIT = 5;
 
 export const CR_NUMBER_ERROR =

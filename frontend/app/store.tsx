@@ -55,6 +55,7 @@ import { useI18n } from '@/i18n';
 import AccountSuspendedModal from '@/components/auth/AccountSuspendedModal';
 import { INITIAL_SPACES, INITIAL_USERS, INITIAL_BOOKINGS, INITIAL_SUPPORT_TICKETS } from '@/data/demo-data';
 import { apiBase, fetchWithRetry } from '@/lib/api-config';
+import { isRetiredPlan } from '@/lib/retired-plan';
 import {
   registerUserApi,
   verifyEmailApi,
@@ -251,7 +252,7 @@ async function fetchMembershipPlansFromApi(token?: string): Promise<MembershipPl
     const response = await fetchWithRetry(`${getApiBaseUrl()}/membership-plans`, { method: 'GET', headers });
     if (!response.ok) return [];
     const data = await response.json();
-    return Array.isArray(data) ? (data as MembershipPlanApi[]) : [];
+    return Array.isArray(data) ? (data as MembershipPlanApi[]).filter((p) => !isRetiredPlan(p)) : [];
   } catch (error: any) {
     return [];
   }

@@ -66,7 +66,7 @@ export const PLAN_COVERAGE_RULES: PlanCoverageRule[] = [
   },
   {
     key: 'enterprise',
-    names: ['enterprise pass', 'custom enterprise', 'enterprise'],
+    names: ['enterprise pass', 'enterprise'],
     audience: 'B2B',
     allowedBookingPlans: ['daily', 'monthly', 'yearly', 'hourly'],
     includedWorkspaceTypes: ['meeting-room', 'theater'],

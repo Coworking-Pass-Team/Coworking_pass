@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireRoles } from '@/lib/ownership';
 import { prisma } from '@/lib/prisma'
+import { deleteRetiredPlans, isRetiredPlan } from '@/lib/membership/retired-plan';
 import { getTokenFromRequest, unauthorizedResponse } from "@/lib/auth/verify-token";
 
 const DEFAULT_PLANS = [
@@ -34,13 +35,6 @@ const DEFAULT_PLANS = [
     totalVisitsAllowed: 500,
     price: 18000,
   },
-  // Priced by quote: organizations request it through the enterprise inquiry form
-  {
-    planName: 'Custom Enterprise',
-    type: 'B2B' as const,
-    totalVisitsAllowed: 0,
-    price: 0,
-  },
 ];
 
 export async function GET() {
@@ -57,21 +51,10 @@ export async function GET() {
         }
       }
       plans = await prisma.membershipPlan.findMany();
-    } else {
-      // Existing databases pick up the enterprise plan added after the first seed (other deleted defaults stay deleted)
-      const known = new Set(plans.map((pl) => pl.planName));
-      const missing = DEFAULT_PLANS.filter((d) => d.planName === 'Custom Enterprise' && !known.has(d.planName));
-      if (missing.length > 0) {
-        for (const m of missing) {
-          try {
-            await prisma.membershipPlan.create({ data: m });
-          } catch {
-            // ignore duplicate race condition
-          }
-        }
-        plans = await prisma.membershipPlan.findMany();
-      }
     }
+
+    await deleteRetiredPlans(plans.filter(isRetiredPlan).map((p) => p.id));
+    plans = plans.filter((p) => !isRetiredPlan(p));
 
     return NextResponse.json(plans);
   } catch (error) {
