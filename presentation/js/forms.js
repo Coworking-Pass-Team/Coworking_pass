@@ -105,16 +105,57 @@ window.MuttakaForms = (function () {
   let emblemPts;
   function emblem() {
     if (emblemPts) return emblemPts;
-    const c = document.createElement('canvas'); c.width = 768; c.height = 320;
+    const W = 768, H = 360, baseY = 204;
+    const font = '800 205px Tajawal, "Traditional Arabic", "Segoe UI", serif';
+    // Render base letters ('متكأ') cleanly without tashkeel so the two dots of ت stay crisp
+    const base = document.createElement('canvas'); base.width = W; base.height = H;
+    const bctx = base.getContext('2d');
+    bctx.direction = 'rtl'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+    bctx.font = font;
+    bctx.fillText('متكأ', W / 2, baseY);
+
+    // Extract 100% intact diacritics using 'ب' (identical skeleton to 'ت' with no upper dots)
+    // so the shadda bottom curve is never clipped by the two dots of 'ت'
+    const refBase = document.createElement('canvas'); refBase.width = W; refBase.height = H;
+    const rbctx = refBase.getContext('2d');
+    rbctx.direction = 'rtl'; rbctx.textAlign = 'center'; rbctx.textBaseline = 'middle';
+    rbctx.font = font;
+    rbctx.fillText('مبكأ', W / 2, baseY);
+
+    const full = document.createElement('canvas'); full.width = W; full.height = H;
+    const fctx = full.getContext('2d');
+    fctx.direction = 'rtl'; fctx.textAlign = 'center'; fctx.textBaseline = 'middle';
+    fctx.font = font;
+    fctx.fillText('مُبَّكَأ', W / 2, baseY);
+
+    const rbData = rbctx.getImageData(0, 0, W, H).data;
+    const fData = fctx.getImageData(0, 0, W, H).data;
+    const marks = document.createElement('canvas'); marks.width = W; marks.height = H;
+    const mctx = marks.getContext('2d');
+    const mImg = mctx.createImageData(W, H);
+    for (let i = 0; i < rbData.length; i += 4) {
+      const a = Math.max(0, fData[i + 3] - rbData[i + 3]);
+      if (a > 60) {
+        mImg.data[i] = 0; mImg.data[i + 1] = 0; mImg.data[i + 2] = 0; mImg.data[i + 3] = a;
+      }
+    }
+    mctx.putImageData(mImg, 0, 0);
+
+    // Composite clean base letters ('متكأ') + intact diacritics:
+    // lift the shadda + fatha column over 'ت' cleanly above the two dots, while keeping 'ُ' and 'َ' balanced
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
     const ctx = c.getContext('2d');
-    ctx.direction = 'rtl'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '800 205px Tajawal, "Traditional Arabic", "Segoe UI", serif';
-    ctx.fillText('مُتَّكَأ', 384, 166);
-    const bytes = ctx.getImageData(0, 0, c.width, c.height).data;
+    ctx.drawImage(base, 0, 0);
+    const tLeft = 362, tRight = 465;
+    ctx.drawImage(marks, 0, 0, tLeft, H, 0, -10, tLeft, H);
+    ctx.drawImage(marks, tLeft, 0, tRight - tLeft, H, tLeft, -54, tRight - tLeft, H);
+    ctx.drawImage(marks, tRight, 0, W - tRight, H, tRight, -10, W - tRight, H);
+
+    const bytes = ctx.getImageData(0, 0, W, H).data;
     emblemPts = [];
-    for (let y = 0; y < c.height; y += 2) {
-      for (let x = 0; x < c.width; x += 2) {
-        if (bytes[(y * c.width + x) * 4 + 3] > 110) emblemPts.push([(x - 384) / 275, (160 - y) / 245]);
+    for (let y = 0; y < H; y += 2) {
+      for (let x = 0; x < W; x += 2) {
+        if (bytes[(y * W + x) * 4 + 3] > 110) emblemPts.push([(x - W / 2) / 275, (H / 2 - y) / 245]);
       }
     }
     return emblemPts;

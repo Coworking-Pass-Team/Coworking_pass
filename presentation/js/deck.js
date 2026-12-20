@@ -3,7 +3,30 @@ Deck.start(function (B) {
   const arabic = /[\u0600-\u06ff]/;
   const brandLogo = document.querySelector('#brand-muttaka');
   const brandRule = document.querySelector('.brand-rule');
+  const heroLogo = document.querySelector('#hero-logo-3d');
   let page = 0, previous = null, logoDocked = false;
+
+  // Build crisp multi-layer 3D extruded Muttaka hero logo for Slide 0
+  if (heroLogo) {
+    const pivot = element('div', 'hero-logo-pivot');
+    const depthLayers = 16;
+    for (let i = depthLayers; i >= 1; i--) {
+      const slice = new Image();
+      slice.src = 'assets/logos/muttaka-hero.png';
+      slice.alt = '';
+      slice.className = 'hero-logo-layer';
+      const shade = (0.42 + (1 - i / depthLayers) * 0.28).toFixed(2);
+      slice.style.transform = `translateZ(${-i * 2}px)`;
+      slice.style.filter = `brightness(${shade}) saturate(1.18)`;
+      pivot.append(slice);
+    }
+    const front = new Image();
+    front.src = 'assets/logos/muttaka-hero.png';
+    front.alt = 'شعار منصة متكأ ثلاثي الأبعاد';
+    front.className = 'hero-logo-layer front';
+    pivot.append(front);
+    heroLogo.append(pivot, element('div', 'hero-logo-shadow'));
+  }
 
   function element(tag, cls, text) {
     const el = document.createElement(tag);
@@ -18,7 +41,7 @@ Deck.start(function (B) {
     const ul = element('ul', 'points');
     items.forEach(([title, body]) => {
       const li = element('li'), p = element('div', 'pt-body');
-      const strong = element('strong', '', title + ' — ');
+      const strong = element('strong', '', title);
       p.append(strong, document.createTextNode(body));
       li.append(p); ul.append(li);
     });
@@ -61,10 +84,13 @@ Deck.start(function (B) {
       gsap.set(panel, {autoAlpha: 0, yPercent: -50, y: 26});
       gsap.set(stage, {autoAlpha: 0, x: -34});
 
-      // On transition from Slide 0 -> Slide 1, fly the Muttaka logo from center up to the top-right header
+      // On transition from Slide 0 -> Slide 1, glide out the 3D hero logo and dock the header mark top-right
       if (!logoDocked) {
         logoDocked = true;
-        B.timeline.to(brandLogo, {autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 1.05, ease: 'power3.inOut'}, at);
+        if (heroLogo) {
+          B.timeline.to(heroLogo, {autoAlpha: 0, scale: 0.42, x: 560, y: -320, duration: 0.9, ease: 'power3.inOut'}, at);
+        }
+        B.timeline.to(brandLogo, {autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 1.05, ease: 'power3.inOut'}, at + 0.08);
         B.timeline.to(brandRule, {autoAlpha: 1, duration: 0.7, ease: 'power2.out'}, at + 0.35);
       }
 
@@ -82,8 +108,9 @@ Deck.start(function (B) {
     });
   };
 
-  // Slide 0 (Opening): giant 3D Muttaka logo in the center, top-right header logo hidden until Slide 1
-  gsap.set(Particles.state, {focus: 0, form: 0, fade: 0});
+  // Slide 0 (Opening): crisp solid 3D Muttaka hero logo in the center, particles faded out, header logo hidden until Slide 1
+  gsap.set(Particles.state, {focus: 1, form: 1, fade: 1});
+  if (heroLogo) gsap.set(heroLogo, {autoAlpha: 1, scale: 1, x: 0, y: 0});
   gsap.set(brandLogo, {autoAlpha: 0, x: -720, y: 400, scale: 2.3});
   gsap.set(brandRule, {autoAlpha: 0});
 

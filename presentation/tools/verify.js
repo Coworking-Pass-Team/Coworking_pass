@@ -3,7 +3,7 @@ require('./browser')(async ({call,evaluate,send,attach,until,url})=>{
   const key=async(key,code=key)=>{for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code})};
   const current=()=>evaluate('Deck.snapshot().current');
   const total=await evaluate('Deck.beats.length');
-  assert.equal(await evaluate('Deck.pages.length'),9);assert.equal(total,15);
+  assert.equal(await evaluate('Deck.pages.length'),9);assert.equal(total,14);
   assert.equal(await evaluate('document.documentElement.dir'),'rtl');
   assert.equal(await evaluate('document.documentElement.lang'),'ar');
   // Slide 0: Wadi Makkah top-left is visible, while Muttaka header mark is hidden until Slide 1 fly-up
@@ -43,7 +43,7 @@ require('./browser')(async ({call,evaluate,send,attach,until,url})=>{
         if(visuals[0]){
           const vr=visuals[0].getBoundingClientRect();
           if(vr.right>rect.left+4)issues.push('Column overlap: '+beat.name);
-          const media=visuals[0].querySelector('.shot,.combo,.fan4,.market-card,.swot-card,.qr-card,.detail-visual:not(:empty)');
+          const media=visuals[0].querySelector('.shot,.combo,.fan4,.market-card,.qr-card,.detail-visual:not(:empty)');
           if(media){
             const mr=media.getBoundingClientRect();
             if(mr.top<headerBottom||mr.bottom>innerHeight||mr.left<0||mr.right>rect.left+4)issues.push('Visual bounds: '+beat.name);
@@ -76,5 +76,5 @@ require('./browser')(async ({call,evaluate,send,attach,until,url})=>{
   await consolePage.evaluate('document.querySelector("[data-action=back]").click()');await until(async()=>await current()===total-2,'presenter back');
   await until(()=>consolePage.evaluate('document.querySelector("#notes p[lang=ar]")!==null && document.querySelector("#notes p[lang=en]")!==null'),'bilingual notes');
   await call('Page.navigate',{url:url+'?lite'});await until(()=>evaluate('window.Deck?.ready && Particles.count===10000'),'lite mode');
-  console.log('Offline RTL, 9-page/15-beat structure, domain 3D forms, brand headers, QR/media bounds, presenter, and lite checks passed.');
+  console.log('Offline RTL, 9-page/14-beat structure, domain 3D forms, brand headers, QR/media bounds, presenter, and lite checks passed.');
 }).catch(e=>{console.error(e);process.exitCode=1});

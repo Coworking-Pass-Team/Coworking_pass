@@ -58,6 +58,18 @@ def muttaka_lockup():
     print("muttaka-lockup.png", canvas.size)
 
 
+def muttaka_hero():
+    """Stacked transparent hero logo (room mark + Arabic wordmark) for the 3D opening slide."""
+    logo = Image.open(ASSETS / "logos/muttaka-logo.jpeg")
+    rgba = white_to_alpha(logo.crop((240, 60, 1000, 758)))
+    rgba = rgba.crop(rgba.getbbox())
+    pad = 16
+    canvas = Image.new("RGBA", (rgba.width + pad * 2, rgba.height + pad * 2), (0, 0, 0, 0))
+    canvas.alpha_composite(rgba, (pad, pad))
+    canvas.save(ASSETS / "logos/muttaka-hero.png", optimize=True)
+    print("muttaka-hero.png", canvas.size)
+
+
 def wadi_makkah():
     logo = Image.open(ASSETS / "logos/wadi-makkah-logo.png").convert("RGBA")
     logo = logo.crop(logo.getbbox())
@@ -110,6 +122,7 @@ def fonts():
 
 if __name__ == "__main__":
     muttaka_lockup()
+    muttaka_hero()
     wadi_makkah()
     screenshots()
     fonts()

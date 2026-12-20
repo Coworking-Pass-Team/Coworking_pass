@@ -37,6 +37,26 @@ button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(-
 .brand-rule{position:absolute;top:134px;left:64px;right:64px;height:1px;z-index:2;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(19,43,71,.10) 18%,rgba(19,43,71,.10) 82%,transparent)}
 
+/* Slide 0: Crisp solid 3D extruded Muttaka hero logo (no particle dots) */
+#hero-logo-3d{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-340px 0 0 -320px;z-index:3;pointer-events:none;
+  display:grid;place-items:center;perspective:1350px;will-change:transform,opacity}
+.hero-logo-pivot{position:relative;width:580px;height:572px;transform-style:preserve-3d;
+  animation:heroLogoSpin 9s ease-in-out infinite}
+.hero-logo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  backface-visibility:hidden;user-select:none}
+.hero-logo-layer.front{transform:translateZ(1px);filter:drop-shadow(0 2px 3px rgba(19,43,71,.12))}
+.hero-logo-shadow{position:absolute;left:50%;bottom:-34px;width:460px;height:54px;margin-left:-230px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(19,43,71,.22) 0%,rgba(19,43,71,.09) 46%,transparent 74%);
+  filter:blur(8px);animation:heroLogoShadow 9s ease-in-out infinite}
+@keyframes heroLogoSpin{
+  0%,100%{transform:rotateY(-15deg) rotateX(7deg) translateY(0px)}
+  50%{transform:rotateY(15deg) rotateX(-4deg) translateY(-14px)}
+}
+@keyframes heroLogoShadow{
+  0%,100%{transform:scaleX(1) scaleY(1);opacity:.92}
+  50%{transform:scaleX(.88) scaleY(.86);opacity:.66}
+}
+
 .eyebrow,small,output,#loader{font:500 16px var(--sans)}
 .eyebrow{color:var(--accent);display:flex;align-items:center;gap:14px}
 h2{font:700 34px var(--sans);margin:6px 0 18px}

@@ -1,26 +1,19 @@
 # Muttaka · Coworking Pass
 
-Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 15 clicks total:
+Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 14 clicks total:
 
 1. **اسم المشروع** — مُتَّكَأ · Muttaka
 2. **المشكلة** — Vendor Lock-in & unused off-peak capacity
 3. **الحل** — Universal Pass, direct bookings & B2B2C ecosystem
-4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model, SWOT analysis
+4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model
 5. **تجربة المستخدم** — Customer 4-step QR journey & Partner operations
 6. **التصاميم** — Live Arabic/English web & 4 mobile screens
 7. **رابط المنصة** — Scannable QR & live URL (`https://coworking-pass-sa.vercel.app`)
 8. **الفريق** — Engineering team & Q&A
 
-## Pace the defense
+## Speaker script
 
-Use one language to present each idea. The other version of the notes is available for questions. These are suggested speaking times for a 17-minute defense before Q&A.
-
-| Pages | Minutes | Speaking cue |
-| --- | --- | --- |
-| 0–3 | 3 | Follow a team that needs a room for one afternoon. Tell the same story from the venue’s side. |
-| 4–7 | 5 | Take that booking from search and seat selection through wallet settlement to the partner’s books. |
-| 8–10 | 6 | Trace one server request, explain the ten fixes in four groups, then explain what the 129 tests establish. |
-| 11–13 | 3 | Distinguish the revenue projection from an observed result. Describe the deployment gates and open the floor. |
+[SPEAKER_SCRIPT.md](SPEAKER_SCRIPT.md) holds the full spoken narrative in Arabic and English, one section per click, with suggested timing for a 17-minute defense. The slides carry only the condensed key points. When you change a beat's copy, update its section in the script and its `ar`/`en` notes in `js/scenes-act*.js`.
 
 ## Rehearse
 

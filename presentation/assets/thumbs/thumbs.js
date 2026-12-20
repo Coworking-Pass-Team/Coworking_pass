@@ -12,6 +12,5 @@ window.DeckThumbs = [
   "assets/thumbs/beat-010.jpg",
   "assets/thumbs/beat-011.jpg",
   "assets/thumbs/beat-012.jpg",
-  "assets/thumbs/beat-013.jpg",
-  "assets/thumbs/beat-014.jpg"
+  "assets/thumbs/beat-013.jpg"
 ];
