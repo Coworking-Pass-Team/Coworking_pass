@@ -87,7 +87,7 @@ export default function CompanyJoinRequestCard({ showJoinForm = false }: { showJ
               <Clock size={20} />
             </div>
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-800">{t('companyJoin.pendingTitle')}</div>
+              <div className="text-[11px] font-semibold text-amber-800">{t('companyJoin.pendingTitle')}</div>
               <div className="text-lg font-semibold text-soot truncate">{request.company.companyName}</div>
               <p className="text-xs text-amber-900/80 mt-1 leading-relaxed">
                 {hr?.name ? t('companyJoin.pendingBody', { name: hr.name }) : t('companyJoin.pendingBodyNoName')}
@@ -111,7 +111,7 @@ export default function CompanyJoinRequestCard({ showJoinForm = false }: { showJ
   if (!showJoinForm) return null;
 
   return (
-    <div className="rounded-3xl border border-soot/10 bg-plaster-surface p-5 sm:p-6 shadow-2xs">
+    <div className="rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
       <div className="flex items-start gap-3">
         <div className="w-11 h-11 rounded-2xl bg-soot/10 text-soot flex items-center justify-center shrink-0">
           <Building2 size={20} />

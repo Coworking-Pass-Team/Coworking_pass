@@ -30,8 +30,10 @@ import {
   MembershipPlan 
 } from '@/services/api';
 import Modal from '@/components/ui/Modal';
+import PriceTag from '@/components/ui/PriceTag';
+import { PortalHero, SegmentTabs, Toolbar, heroGhostBtn, heroPrimaryBtn, portalPageClass, toolbarInputClass } from '@/components/ui/PortalKit';
 
-export default function SubscriptionsAdmin() {
+export default function SubscriptionsAdmin({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, translateMessage, formatDate } = useI18n();
   const { showToast, users } = useApp();
   const [subscriptions, setSubscriptions] = useState<SubscriptionItemApi[]>([]);
@@ -198,89 +200,71 @@ export default function SubscriptionsAdmin() {
   });
 
   return (
-    <div className="space-y-6">
-      {/* Header and Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-[1.25rem] p-6 sm:p-7 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-        <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-1">
-            <Sparkles size={14} className="text-emerald-700" />
-            <span>{translateMessage('Passes & Subscriptions Database')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
-            {t('admin.sub.subscriptionsManagement')}
-          </h2>
-          <p className="text-xs sm:text-sm text-moss mt-1">
-            {translateMessage('Full CRUD operations for B2C & B2B subscriptions (GET, POST, PUT, DELETE /api/subscriptions).')}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={fetchSubscriptions}
-            className="p-2.5 rounded-xl border border-soot/12 text-moss hover:text-soot hover:bg-soot/5 transition-colors cursor-pointer"
-            title={t('admin.sub.refreshSubscriptionsListGet')}
-          >
-            <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setCreatedSubId(null);
-              setFormError('');
-              setIsCreateModalOpen(true);
-            }}
-            className="btn-primary py-2.5 px-4 text-xs sm:text-sm flex items-center gap-2 shadow-xs cursor-pointer"
-          >
-            <Plus size={16} />
-            <span>{t('admin.sub.createSubscription')}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F8FAFC] p-3 rounded-2xl border border-soot/8">
-        <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto">
-          {(['ALL', 'ACTIVE', 'CANCELLED', 'EXPIRED'] as const).map(st => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setFilterStatus(st)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                filterStatus === st
-                  ? 'bg-soot text-plaster shadow-xs'
-                  : 'text-moss hover:text-soot hover:bg-soot/5'
-              }`}
-            >
-              {st === 'ALL' ? translateMessage('All Statuses') : translateMessage(st)}
+    <div className={embedded ? 'space-y-6' : portalPageClass}>
+      <PortalHero
+        variant={embedded ? 'panel' : 'hero'}
+        icon={Calendar}
+        eyebrow={translateMessage('Passes & Subscriptions Database')}
+        title={t('admin.sub.subscriptionsManagement')}
+        subtitle={translateMessage('Full CRUD operations for B2C & B2B subscriptions (GET, POST, PUT, DELETE /api/subscriptions).')}
+        actions={
+          <>
+            <button type="button" onClick={fetchSubscriptions} className={heroGhostBtn} title={t('admin.sub.refreshSubscriptionsListGet')} aria-label={t('admin.sub.refreshSubscriptionsListGet')}>
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
             </button>
-          ))}
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                setCreatedSubId(null);
+                setFormError('');
+                setIsCreateModalOpen(true);
+              }}
+              className={heroPrimaryBtn}
+            >
+              <Plus size={16} />
+              <span>{t('admin.sub.createSubscription')}</span>
+            </button>
+          </>
+        }
+        stats={(['ALL', 'ACTIVE', 'CANCELLED', 'EXPIRED'] as const).map(st => ({
+          key: st,
+          icon: st === 'ACTIVE' ? CheckCircle2 : st === 'CANCELLED' ? XCircle : st === 'EXPIRED' ? AlertCircle : Sparkles,
+          label: st === 'ALL' ? translateMessage('All Statuses') : translateMessage(st),
+          value: st === 'ALL' ? subscriptions.length : subscriptions.filter(x => (x.status || 'ACTIVE') === st).length,
+          onClick: () => setFilterStatus(st),
+          active: filterStatus === st,
+        }))}
+      />
 
-        <div className="relative w-full sm:w-64">
-          <div className="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none text-moss">
-            <Search size={14} />
-          </div>
+      <Toolbar className="md:justify-between">
+        <SegmentTabs
+          className="border-0 shadow-none p-0 bg-transparent"
+          ariaLabel={t('admin.sub.subscriptionsManagement')}
+          items={(['ALL', 'ACTIVE', 'CANCELLED', 'EXPIRED'] as const).map(st => ({ id: st, label: st === 'ALL' ? translateMessage('All Statuses') : translateMessage(st) }))}
+          value={filterStatus}
+          onChange={setFilterStatus}
+        />
+        <div className="relative w-full md:w-72">
+          <Search size={14} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('admin.sub.searchByIdUserOr')}
-            className="w-full ps-9 pe-3 py-1.5 text-xs rounded-xl bg-white border border-soot/12 text-soot placeholder:text-moss/60 focus:outline-none focus:ring-2 focus:ring-eucalyptus"
+            className={toolbarInputClass}
           />
         </div>
-      </div>
+      </Toolbar>
 
       {/* Subscriptions Grid */}
       {loading && subscriptions.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-3xl border border-soot/8">
+        <div className="text-center py-16 bg-white rounded-[1.25rem] border border-soot/[0.08]">
           <RefreshCw size={24} className="animate-spin text-moss mx-auto mb-2" />
           <p className="text-xs text-moss font-medium">{t('admin.sub.loadingSubscriptionsFromDb')}</p>
         </div>
       ) : filteredSubscriptions.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-3xl border border-soot/8">
-          <Calendar size={28} className="text-moss/50 mx-auto mb-2" />
+        <div className="text-center py-16 bg-white rounded-[1.25rem] border border-dashed border-soot/15">
+          <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-eucalyptus-dark"><Calendar size={24} aria-hidden="true" /></span>
           <h3 className="text-base font-semibold text-soot">{t('admin.sub.noSubscriptionsFound')}</h3>
           <p className="text-xs text-moss mt-1">{translateMessage('Try adjusting your filter or click "Create Subscription" to issue a pass.')}</p>
         </div>
@@ -293,10 +277,11 @@ export default function SubscriptionsAdmin() {
             const endStr = sub.endDate ? formatDate(sub.endDate) : '—';
 
             return (
-              <div 
+              <div
                 key={sub.id}
-                className="bg-white rounded-3xl p-6 border border-soot/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group relative"
+                className="bg-white rounded-[1.5rem] p-6 pt-7 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] hover:shadow-ambient hover:-translate-y-0.5 transition-all flex flex-col justify-between group relative overflow-hidden"
               >
+                <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${isCancelled ? 'bg-rose-400' : isExpired ? 'bg-brand-gold' : 'bg-gradient-to-r rtl:bg-gradient-to-l from-eucalyptus to-soot'}`} />
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -358,15 +343,14 @@ export default function SubscriptionsAdmin() {
                     {sub.plan?.price !== undefined && (
                       <div className="flex items-center justify-between">
                         <span>{t('admin.sub.price')}</span>
-                        <span className="font-semibold text-emerald-800">{t('common.sar')} {sub.plan.price}</span>
+                        <span className="font-semibold text-soot"><PriceTag amount={Number(sub.plan.price) || 0} /></span>
                       </div>
                     )}
                   </div>
                 </div>
 
                 <div className="mt-5 pt-3 border-t border-soot/6 flex items-center justify-between text-[10px] text-moss/70 font-mono">
-                  <span>{t('admin.sub.subId')} {sub.id.slice(0, 10)}...</span>
-                  <span className="bg-soot/5 px-2 py-0.5 rounded-md text-soot font-medium">{t('admin.sub.prismaDb')}</span>
+                  <span dir="ltr">#{sub.id.slice(0, 10)}</span>
                 </div>
               </div>
             );

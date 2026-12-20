@@ -5,7 +5,6 @@ import { Search, SlidersHorizontal, X, MapPin, ChevronDown, Check, ArrowUpDown, 
 import { useApp } from '@/app/store';
 import { useSpaceText } from '@/i18n/space-text';
 import SpaceCard from '@/components/spaces/SpaceCard';
-import Badge from '@/components/ui/Badge';
 import App from '@/app/app';
 import { WithChrome } from '@/components/layout/Chrome';
 import { getSpaceCategory, SpaceCategory, calculateHaversineDistance, getSpaceCoordinates, SAUDI_CITIES } from '@/types';
@@ -237,29 +236,33 @@ function BrowseView() {
   };
 
   return (
-    <div className="bg-plaster text-soot py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-white border border-zinc-200/80 shadow-sm text-soot-light text-xs font-medium mb-4">
-              <Sparkles size={13} className="text-accent shrink-0" />
-              <span>{t('browse.verified')}</span>
+    <div className="portal-page bg-plaster text-soot py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto">
+        <section className="ui-hero-gradient relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8 mb-6 shadow-float text-white">
+          <span aria-hidden="true" className="pointer-events-none absolute -top-24 -end-24 h-64 w-64 rounded-full border border-white/10" />
+          <span aria-hidden="true" className="pointer-events-none absolute -top-12 -end-12 h-40 w-40 rounded-full border border-white/10" />
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -start-20 h-56 w-56 rounded-full bg-white/[0.04]" />
+          <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="min-w-0 space-y-2.5">
+              <div className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-white/10 border border-white/15 text-white/90 text-xs font-medium">
+                <Sparkles size={13} className="text-brand-gold shrink-0" />
+                <span>{t('browse.verified')}</span>
+              </div>
+              <h1 className="text-[1.75rem] sm:text-4xl leading-tight font-semibold text-white">
+                {t('browse.title')}
+              </h1>
+              <p className="text-white/75 text-sm sm:text-base max-w-2xl leading-relaxed">
+                {t('browse.subtitle')}
+              </p>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal font-serif-display text-soot tracking-tight">
-              {t('browse.title')}
-            </h1>
-            <p className="text-soot-light text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-              {t('browse.subtitle')}
-            </p>
+            <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-white/10 border border-white/15 px-4 py-3">
+              <span className="text-xs text-white/75 font-medium">{t('browse.showing')}</span>
+              <span className="text-sm font-semibold text-white">
+                {t(filtered.length === 1 ? 'browse.spacesAvailableOne' : 'browse.spacesAvailableMany', { count: filtered.length })}
+              </span>
+            </div>
           </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-moss font-medium">{t('browse.showing')}</span>
-            <Badge variant="eucalyptus" className="px-3.5 py-1.5 text-xs font-semibold">
-              {t(filtered.length === 1 ? 'browse.spacesAvailableOne' : 'browse.spacesAvailableMany', { count: filtered.length })}
-            </Badge>
-          </div>
-        </div>
+        </section>
 
         <div className="flex flex-wrap gap-2 mb-5">
           {CATEGORY_TABS.map(tab => {
@@ -277,13 +280,13 @@ function BrowseView() {
                 className={`flex items-center gap-2 h-11 ps-4 pe-2 rounded-full border text-sm font-medium transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                   isSelected
                     ? 'bg-soot border-soot text-white shadow-sm'
-                    : 'bg-white border-zinc-200/90 text-soot-light hover:text-soot hover:border-zinc-300'
+                    : 'bg-white border-soot/[0.1] text-soot-light hover:text-soot hover:border-eucalyptus/40'
                 }`}
               >
                 <Icon size={15} />
                 <span>{t(('categories.' + tab.id) as never)}</span>
                 <span className={`min-w-7 h-7 px-2 inline-flex items-center justify-center rounded-full text-xs font-semibold ${
-                  isSelected ? 'bg-white/15 text-white' : 'bg-zinc-100 text-soot-light'
+                  isSelected ? 'bg-white/15 text-white' : 'bg-accent-soft text-eucalyptus-dark'
                 }`}>
                   {count}
                 </span>
@@ -300,7 +303,7 @@ function BrowseView() {
               placeholder={t('browse.searchPlaceholder')}
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="w-full ps-11 pe-10 h-12 rounded-full border border-zinc-200/90 bg-white text-soot text-sm placeholder:text-moss/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/15 focus-visible:border-accent shadow-xs transition-all"
+              className="w-full ps-11 pe-10 h-12 rounded-full border border-soot/[0.12] bg-white text-soot text-sm placeholder:text-moss/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/15 focus-visible:border-accent shadow-xs transition-all"
             />
             {query && (
               <button
@@ -317,7 +320,7 @@ function BrowseView() {
             <button
               type="button"
               onClick={() => setCityDropdownOpen(!cityDropdownOpen)}
-              className="w-full flex items-center justify-between gap-2.5 px-4 h-12 rounded-full border border-zinc-200/90 bg-white text-soot text-sm font-medium hover:bg-plaster-dark/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all cursor-pointer"
+              className="w-full flex items-center justify-between gap-2.5 px-4 h-12 rounded-full border border-soot/[0.12] bg-white text-soot text-sm font-medium hover:bg-plaster-dark/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all cursor-pointer"
             >
               <div className="flex items-center gap-2 truncate">
                 <MapPin size={15} className="text-moss shrink-0" />
@@ -365,7 +368,7 @@ function BrowseView() {
             className={`flex items-center justify-center gap-2 px-5 h-12 rounded-full border text-sm font-semibold transition-all cursor-pointer shadow-xs active:scale-[0.98] ${
               showFilters || hasActiveFilters
                 ? 'bg-soot text-white border-soot'
-                : 'bg-white text-soot border-zinc-200/90 hover:border-zinc-300'
+                : 'bg-white text-soot border-soot/[0.12] hover:border-soot/20'
             }`}
           >
             <SlidersHorizontal size={15} />
@@ -487,11 +490,11 @@ function BrowseView() {
         )}
 
         {showFilters && (
-          <div className="bg-white rounded-[28px] border border-zinc-200/70 p-6 sm:p-8 mb-8 shadow-ambient animate-reveal">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-5 sm:p-7 mb-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] animate-reveal">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/10">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal size={16} className="text-moss" />
-                <span className="font-semibold text-soot text-base font-serif-display">{t('browse.refine')}</span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-eucalyptus-dark"><SlidersHorizontal size={16} aria-hidden="true" /></span>
+                <span className="font-semibold text-soot text-base">{t('browse.refine')}</span>
               </div>
               {hasActiveFilters && (
                 <button
@@ -511,7 +514,7 @@ function BrowseView() {
                 onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
                 aria-expanded={sortDropdownOpen}
                 aria-label={t('browse.sortLabel')}
-                className="w-full flex items-center justify-between gap-2 px-4 h-12 rounded-full border border-zinc-200/90 bg-white text-soot text-sm font-medium hover:bg-plaster-dark/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all cursor-pointer"
+                className="w-full flex items-center justify-between gap-2 px-4 h-12 rounded-full border border-soot/[0.12] bg-white text-soot text-sm font-medium hover:bg-plaster-dark/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-xs transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2 truncate">
                   <ArrowUpDown size={14} className="text-moss shrink-0" />
@@ -552,7 +555,7 @@ function BrowseView() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <label className="text-xs font-semibold text-moss">
                     {t('browse.maxRate')}
                   </label>
                   <span className="text-xs font-bold text-soot bg-soot/5 px-2 py-0.5 rounded-md">
@@ -575,7 +578,7 @@ function BrowseView() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-moss mb-3 block">
+                <label className="text-xs font-semibold text-moss mb-3 block">
                   {t('browse.includedAmenities')}
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -590,7 +593,7 @@ function BrowseView() {
                         className={`text-xs h-9 px-3.5 rounded-full border transition-all font-medium cursor-pointer active:scale-[0.98] ${
                           isChecked
                             ? 'bg-soot text-white border-soot shadow-xs'
-                            : 'border-zinc-200 text-soot-light hover:text-soot hover:border-zinc-300 bg-white'
+                            : 'border-soot/[0.1] text-soot-light hover:text-soot hover:border-soot/20 bg-white'
                         }`}
                       >
                         {st.amenity(a)}
@@ -601,7 +604,7 @@ function BrowseView() {
               </div>
 
               <div>
-                <span id="availability-filter-label" className="text-xs font-semibold uppercase tracking-wider text-moss mb-3 block">
+                <span id="availability-filter-label" className="text-xs font-semibold text-moss mb-3 block">
                   {t('browse.availabilityLabel')}
                 </span>
                 <button
@@ -634,7 +637,7 @@ function BrowseView() {
         {!spacesLoaded ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label={t('common.loading')}>
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="bg-white rounded-[28px] border border-zinc-200/70 p-2.5 pb-5 flex flex-col gap-3.5">
+              <div key={i} className="bg-white rounded-[1.5rem] border border-soot/[0.08] p-2.5 pb-5 flex flex-col gap-3.5">
                 <div className="ui-skeleton aspect-[4/3] rounded-[20px]" />
                 <div className="ui-skeleton h-4 w-3/5 rounded-lg mx-2.5" />
                 <div className="ui-skeleton h-3.5 w-2/5 rounded-lg mx-2.5" />
@@ -643,11 +646,11 @@ function BrowseView() {
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white rounded-[28px] border border-dashed border-zinc-300 p-16 text-center shadow-xs max-w-xl mx-auto my-12">
-            <div className="w-14 h-14 rounded-2xl bg-soot/5 flex items-center justify-center mx-auto mb-4">
-              <Search size={24} className="text-moss" />
+          <div className="bg-white rounded-[1.25rem] border border-dashed border-soot/15 p-10 sm:p-16 text-center max-w-xl mx-auto my-12">
+            <div className="w-14 h-14 rounded-2xl bg-accent-soft flex items-center justify-center mx-auto mb-4">
+              <Search size={24} className="text-eucalyptus-dark" />
             </div>
-            <h3 className="text-xl font-normal font-serif-display text-soot mb-1.5">{t('browse.noSpaces')}</h3>
+            <h3 className="text-xl font-semibold text-soot mb-1.5">{t('browse.noSpaces')}</h3>
             <p className="text-moss text-xs sm:text-sm mb-6 max-w-sm mx-auto leading-relaxed">
               {t('browse.noResultsBody')}
             </p>

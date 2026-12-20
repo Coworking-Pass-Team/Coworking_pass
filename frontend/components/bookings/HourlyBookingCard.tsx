@@ -60,10 +60,10 @@ export default function HourlyBookingCard({ booking: hb, space, onViewQr, onCanc
   const ref = hb.id.replace(/-/g, '').slice(-8).toUpperCase();
 
   return (
-    <div className="bg-white rounded-3xl border border-soot/10 shadow-xs overflow-hidden flex flex-col">
+    <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] overflow-hidden flex flex-col">
       <div className="relative h-36 bg-plaster-dark/40">
         <img src={image} alt={venueName} className="w-full h-full object-cover" loading="lazy" />
-        <span className={`absolute top-3 start-3 text-[11px] font-bold px-3 py-1 rounded-full border uppercase tracking-wider ${STATUS_STYLES[statusKey] || STATUS_STYLES.COMPLETED}`}>
+        <span className={`absolute top-3 start-3 text-[11px] font-bold px-3 py-1 rounded-full border  ${STATUS_STYLES[statusKey] || STATUS_STYLES.COMPLETED}`}>
           {statusLabel}
         </span>
         {onToggleSelect && (
@@ -80,7 +80,7 @@ export default function HourlyBookingCard({ booking: hb, space, onViewQr, onCanc
 
       <div className="p-5 space-y-4 flex-1 flex flex-col">
         <div>
-          <h4 className="text-lg font-semibold text-soot font-serif-display leading-snug">{venueName || t('myBookings.hourlyPackageFallback')}</h4>
+          <h4 className="text-lg font-semibold text-soot leading-snug">{venueName || t('myBookings.hourlyPackageFallback')}</h4>
           {room && (
             <div className="flex items-center gap-1.5 text-xs text-moss mt-1">
               <Building2 size={13} className="shrink-0" />

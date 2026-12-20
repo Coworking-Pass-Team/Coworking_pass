@@ -20,6 +20,7 @@ import {
   Pencil,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
 import { addCompanyEmployeeApi, removeCompanyEmployeeApi } from '@/services/api';
 import { Employee } from '@/types';
 import Modal from '@/components/ui/Modal';
@@ -40,7 +41,7 @@ const COMPANY_ROLES: CompanyRole[] = ['Company Owner', 'Company Manager', 'Booki
 const ROLE_BADGE: Record<CompanyRole, string> = {
   'Company Owner': 'bg-soot text-plaster border border-soot/20',
   'Company Manager': 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-  'Booking Manager': 'bg-blue-500/15 text-blue-800 border border-blue-500/30',
+  'Booking Manager': 'bg-soot/[0.06] text-soot border border-soot/15',
   'Team Member': 'bg-soot/10 text-soot border border-soot/15',
 };
 
@@ -189,84 +190,32 @@ export default function CompanyTeam() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('org.ct.corporateTeamAccessManagement')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('org.ct.teamMembers')}
-          </h1>
-          <p className="text-moss text-sm mt-1">{t('org.ct.manageTeamRolesPassAccess')}</p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setAddModal(true)}
-          className="btn-primary"
-        >
-          <Plus size={16} />
-          <span>{t('org.ct.addMember')}</span>
-        </button>
-      </div>
+      <PortalHero
+        icon={Users}
+        eyebrow={t('org.ct.corporateTeamAccessManagement')}
+        title={t('org.ct.teamMembers')}
+        subtitle={t('org.ct.manageTeamRolesPassAccess')}
+        actions={
+          <button type="button" onClick={() => setAddModal(true)} className={heroPrimaryBtn}>
+            <Plus size={16} />
+            <span>{t('org.ct.addMember')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'total', icon: Users, label: translateMessage('Total Members'), value: members.length },
+          { key: 'active', icon: UserCheck, label: translateMessage('Active Users'), value: activeCount, hint: `${Math.round((activeCount / (members.length || 1)) * 100)}%` },
+          { key: 'invited', icon: UserPlus, label: translateMessage('Pending Invited'), value: invitedCount, accent: invitedCount > 0 ? 'gold' : undefined },
+          { key: 'departments', icon: Building, label: translateMessage('Departments'), value: departmentCount || 1 },
+        ]}
+      />
 
       {/* Employees asking to join the team */}
       <CompanyJoinRequestsPanel />
       <CompanyFundsAllocationCard />
       <CompanyMemberFundsCard />
 
-      {/* Admin-Matching Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: 'Total Members',
-            count: members.length,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Users,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: 'Active Users',
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: UserCheck,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: 'Pending Invited',
-            count: invitedCount,
-            badge: 'bg-amber-500/15 text-amber-800 border border-amber-500/30',
-            icon: UserPlus,
-            iconBg: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
-          },
-          {
-            label: 'Departments',
-            count: departmentCount || 1,
-            badge: 'bg-blue-500/15 text-blue-800 border border-blue-500/30',
-            icon: Building,
-            iconBg: 'bg-blue-500/15 text-blue-800 border-blue-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* Admin-Matching Search & Custom Dropdown Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -274,7 +223,7 @@ export default function CompanyTeam() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('org.ct.searchTeamMemberByName')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-soot/12 bg-plaster-dark/30 text-soot text-sm placeholder:text-moss/70 outline-none focus:border-eucalyptus focus:bg-plaster-surface transition-all"
+            className="w-full h-11 ps-10 pe-4 rounded-xl border border-soot/[0.1] bg-plaster text-soot text-sm placeholder:text-moss/60 outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
           />
         </div>
 

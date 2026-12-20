@@ -218,11 +218,11 @@ function SpaceDetailsView() {
   // The live catalogue is still loading (or waking up): show the page's shape instead of "not found"
   if (!space && spacesStatus !== 'live') {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-busy="true" aria-label={t('common.loading')} data-testid="space-details-skeleton">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-busy="true" aria-label={t('common.loading')} data-testid="space-details-skeleton">
         <div className="ui-skeleton h-4 w-24 rounded-lg mb-6" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-5">
-            <div className="ui-skeleton aspect-[16/9] rounded-[28px]" />
+            <div className="ui-skeleton aspect-[16/9] rounded-[1.5rem]" />
             <div className="ui-skeleton h-8 w-3/5 rounded-xl" />
             <div className="ui-skeleton h-4 w-2/5 rounded-lg" />
             <div className="space-y-2.5 pt-2">
@@ -231,7 +231,7 @@ function SpaceDetailsView() {
               <div className="ui-skeleton h-3.5 w-4/5 rounded-lg" />
             </div>
           </div>
-          <div className="bg-white rounded-[28px] border border-zinc-200/70 p-6 space-y-4 h-fit">
+          <div className="bg-white rounded-[1.5rem] border border-soot/[0.08] p-6 space-y-4 h-fit">
             <div className="ui-skeleton h-7 w-1/2 rounded-xl" />
             <div className="ui-skeleton h-11 w-full rounded-2xl" />
             <div className="ui-skeleton h-11 w-full rounded-2xl" />
@@ -245,7 +245,7 @@ function SpaceDetailsView() {
   if (!space) {
     return (
       <div className="min-h-screen bg-plaster text-soot flex flex-col items-center justify-center p-8">
-        <h2 className="text-2xl font-serif-display text-soot mb-2">{t('spaceDetails.notFound')}</h2>
+        <h2 className="font-semibold text-2xl text-soot mb-2">{t('spaceDetails.notFound')}</h2>
         <p className="text-moss text-xs sm:text-sm mb-4">{t('spaceDetails.notFoundBody')}</p>
         <button
           type="button"
@@ -256,7 +256,7 @@ function SpaceDetailsView() {
               window.history.back();
             }
           }}
-          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-soot/12 bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
+          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-soot/[0.08] bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
         >
           <ArrowLeft size={15} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
           <span>{t('spaceDetails.backToBrowse')}</span>
@@ -269,7 +269,7 @@ function SpaceDetailsView() {
   if (!space.isVisible && currentUser?.role !== 'admin') {
     return (
       <div className="min-h-screen bg-plaster text-soot flex flex-col items-center justify-center p-8">
-        <h2 className="text-2xl font-serif-display text-soot mb-2">{t('spaceDetails.notAvailable')}</h2>
+        <h2 className="font-semibold text-2xl text-soot mb-2">{t('spaceDetails.notAvailable')}</h2>
         <p className="text-moss text-xs sm:text-sm mb-4">{t('spaceDetails.notAvailableBody')}</p>
         <button
           type="button"
@@ -280,7 +280,7 @@ function SpaceDetailsView() {
               window.history.back();
             }
           }}
-          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-soot/12 bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
+          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-soot/[0.08] bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
         >
           <ArrowLeft size={15} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
           <span>{t('spaceDetails.backToBrowse')}</span>
@@ -423,13 +423,13 @@ function SpaceDetailsView() {
   const emailDisplay = space.email || 'info@muttakasa.com';
 
   return (
-    <div className="min-h-screen bg-plaster text-soot py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
+    <div className="portal-page min-h-screen bg-plaster text-soot py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto">
         <div className="flex items-center justify-between mb-6">
           <button
             type="button"
             onClick={handleBack}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/12 bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/[0.1] bg-white hover:border-eucalyptus/40 hover:text-eucalyptus-dark text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
           >
             <ArrowLeft size={15} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
             <span>{t('spaceDetails.backToWorkspaces')}</span>
@@ -437,15 +437,15 @@ function SpaceDetailsView() {
 
           <div className="flex items-center gap-2">
             <span className="text-xs text-moss">{t('spaceDetails.spaceId')}</span>
-            <span className="text-xs font-semibold text-soot bg-soot/5 px-2 py-0.5 rounded-md uppercase">
+            <span className="text-xs font-semibold text-soot bg-white border border-soot/[0.08] px-2.5 py-1 rounded-lg" dir="ltr">
               {space.id}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-7">
-            <div className="relative h-80 sm:h-[420px] rounded-3xl overflow-hidden border border-soot/12 shadow-xl bg-soot">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+          <div className="lg:col-span-2 space-y-6">
+            <div className="relative h-80 sm:h-[440px] rounded-[1.75rem] overflow-hidden shadow-float bg-soot">
               <img
                 src={space.images?.[imgIndex] || 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'}
                 alt={`${space.name} view ${imgIndex + 1}`}
@@ -497,18 +497,18 @@ function SpaceDetailsView() {
                   >
                     <Heart
                       size={17}
-                      fill={isFav ? '#4E677E' : 'none'}
-                      stroke={isFav ? '#4E677E' : '#132B47'}
+                      fill={isFav ? '#18867D' : 'none'}
+                      stroke={isFav ? '#18867D' : '#132B47'}
                     />
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="space-y-3 pb-6 border-b border-soot/10">
+            <section className="space-y-3 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
               <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                  <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight">
+                  <h1 className="text-[1.75rem] sm:text-4xl leading-tight font-semibold text-soot">
                     {st.name(space)}
                   </h1>
                   <div className="flex items-center gap-1.5 mt-2 text-xs sm:text-sm text-moss">
@@ -522,8 +522,8 @@ function SpaceDetailsView() {
                 </span>
 
                 {(space.loyaltyPointsMultiplier || 1) > 1 && (
-                  <span className="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-900 border border-amber-500/30 flex items-center gap-1">
-                    <Sparkles size={12} className="text-amber-600" />
+                  <span className="shrink-0 text-xs font-semibold px-3 py-1 rounded-full bg-brand-gold-soft text-brand-gold-dark border border-brand-gold/30 flex items-center gap-1">
+                    <Sparkles size={12} className="text-brand-gold-dark" />
                     <span>{t('spaceDetails.pointsBonus', { multiplier: space.loyaltyPointsMultiplier ?? 1 })}</span>
                   </span>
                 )}
@@ -533,7 +533,7 @@ function SpaceDetailsView() {
                 {(space.reviewCount ?? 0) > 0 && (
                   <>
                     <div className="flex items-center gap-1.5 text-soot font-medium">
-                      <Star size={14} fill="#648099" className="text-eucalyptus" />
+                      <Star size={14} fill="#F2B03F" className="text-brand-gold" />
                       <span>{space.rating}</span>
                       <span className="text-moss">{t('spaceDetails.reviews', { count: space.reviewCount ?? 0 })}</span>
                     </div>
@@ -545,19 +545,19 @@ function SpaceDetailsView() {
                   <span>{t('spaceDetails.totalCapacityDesks', { count: space.totalCapacity })}</span>
                 </div>
               </div>
-            </div>
+            </section>
 
-            <div className="space-y-2">
-              <h2 className="text-base sm:text-lg font-semibold text-soot font-serif-display">
+            <section className="space-y-2 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
+              <h2 className="text-base sm:text-lg font-semibold text-soot">
                 {t('spaceDetails.about')}
               </h2>
               <p className="text-moss text-xs sm:text-sm leading-relaxed max-w-2xl">
                 {st.description(space)}
               </p>
-            </div>
+            </section>
 
-            <div className="space-y-3">
-              <h2 className="text-base sm:text-lg font-semibold text-soot font-serif-display">
+            <section className="space-y-3 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
+              <h2 className="text-base sm:text-lg font-semibold text-soot">
                 {t('spaceDetails.amenities')}
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -567,7 +567,7 @@ function SpaceDetailsView() {
                     return (
                       <div
                         key={amenityName}
-                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-plaster-surface border border-soot/12 text-xs font-medium text-soot shadow-xs"
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-plaster border border-soot/[0.06] text-xs font-medium text-soot"
                       >
                         <Check size={13} className="text-eucalyptus stroke-[2.5]" />
                         <span>{st.amenity(amenityName)}</span>
@@ -578,40 +578,27 @@ function SpaceDetailsView() {
                   <p className="text-xs text-moss font-medium">{t('spaceDetails.noAmenities')}</p>
                 )}
               </div>
-            </div>
+            </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               {[
-                { icon: Clock, label: t('spaceDetails.operatingHoursLabel'), value: localizeTime(hoursDisplay) },
-                { icon: Phone, label: t('spaceDetails.directLine'), value: phoneDisplay },
-                { icon: Mail, label: t('spaceDetails.inquiries'), value: emailDisplay },
+                { icon: Clock, label: t('spaceDetails.operatingHoursLabel'), value: localizeTime(hoursDisplay), ltr: false },
+                { icon: Phone, label: t('spaceDetails.directLine'), value: phoneDisplay, ltr: true },
+                { icon: Mail, label: t('spaceDetails.inquiries'), value: emailDisplay, ltr: true },
               ].map(item => (
                 <div
                   key={item.label}
-                  style={{
-                    backgroundColor: 'var(--plaster-dark, #F2EFE9)',
-                    borderColor: 'var(--border, rgba(45, 53, 54, 0.12))',
-                  }}
-                  className="rounded-2xl p-4 border shadow-xs flex flex-col justify-between"
+                  className="rounded-[1.25rem] p-4 border border-soot/[0.08] bg-white shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex flex-col justify-between"
                 >
                   <div className="flex items-center gap-2.5 mb-2">
-                    <div 
-                      style={{ backgroundColor: 'var(--eucalyptus, #648099)' }}
-                      className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-opacity-25"
-                    >
-                      <item.icon size={15} style={{ color: 'var(--soot, #132B47)' }} />
+                    <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-accent-soft text-eucalyptus-dark">
+                      <item.icon size={15} aria-hidden="true" />
                     </div>
-                    <span 
-                      style={{ color: 'var(--moss, #4E677E)' }}
-                      className="text-[11px] font-semibold uppercase tracking-wider"
-                    >
+                    <span className="text-[11px] font-semibold text-moss">
                       {item.label}
                     </span>
                   </div>
-                  <div 
-                    style={{ color: 'var(--soot, #132B47)' }}
-                    className="text-xs sm:text-sm font-medium break-words"
-                  >
+                  <div className="text-xs sm:text-sm font-medium text-soot break-words text-start" dir={item.ltr ? 'ltr' : undefined}>
                     {item.value}
                   </div>
                 </div>
@@ -620,15 +607,15 @@ function SpaceDetailsView() {
           </div>
 
           <div className="w-full">
-            <div className="bg-white rounded-[32px] border border-zinc-200/70 p-6 sm:p-7 shadow-float animate-reveal">
+            <div className="bg-white rounded-[1.75rem] border border-soot/[0.08] p-6 sm:p-7 shadow-float animate-reveal">
               <div className="mb-6 pb-5 border-b border-soot/10">
-                <span className="text-xs font-semibold uppercase tracking-wider text-moss block mb-1.5">
+                <span className="text-xs font-semibold text-moss block mb-1.5">
                   {currentPlanInfo.effectivePrice === 0 ? t('spaceDetails.passCoverage') : currentPlanInfo.isCovered ? t('spaceDetails.workspaceRate') : currentPlanInfo.hasDiscount ? t('spaceDetails.planUpgradeRate') : t('spaceDetails.membershipRate')}
                 </span>
 
                 <div className="space-y-2">
                   <div className="flex items-baseline gap-2 flex-wrap">
-                    <span className="text-3xl font-semibold text-soot tracking-tight whitespace-nowrap">
+                    <span className="text-3xl font-semibold text-soot whitespace-nowrap">
                       {currentPlanInfo.effectivePrice === 0 ? t('spaceDetails.includedInYourPass') : `${t('common.sar')} ${currentPlanInfo.effectivePrice.toLocaleString()}`}
                     </span>
                     {currentPlanInfo.effectivePrice > 0 && (
@@ -637,20 +624,20 @@ function SpaceDetailsView() {
                   </div>
 
                   {currentPlanInfo.effectivePrice === 0 ? (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-eucalyptus/30 text-soot font-semibold text-xs border border-eucalyptus/40 shadow-2xs">
-                      <Check size={13} className="text-moss shrink-0" />
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-soft text-eucalyptus-dark font-semibold text-xs border border-eucalyptus/30">
+                      <Check size={13} className="text-eucalyptus-dark shrink-0" />
                       <span>{t('spaceDetails.activeSubscription')}</span>
                     </div>
                   ) : (currentPlanInfo.coveredHours || 0) > 0 ? (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-900 font-semibold text-xs border border-amber-500/30">
+                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-gold-soft text-brand-gold-dark font-semibold text-xs border border-brand-gold/30">
                       <span>{t('spaceDetails.coveredExtra', { covered: currentPlanInfo.coveredHours ?? 0, extra: currentPlanInfo.payableHours ?? 0 })}</span>
                     </div>
                   ) : currentPlanInfo.isPartiallyCovered ? (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-900 font-semibold text-xs border border-amber-500/30">
+                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-gold-soft text-brand-gold-dark font-semibold text-xs border border-brand-gold/30">
                       <span>{translateMessage(currentPlanInfo.badgeLabel)}</span>
                     </div>
                   ) : currentPlanInfo.hasDiscount ? (
-                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-900 font-semibold text-xs border border-amber-500/30">
+                    <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-gold-soft text-brand-gold-dark font-semibold text-xs border border-brand-gold/30">
                       <span>{t('spaceDetails.passDiscount', { percent: currentPlanInfo.discountPercentage ?? 0, price: currentPlanInfo.effectivePrice.toLocaleString() })}</span>
                     </div>
                   ) : null}
@@ -663,10 +650,10 @@ function SpaceDetailsView() {
                 )}
                 <div>
                   <div className="flex items-center justify-between mb-2.5 gap-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-moss whitespace-nowrap">
+                    <label className="text-xs font-semibold text-moss whitespace-nowrap">
                       {t('spaceDetails.selectPlan')}
                     </label>
-                    <span className="text-[10px] font-semibold text-soot bg-[#EAF3F5] px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    <span className="text-[10px] font-semibold text-soot bg-mist-light px-2.5 py-0.5 rounded-full whitespace-nowrap">
                       {isHourlyAllowed(space) ? t('spaceDetails.hourlyDurationBooking') : t('spaceDetails.periodicPlans')}
                     </span>
                   </div>
@@ -691,7 +678,7 @@ function SpaceDetailsView() {
                           className={`py-3 px-2 rounded-2xl text-center border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                             isSelected
                               ? 'bg-soot text-white border-soot shadow-sm font-semibold'
-                              : 'bg-white border-zinc-200/90 text-soot-light hover:text-soot hover:border-zinc-300'
+                              : 'bg-white border-soot/[0.12] text-soot-light hover:text-soot hover:border-soot/20'
                           }`}
                         >
                           <div className="capitalize text-xs font-semibold">{t(('spaceDetails.plan.' + plan) as never)}</div>
@@ -705,9 +692,9 @@ function SpaceDetailsView() {
                 </div>
 
                 {selectedPlan === 'monthly' && (
-                  <div className="p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-3">
+                  <div className="p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-3">
                     <div className="flex items-center justify-between flex-wrap gap-2">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                      <label className="text-[11px] font-semibold text-moss flex items-center gap-1.5">
                         <Calendar size={13} />
                         <span>{t('spaceDetails.selectMonths')}</span>
                       </label>
@@ -754,9 +741,9 @@ function SpaceDetailsView() {
                 )}
 
                 {selectedPlan === 'daily' && !isHourlySpace && (
-                  <div className="p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-3.5">
+                  <div className="p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5 whitespace-nowrap">
+                      <label className="text-[11px] font-semibold text-moss flex items-center gap-1.5 whitespace-nowrap">
                         <Calendar size={12} className="shrink-0" />
                         <span>{t('spaceDetails.dailyDates')}</span>
                       </label>
@@ -776,7 +763,7 @@ function SpaceDetailsView() {
                           value={bookingDate}
                           min={new Date().toISOString().split('T')[0]}
                           onChange={(e) => handleBookingDateChange(e.target.value)}
-                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/12 text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/[0.08] text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
                         />
                       </div>
 
@@ -790,18 +777,18 @@ function SpaceDetailsView() {
                           value={bookingEndDate}
                           min={bookingDate}
                           onChange={(e) => handleBookingEndDateChange(e.target.value)}
-                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/12 text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/[0.08] text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
                         />
                       </div>
                     </div>
 
                     <div className="bg-white p-3 rounded-xl border border-soot/8 flex items-center justify-between text-xs">
                       <div>
-                        <span className="text-moss block text-[10px] uppercase font-semibold">{translateMessage('Selected Range')}</span>
+                        <span className="text-moss block text-[11px] font-semibold">{translateMessage('Selected Range')}</span>
                         <span className="font-semibold text-soot">{formatDateRange(bookingDate, effectiveDailyEndDate)}</span>
                       </div>
                       <div className="text-end">
-                        <span className="text-moss block text-[10px] uppercase font-semibold">
+                        <span className="text-moss block text-[11px] font-semibold">
                           {hasActiveSubscription ? t('spaceDetails.passCoverage') : t('spaceDetails.durationTotal')}
                         </span>
                         <span className="font-bold text-soot">
@@ -817,7 +804,7 @@ function SpaceDetailsView() {
                 )}
 
                 {(selectedPlan === 'monthly' || selectedPlan === 'yearly') && (
-                  <div className="p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-2">
+                  <div className="p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-2">
                     <label className="block text-[11px] font-semibold text-moss mb-1 flex items-center gap-1">
                       <Calendar size={11} />
                       <span>{t('spaceDetails.startDate')}</span>
@@ -827,7 +814,7 @@ function SpaceDetailsView() {
                       value={bookingDate}
                       min={new Date().toISOString().split('T')[0]}
                       onChange={(e) => handleBookingDateChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-soot/12 text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-soot/[0.08] text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
                     />
                     <div className="text-[11px] text-moss flex justify-between pt-1">
                       <span>{t('spaceDetails.periodEnd')}</span>
@@ -839,9 +826,9 @@ function SpaceDetailsView() {
                 )}
 
                 {(isHourlyAllowed(space) || selectedPlan === 'hourly') && (
-                  <div className="p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-3.5">
+                  <div className="p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5 whitespace-nowrap">
+                      <label className="text-[11px] font-semibold text-moss flex items-center gap-1.5 whitespace-nowrap">
                         <Clock size={12} className="shrink-0" />
                         <span>{translateMessage('Select Hourly Booking Duration')}</span>
                       </label>
@@ -853,7 +840,7 @@ function SpaceDetailsView() {
                     {/* Flexible durations are only offered outside halls and theaters (those use fixed 2-hour sessions) */}
                     {!isHourlySpace && (
                     <div className="space-y-3">
-                      <label htmlFor="duration-hours" className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                      <label htmlFor="duration-hours" className="text-[11px] font-semibold text-moss block">
                         {translateMessage('Duration (Hours)')}
                       </label>
                       <input
@@ -910,13 +897,13 @@ function SpaceDetailsView() {
                           handleBookingDateChange(e.target.value);
                           setBookingEndDate(e.target.value);
                         }}
-                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/12 text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
+                        className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/[0.08] text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
                       />
                     </div>
 
                     {isHourlySpace ? (
                       <div className="space-y-1.5">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                        <span className="text-[11px] font-semibold text-moss block">
                           {t('spaceDetails.sessions2h')}
                         </span>
                         {fixedSlots.length === 0 ? (
@@ -959,7 +946,7 @@ function SpaceDetailsView() {
                         <select
                           value={startTime}
                           onChange={(e) => handleStartTimeChange(e.target.value)}
-                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/12 text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
+                          className="w-full px-3 py-2.5 rounded-xl bg-white border border-soot/[0.08] text-soot text-xs font-medium focus:outline-none focus:border-eucalyptus cursor-pointer shadow-2xs"
                         >
                           {availableStartTimes.map((tm) => (
                             <option key={tm} value={tm}>
@@ -988,7 +975,7 @@ function SpaceDetailsView() {
 
                     <div className="bg-white p-3 rounded-xl border border-soot/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                       <div>
-                        <span className="text-moss block text-[10px] uppercase font-semibold">
+                        <span className="text-moss block text-[11px] font-semibold">
                           {t('spaceDetails.reservationWindow')}
                         </span>
                         <span className="font-semibold text-soot">
@@ -996,7 +983,7 @@ function SpaceDetailsView() {
                         </span>
                       </div>
                       <div className="text-start sm:text-end">
-                        <span className="text-moss block text-[10px] uppercase font-semibold">{t('spaceDetails.venueHours')}</span>
+                        <span className="text-moss block text-[11px] font-semibold">{t('spaceDetails.venueHours')}</span>
                         <span className="font-semibold text-soot">{localizeTime(space.openHours) || t('spaceDetails.standardHours')}</span>
                       </div>
                     </div>
@@ -1004,7 +991,7 @@ function SpaceDetailsView() {
                 )}
 
                 {selectedPlan === 'yearly' && !passActive && (
-                  <div className="mt-2.5 text-[11px] text-moss bg-eucalyptus/20 border border-eucalyptus/30 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
+                  <div className="mt-2.5 text-[11px] text-moss bg-accent-soft border border-eucalyptus/25 rounded-xl px-3 py-1.5 flex items-center gap-1.5">
                     <Sparkles size={12} className="text-soot shrink-0" />
                     <span>{t('spaceDetails.saveAnnual', { percent: Math.round((1 - (space.pricing?.yearly || 18000) / ((space.pricing?.monthly || 1800) * 12)) * 100) })}</span>
                   </div>
@@ -1013,10 +1000,10 @@ function SpaceDetailsView() {
 
               {/* Seat Quantity Selector - visible only for organization accounts */}
               {isOrganization && (!isHourlySpace || unitList.length > 0) && (
-                <div className="mb-4 p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-3">
+                <div className="mb-4 p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                      <label className="text-[11px] font-semibold text-moss flex items-center gap-1.5">
                         <Users size={13} />
                         <span>{t('spaceDetails.numberOfSeats')}</span>
                       </label>
@@ -1040,7 +1027,7 @@ function SpaceDetailsView() {
                       –
                     </button>
                     <div className="flex-1 text-center">
-                      <span className="text-2xl font-serif-display font-normal text-soot">{selectedSeats}</span>
+                      <span className="text-2xl font-semibold text-soot">{selectedSeats}</span>
                       <span className="text-xs text-moss ms-1">{selectedSeats === 1 ? t('spaceDetails.seatSingular') : t('spaceDetails.seatPlural')}</span>
                     </div>
                     <button
@@ -1095,14 +1082,14 @@ function SpaceDetailsView() {
                 </div>
               )}
 
-              <div className="mb-6 p-4 rounded-2xl bg-plaster-surface border border-zinc-200/70 space-y-2">
+              <div className="mb-6 p-4 rounded-2xl bg-plaster-surface border border-soot/[0.08] space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-moss font-normal">{t('space.capacity')}</span>
                   <span className={`font-semibold ${isFullyBooked ? 'text-rose-700' : crowding.textColor}`}>
                     {isFullyBooked ? t('spaceDetails.busyFull') : t(('crowding.' + crowding.level) as never)}
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-soot/[0.1] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${isFullyBooked ? 'bg-rose-600' : crowding.barColor}`}
                     style={{
@@ -1120,7 +1107,7 @@ function SpaceDetailsView() {
 
               {isFullyBooked ? (
                 <div className="space-y-3">
-                  <div className="rounded-2xl p-4 text-center border border-soot/12 bg-plaster-dark/30">
+                  <div className="rounded-2xl p-4 text-center border border-soot/[0.08] bg-plaster-dark/30">
                     <div className="w-9 h-9 rounded-full bg-soot/10 flex items-center justify-center mx-auto mb-2">
                       <Bell size={16} className="text-soot" />
                     </div>
@@ -1248,7 +1235,7 @@ function SpaceDetailsView() {
               <div className="w-14 h-14 rounded-2xl bg-eucalyptus/25 flex items-center justify-center mx-auto mb-4">
                 <Check size={26} className="text-soot stroke-[2.5]" />
               </div>
-              <h3 className="text-2xl font-normal font-serif-display text-soot mb-1.5">{t('spaceDetails.inLine')}</h3>
+              <h3 className="text-2xl font-semibold text-soot mb-1.5">{t('spaceDetails.inLine')}</h3>
               <p className="text-xs sm:text-sm text-moss leading-relaxed max-w-xs mx-auto mb-6">
                 {t('spaceDetails.notifyWhenOpens', { name: st.name(space) })}
               </p>
@@ -1262,7 +1249,7 @@ function SpaceDetailsView() {
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-plaster-dark/30 border border-soot/12">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-plaster-dark/30 border border-soot/[0.08]">
                 <img
                   src={space.images?.[0] || 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'}
                   alt={st.name(space)}
@@ -1278,18 +1265,18 @@ function SpaceDetailsView() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/12">
+                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/[0.08]">
                   <div className="text-[11px] text-moss mb-0.5">{translateMessage('Queue Status')}</div>
                   <div className="text-lg font-semibold text-soot">Position #{queuePosition}</div>
                 </div>
-                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/12">
+                <div className="p-3.5 rounded-2xl bg-plaster-surface border border-soot/[0.08]">
                   <div className="text-[11px] text-moss mb-0.5">{translateMessage('Est. Notification')}</div>
                   <div className="text-lg font-semibold text-soot">~{estimatedMins} mins</div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-1.5">
                   {t('spaceDetails.preferredDate')}
                 </label>
                 <input
@@ -1302,7 +1289,7 @@ function SpaceDetailsView() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-soot mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-2">
                   {t('spaceDetails.alertChannels')}
                 </label>
                 <div className="flex flex-wrap gap-4 text-xs text-soot">
@@ -1336,7 +1323,7 @@ function SpaceDetailsView() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-plaster-dark/30 border border-soot/12 space-y-2">
+              <div className="p-3.5 rounded-2xl bg-plaster-dark/30 border border-soot/[0.08] space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-semibold text-soot">
                     <Sparkles size={15} className="text-moss" />

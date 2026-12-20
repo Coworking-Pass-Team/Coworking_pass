@@ -27,6 +27,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero } from '@/components/ui/PortalKit';
 import { CR_NUMBER_ERROR, Space, isValidSaudiCrNumber, normalizeCrNumber } from '@/types';
 import Modal from '@/components/ui/Modal';
 import UserAvatar from '@/components/ui/UserAvatar';
@@ -181,30 +182,26 @@ function ProviderProfileSettingsContent() {
   };
 
   return (
-    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="portal-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Top Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {activeTab === 'profile' ? t('prov.ps.businessProfile') : translateMessage('Provider Settings')}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
-            {t('prov.ps.manageYourWorkspaceBrandContact')}
-          </p>
-        </div>
-
+      <PortalHero
+        icon={Warehouse}
+        eyebrow={t('shell.groups.account')}
+        title={<>{activeTab === 'profile' ? t('prov.ps.businessProfile') : translateMessage('Provider Settings')}</>}
+        subtitle={t('prov.ps.manageYourWorkspaceBrandContact')}
+      >
         {/* Tab Toggle */}
-        <div className="inline-flex items-center gap-2 bg-white rounded-full p-1.5 border border-soot/8 shadow-xs self-start sm:self-auto">
+        <div className="mt-6 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white/[0.07] border border-white/10 p-1.5" role="tablist">
           <button
             type="button"
             onClick={() => {
               setActiveTab('profile');
               navigate('provider-profile');
             }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'profile'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Warehouse size={15} />
@@ -216,24 +213,24 @@ function ProviderProfileSettingsContent() {
               setActiveTab('settings');
               navigate('provider-settings');
             }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'settings'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Settings size={15} />
             <span>{t('prov.ps.settings')}</span>
           </button>
         </div>
-      </div>
+      </PortalHero>
 
       {activeTab === 'profile' ? (
         <div className="space-y-7">
           {/* Card 1: Provider Profile Header Card */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r rtl:bg-gradient-to-l from-accent-soft via-mist-light to-brand-gold-soft border-b border-soot/[0.06] overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
@@ -261,14 +258,13 @@ function ProviderProfileSettingsContent() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2
-                    className="text-2xl sm:text-3xl font-normal text-soot tracking-tight"
-                    style={{ fontFamily: 'var(--font-display)' }}
+                    className="text-2xl sm:text-3xl font-semibold text-soot"
                   >
                     {currentUser.businessName || currentUser.name}
                   </h2>
 
                   {/* Account Role Badge */}
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-accent-soft text-soot border border-soot/6">
                     {t('prov.ps.spaceProviderAccount')}
                   </span>
 
@@ -306,7 +302,7 @@ function ProviderProfileSettingsContent() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {t('prov.ps.businessInformation')}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('prov.ps.officialSpaceOperatorCredentialsAnd')}</p>
@@ -314,7 +310,7 @@ function ProviderProfileSettingsContent() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('prov.ps.editProfile')}</span>
@@ -390,7 +386,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Website */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Globe size={13} className="text-moss/80" />
                   {t('prov.ps.officialWebsiteUrl')}
@@ -401,7 +397,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Business Overview */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('prov.ps.businessDescriptionOperations')}
@@ -412,7 +408,7 @@ function ProviderProfileSettingsContent() {
               </div>
 
               {/* Partner Since */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('prov.ps.partnerNetworkMemberSince')}
@@ -428,7 +424,7 @@ function ProviderProfileSettingsContent() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {translateMessage(`Managed Spaces (${providerSpaces.length})`)}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('prov.ps.activeCoworkingSpacesListedUnder')}</p>
@@ -436,7 +432,7 @@ function ProviderProfileSettingsContent() {
               <button
                 type="button"
                 onClick={() => navigate('provider-spaces')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <span>{t('prov.ps.manageSpaces')}</span>
                 <ArrowRight size={14} />
@@ -452,7 +448,7 @@ function ProviderProfileSettingsContent() {
                 {providerSpaces.map(space => (
                   <div
                     key={space.id}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-[#F6F8FA] border border-soot/6 hover:border-soot/12 transition-all"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-plaster border border-soot/6 hover:border-soot/12 transition-all"
                   >
                     <img
                       src={space.images[0] || 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=300'}
@@ -480,7 +476,7 @@ function ProviderProfileSettingsContent() {
         <div className="space-y-6">
           {/* Notification Preferences */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('prov.ps.hostingNotificationPreferences')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('prov.ps.configureAlertsForSpaceBookings')}</p>
@@ -522,7 +518,7 @@ function ProviderProfileSettingsContent() {
 
           {/* Hosting Policies & Payouts */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('prov.ps.payoutHostingPolicies')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('prov.ps.manageFinancialSettlementsAndSpace')}</p>
@@ -572,7 +568,7 @@ function ProviderProfileSettingsContent() {
 
           {/* Danger Zone */}
           <div className="bg-white rounded-3xl border border-red-200 p-6 sm:p-8 shadow-sm">
-            <h3 className="text-xl font-normal text-red-600 mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-red-600 mb-1">
               {t('prov.ps.dangerZone')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">
@@ -599,7 +595,7 @@ function ProviderProfileSettingsContent() {
       >
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar Section */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-plaster border border-soot/8">
             <div className="relative shrink-0">
               <UserAvatar
                 src={editAvatar}
@@ -630,7 +626,7 @@ function ProviderProfileSettingsContent() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 px-5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="h-10 px-5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <Upload size={14} className="shrink-0" />
                   <span>{t('prov.ps.uploadPhoto')}</span>
@@ -802,7 +798,7 @@ function ProviderProfileSettingsContent() {
             <button
               type="submit"
               disabled={isSaving}
-              className="flex-1 h-12 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] disabled:opacity-60 text-sm font-medium transition-all shadow-xs border border-soot/8 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="flex-1 h-12 py-3 px-6 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 disabled:opacity-60 text-sm font-medium transition-all shadow-xs border border-soot/8 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
             >
               {isSaving ? (
                 <span>{t('prov.ps.saving')}</span>

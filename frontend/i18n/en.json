@@ -3190,5 +3190,48 @@
       "proposalsDesc": "Partner rules to review",
       "allClear": "All clear: nothing needs your attention right now."
     }
+  },
+  "portal": {
+    "common": {
+      "noData": "No data for this period yet",
+      "last6Months": "Last 6 months",
+      "showingCount": "{count} records"
+    },
+    "reports": {
+      "eyebrow": "Platform analytics",
+      "subtitle": "Live revenue, bookings, people and venue performance across Muttaka.",
+      "period": "Report period"
+    },
+    "pay": {
+      "successRate": "Success rate",
+      "monthlyVolume": "Monthly sales volume",
+      "byPurpose": "Sales by purpose"
+    },
+    "payo": {
+      "settlementProgress": "Settlement progress",
+      "topPartners": "Top partners by amount",
+      "monthlyPayouts": "Payouts by billing month"
+    },
+    "mp": {
+      "topPrice": "Highest plan price"
+    },
+    "spaces": {
+      "subtitle": "Every listing on the marketplace: visibility, capacity and amenity requests from partners."
+    },
+    "users": {
+      "subtitle": "Members, companies and space partners: approvals, access and account status."
+    },
+    "bk": {
+      "subtitle": "Every reservation across the network, from upcoming visits to refunds."
+    },
+    "prov": {
+      "revenueTrend": "Booking revenue",
+      "statusMix": "Bookings by status"
+    },
+    "tickets": {
+      "total": "All tickets",
+      "open": "Awaiting reply",
+      "resolved": "Resolved"
+    }
   }
 }

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/app/store';
 import { useI18n } from '@/i18n';
+import { PageIntro } from '@/components/ui/Dashboard';
 
 export default function LegalPage() {
   const { t } = useI18n();
@@ -36,35 +37,30 @@ export default function LegalPage() {
   }, [nav.screen]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 animate-in fade-in duration-200">
+    <div className="portal-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="border-b border-soot/10 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-bold tracking-wider uppercase text-moss block">
-              {t('legal.eyebrow')}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <PageIntro
+          icon={Scale}
+          eyebrow={t('legal.eyebrow')}
+          badge={
+            <span className="px-2.5 py-0.5 rounded-full bg-accent-soft text-eucalyptus-dark text-[11px] font-semibold border border-eucalyptus/25 flex items-center gap-1">
+              <ShieldCheck size={12} aria-hidden="true" /> {t('legal.pdplBadge')}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200 flex items-center gap-1">
-              <ShieldCheck size={12} /> {t('legal.pdplBadge')}
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
-            {t('legal.title')}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1.5 max-w-2xl">
-            {t('legal.subtitle')}
-          </p>
-        </div>
+          }
+          title={t('legal.title')}
+          subtitle={t('legal.subtitle')}
+        />
 
         {/* Tab Navigation Controls */}
-        <div className="flex items-center bg-plaster-dark/40 p-1.5 rounded-2xl border border-soot/10 shrink-0">
+        <div className="flex items-center bg-white p-1.5 rounded-2xl border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] shrink-0 self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setActiveTab('terms')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'terms'
                 ? 'bg-soot text-plaster shadow-xs'
-                : 'text-moss hover:text-soot hover:bg-white/50'
+                : 'text-moss hover:text-soot hover:bg-plaster'
             }`}
           >
             <FileText size={15} />
@@ -76,7 +72,7 @@ export default function LegalPage() {
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               activeTab === 'privacy'
                 ? 'bg-soot text-plaster shadow-xs'
-                : 'text-moss hover:text-soot hover:bg-white/50'
+                : 'text-moss hover:text-soot hover:bg-plaster'
             }`}
           >
             <Lock size={15} />
@@ -89,8 +85,8 @@ export default function LegalPage() {
       {activeTab === 'terms' && (
         <div className="space-y-6 text-soot text-sm leading-relaxed animate-in fade-in duration-150">
           {/* Section 1: Agreement & Cookies */}
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
-            <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
+            <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
               <Scale size={18} className="text-moss" />
               <span>{t('legal.t1Title')}</span>
             </h3>
@@ -100,8 +96,8 @@ export default function LegalPage() {
           </div>
 
           {/* Section 2: Universal Pass & Fair Usage */}
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
-            <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
+            <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
               <Building2 size={18} className="text-moss" />
               <span>{t('legal.t2Title')}</span>
             </h3>
@@ -113,9 +109,9 @@ export default function LegalPage() {
           </div>
 
           {/* Section 3: Payment, Cancellation & Refunds */}
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-4">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2 border-b border-soot/8 pb-3">
-              <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+              <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
                 <CreditCard size={18} className="text-moss" />
                 <span>{t('legal.t3Title')}</span>
               </h3>
@@ -165,8 +161,8 @@ export default function LegalPage() {
           </div>
 
           {/* Section 4: Loyalty Points Program Terms */}
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
-            <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
+            <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
               <Award size={18} className="text-moss" />
               <span>{t('legal.t4Title')}</span>
             </h3>
@@ -184,8 +180,8 @@ export default function LegalPage() {
           </div>
 
           {/* Section 5: Code of Conduct & Guest Policy */}
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
-            <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
+            <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
               <Users size={18} className="text-moss" />
               <span>{t('legal.t5Title')}</span>
             </h3>
@@ -199,8 +195,8 @@ export default function LegalPage() {
       {/* PRIVACY POLICY TAB CONTENT */}
       {activeTab === 'privacy' && (
         <div className="space-y-6 text-soot text-sm leading-relaxed animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-4">
-            <h3 className="text-lg font-normal text-soot font-serif-display flex items-center gap-2">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-4">
+            <h3 className="font-semibold text-lg text-soot flex items-center gap-2">
               <Lock size={18} className="text-moss" />
               <span>{t('legal.p0Title')}</span>
             </h3>
@@ -210,7 +206,7 @@ export default function LegalPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
+            <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
               <h4 className="font-semibold text-soot text-sm flex items-center gap-2">
                 <FileText size={16} className="text-moss" />
                 <span>{t('legal.p1Title')}</span>
@@ -222,7 +218,7 @@ export default function LegalPage() {
               </ul>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
+            <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
               <h4 className="font-semibold text-soot text-sm flex items-center gap-2">
                 <ShieldCheck size={16} className="text-moss" />
                 <span>{t('legal.p2Title')}</span>
@@ -235,7 +231,7 @@ export default function LegalPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
             <h4 className="font-semibold text-soot text-sm flex items-center gap-2">
               <Building2 size={16} className="text-moss" />
               <span>{t('legal.p3Title')}</span>
@@ -245,7 +241,7 @@ export default function LegalPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-soot/10 shadow-2xs space-y-3">
+          <div className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
             <h4 className="font-semibold text-soot text-sm flex items-center gap-2">
               <CheckCircle2 size={16} className="text-moss" />
               <span>{t('legal.p4Title')}</span>

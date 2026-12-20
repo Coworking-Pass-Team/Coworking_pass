@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { LifeBuoy, MessageSquarePlus, RefreshCw, Send, CheckCircle2, Clock, Loader2, Lock } from 'lucide-react';
 import { useI18n } from '@/i18n';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn, heroGhostBtn } from '@/components/ui/PortalKit';
 import type { SupportTicket, TicketStatus } from '@/types';
 
 const STATUS_STYLE: Record<TicketStatus, string> = {
   open: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
-  'in-progress': 'bg-blue-500/15 text-blue-800 border-blue-500/30',
+  'in-progress': 'bg-soot/[0.06] text-soot border-soot/15',
   resolved: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
   closed: 'bg-soot/10 text-soot border-soot/20',
 };
@@ -80,31 +81,38 @@ export default function MyTickets() {
   };
 
   const isClosed = selected?.status === 'closed' || selected?.status === 'resolved';
+  const openCount = mine.filter((tk) => tk.status !== 'closed' && tk.status !== 'resolved').length;
 
   return (
     <div className="portal-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">{t('tickets.eyebrow')}</span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">{t('tickets.title')}</h1>
-          <p className="text-moss text-sm mt-1">{t('tickets.subtitle')}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={load}
-            aria-label={t('tickets.refresh')}
-            title={t('tickets.refresh')}
-            className="p-2.5 rounded-xl border border-soot/12 text-moss hover:text-soot cursor-pointer"
-          >
-            <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-          </button>
-          <button type="button" onClick={() => navigate('contact')} className="btn-primary px-4 py-2.5 text-xs inline-flex items-center gap-2">
-            <MessageSquarePlus size={15} />
-            {t('tickets.new')}
-          </button>
-        </div>
-      </div>
+      <PortalHero
+        icon={LifeBuoy}
+        eyebrow={t('tickets.eyebrow')}
+        title={t('tickets.title')}
+        subtitle={t('tickets.subtitle')}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={load}
+              aria-label={t('tickets.refresh')}
+              title={t('tickets.refresh')}
+              className={heroGhostBtn}
+            >
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
+            </button>
+            <button type="button" onClick={() => navigate('contact')} className={heroPrimaryBtn}>
+              <MessageSquarePlus size={15} />
+              {t('tickets.new')}
+            </button>
+          </>
+        }
+        stats={mine.length > 0 ? [
+          { key: 'all', icon: LifeBuoy, label: t('portal.tickets.total'), value: mine.length },
+          { key: 'open', icon: Clock, label: t('portal.tickets.open'), value: openCount, accent: openCount > 0 ? 'gold' : undefined },
+          { key: 'resolved', icon: CheckCircle2, label: t('portal.tickets.resolved'), value: mine.length - openCount },
+        ] : undefined}
+      />
 
       {loading && mine.length === 0 ? (
         <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] py-14 flex items-center justify-center gap-2 text-moss text-sm">
@@ -112,8 +120,8 @@ export default function MyTickets() {
           {t('tickets.loading')}
         </div>
       ) : mine.length === 0 ? (
-        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] py-14 px-6 text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-soot/8 text-moss flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-[1.25rem] border border-dashed border-soot/15 py-14 px-6 text-center space-y-3">
+          <div className="w-14 h-14 rounded-2xl bg-accent-soft text-eucalyptus-dark flex items-center justify-center mx-auto">
             <LifeBuoy size={22} />
           </div>
           <h2 className="text-lg font-semibold text-soot">{t('tickets.emptyTitle')}</h2>
@@ -133,7 +141,7 @@ export default function MyTickets() {
                 role="listitem"
                 onClick={() => setSelectedId(tk.id)}
                 className={`w-full text-start rounded-2xl border p-4 transition-colors cursor-pointer ${
-                  selected?.id === tk.id ? 'bg-white border-soot/30 shadow-xs' : 'bg-plaster-surface border-soot/10 hover:bg-white'
+                  selected?.id === tk.id ? 'bg-white border-accent/40 ring-2 ring-accent/15 shadow-ambient' : 'bg-white/70 border-soot/[0.08] hover:bg-white hover:border-soot/15'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -152,8 +160,8 @@ export default function MyTickets() {
 
           {/* Conversation */}
           {selected && (
-            <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-xs flex flex-col min-h-[420px]">
-              <div className="p-5 border-b border-soot/8 flex items-start justify-between gap-3 flex-wrap">
+            <div className="bg-white rounded-[1.5rem] border border-soot/[0.08] shadow-ambient flex flex-col min-h-[420px] overflow-hidden">
+              <div className="p-5 border-b border-soot/[0.08] bg-gradient-to-r rtl:bg-gradient-to-l from-accent-soft/60 to-white flex items-start justify-between gap-3 flex-wrap">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-[11px] font-mono text-moss" dir="ltr">{selected.ticketNumber}</span>
@@ -181,7 +189,7 @@ export default function MyTickets() {
                   const fromMe = r.userId === currentUser?.id;
                   return (
                     <div key={r.id} className={`flex ${fromMe ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap break-words ${fromMe ? 'rounded-ee-md bg-soot text-plaster' : 'rounded-es-md bg-[#EAF3F5] text-soot'}`}>
+                      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap break-words ${fromMe ? 'rounded-ee-md bg-soot text-plaster' : 'rounded-es-md bg-mist-light text-soot'}`}>
                         <div className={`text-[11px] font-semibold mb-1 ${fromMe ? 'text-plaster/70' : 'text-moss'}`}>
                           {fromMe ? t('tickets.you') : t('tickets.support')}
                           {r.createdAt && <span className="font-normal"> · {r.createdAt}</span>}
@@ -198,7 +206,7 @@ export default function MyTickets() {
               </div>
 
               {isClosed ? (
-                <div className="p-4 border-t border-soot/8 bg-soot/5 rounded-b-3xl flex items-center justify-between gap-3 flex-wrap">
+                <div className="p-4 border-t border-soot/[0.08] bg-plaster flex items-center justify-between gap-3 flex-wrap">
                   <span className="text-xs text-moss inline-flex items-center gap-2"><Lock size={13} />{t('tickets.closedNote')}</span>
                   <button type="button" onClick={() => navigate('contact')} className="btn-primary px-4 py-2 text-xs">{t('tickets.new')}</button>
                 </div>
@@ -215,10 +223,10 @@ export default function MyTickets() {
                     rows={2}
                     maxLength={2000}
                     placeholder={t('tickets.replyPlaceholder')}
-                    className="flex-1 resize-none px-3.5 py-2.5 rounded-xl border border-soot/15 bg-plaster-dark/20 text-sm text-soot outline-none focus:border-eucalyptus"
+                    className="flex-1 resize-none px-3.5 py-2.5 rounded-xl border border-soot/[0.1] bg-plaster text-sm text-soot outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
                   />
                   <button type="submit" disabled={sending || !draft.trim()} className="btn-primary px-4 py-3 text-xs inline-flex items-center gap-2 disabled:opacity-50">
-                    {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} className="rtl:-scale-x-100" />}
+                    {sending ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                     {t('tickets.send')}
                   </button>
                 </form>

@@ -80,10 +80,10 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200" dir={dir}>
-      <div className="bg-[#FFFFFF] dark:bg-[#1A1F20] w-full max-w-lg rounded-3xl shadow-2xl border border-[#132B47]/15 dark:border-white/10 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white dark:bg-soot w-full max-w-lg rounded-3xl shadow-2xl border border-[#132B47]/15 dark:border-white/10 overflow-hidden flex flex-col max-h-[90vh]">
         
         {/* Header */}
-        <div className="px-6 py-5 bg-plaster-dark/50 dark:bg-[#132B47] border-b border-[#132B47]/10 dark:border-white/10 flex items-center justify-between shrink-0">
+        <div className="px-6 py-5 bg-plaster-dark/50 dark:bg-soot border-b border-[#132B47]/10 dark:border-white/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-accent-soft text-accent flex items-center justify-center font-bold">
               <Wallet size={20} />
@@ -106,11 +106,11 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
 
           {/* Balance Card */}
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#132B47] via-[#18456E] to-[#0D6D69] p-6 text-white shadow-xl">
-            <div className="absolute top-0 end-0 w-36 h-36 bg-[#F2B03F]/15 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute top-0 end-0 w-36 h-36 bg-brand-gold/15 rounded-full blur-2xl pointer-events-none" />
             <div className="flex justify-between items-start mb-4">
               <div>
-                <span className="text-xs font-medium text-emerald-200/80 tracking-wide uppercase">{t('wallet.availableBalance')}</span>
-                <div className="text-3xl font-extrabold mt-1 tracking-tight">
+                <span className="text-xs font-medium text-emerald-200/80">{t('wallet.availableBalance')}</span>
+                <div className="text-3xl font-extrabold mt-1">
                   <span dir="ltr" className="inline-flex items-baseline gap-1.5">
                     <span className="text-lg font-semibold text-emerald-300">{t('common.sar')}</span>
                     <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -364,14 +364,14 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
                   return (
                     <div
                       key={tx.id}
-                      className="p-3.5 rounded-xl bg-white dark:bg-[#202627] border border-soot/10 dark:border-white/10 flex items-center justify-between shadow-2xs hover:shadow-xs transition-shadow"
+                      className="p-3.5 rounded-xl bg-white dark:bg-soot border border-soot/10 dark:border-white/10 flex items-center justify-between shadow-2xs hover:shadow-xs transition-shadow"
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                           isDeposit 
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' 
                             : isRefund
-                            ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                            ? 'bg-soot/[0.05] text-soot-light dark:text-mist'
                             : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
                         }`}>
                           {isPositive ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}
@@ -407,7 +407,7 @@ export default function WalletModal({ isOpen, onClose }: WalletModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-plaster-dark/40 dark:bg-[#132B47] border-t border-[#132B47]/10 dark:border-white/10 flex items-center justify-between text-xs text-soot/60 dark:text-white/60 shrink-0">
+        <div className="px-6 py-4 bg-plaster-dark/40 dark:bg-soot border-t border-[#132B47]/10 dark:border-white/10 flex items-center justify-between text-xs text-soot/60 dark:text-white/60 shrink-0">
           <div className="flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
             <span>{t('wallet.secure')}</span>

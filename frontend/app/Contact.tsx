@@ -102,33 +102,38 @@ export default function Contact() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Header Section */}
-      <div className="mb-12 text-center max-w-2xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl text-soot font-normal mb-3 font-serif-display">
-          {t('contact.contactSupportDesk')}
-        </h1>
-        <p className="text-moss text-base sm:text-lg">
-          {t('contact.submitComplaintsRequestBookingRefunds')}
-        </p>
-      </div>
+      <section className="ui-hero-gradient relative overflow-hidden rounded-[1.75rem] p-6 sm:p-10 mb-6 sm:mb-8 shadow-float text-white">
+        <span aria-hidden="true" className="pointer-events-none absolute -top-24 -end-24 h-64 w-64 rounded-full border border-white/10" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-12 -end-12 h-40 w-40 rounded-full border border-white/10" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-28 -start-20 h-56 w-56 rounded-full bg-white/[0.04]" />
+        <div className="relative max-w-2xl space-y-3">
+          <span className="inline-flex items-center gap-1.5 h-7 px-3 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-white/90">
+            <HelpCircle size={13} className="text-brand-gold" aria-hidden="true" />
+            {t('contact.customerSupport')}
+          </span>
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight font-semibold text-white">
+            {t('contact.contactSupportDesk')}
+          </h1>
+          <p className="text-white/75 text-sm sm:text-base leading-relaxed">
+            {t('contact.submitComplaintsRequestBookingRefunds')}
+          </p>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Contact Info Cards (Aligned with Form Height) */}
         <div className="flex flex-col gap-4 h-full justify-between">
           {/* Card 1: Customer Support */}
           <div
-            style={{
-              backgroundColor: 'var(--plaster-surface, #FFFFFF)',
-              borderColor: 'var(--border, rgba(45, 53, 54, 0.12))',
-            }}
-            className="flex-1 rounded-3xl border p-5 sm:p-6 shadow-xs flex items-center gap-4"
+            className="flex-1 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex items-center gap-4"
           >
-            <div className="w-12 h-12 rounded-2xl bg-eucalyptus/20 text-soot flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-accent-soft text-eucalyptus-dark flex items-center justify-center shrink-0">
               <HelpCircle size={22} />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-soot mb-1 font-serif-display leading-snug">
+              <h2 className="text-base font-semibold text-soot mb-1 leading-snug">
                 {t('contact.customerSupport')}
               </h2>
               <p className="text-xs sm:text-sm text-moss leading-relaxed">
@@ -140,17 +145,13 @@ export default function Contact() {
           {/* Card 2: Email Support */}
           <a
             href="mailto:info@muttakasa.com"
-            style={{
-              backgroundColor: 'var(--plaster-surface, #FFFFFF)',
-              borderColor: 'var(--border, rgba(45, 53, 54, 0.12))',
-            }}
-            className="flex-1 rounded-3xl border p-5 sm:p-6 shadow-xs flex items-center gap-4 transition-all duration-200 group active:scale-[0.98] cursor-pointer hover:shadow-md hover:border-soot/25"
+            className="flex-1 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex items-center gap-4 transition-all duration-200 group active:scale-[0.98] cursor-pointer hover:shadow-ambient hover:border-eucalyptus/40"
           >
-            <div className="w-12 h-12 rounded-2xl bg-mist-light text-soot flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-2xl bg-brand-gold-soft text-brand-gold-dark flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Mail size={22} />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-soot mb-0.5 font-serif-display leading-snug">
+              <h2 className="text-base font-semibold text-soot mb-0.5 leading-snug">
                 {t('contact.emailSupport')}
               </h2>
               <p className="text-sm font-semibold text-soot">info@muttakasa.com</p>
@@ -161,17 +162,13 @@ export default function Contact() {
           {/* Card 3: Phone Support */}
           <a
             href="tel:+966500000000"
-            style={{
-              backgroundColor: 'var(--plaster-surface, #FFFFFF)',
-              borderColor: 'var(--border, rgba(45, 53, 54, 0.12))',
-            }}
-            className="flex-1 rounded-3xl border p-5 sm:p-6 shadow-xs flex items-center gap-4 transition-all duration-200 group active:scale-[0.98] cursor-pointer hover:shadow-md hover:border-soot/25"
+            className="flex-1 rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex items-center gap-4 transition-all duration-200 group active:scale-[0.98] cursor-pointer hover:shadow-ambient hover:border-eucalyptus/40"
           >
             <div className="w-12 h-12 rounded-2xl bg-soot text-plaster flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Phone size={22} />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-soot mb-0.5 font-serif-display leading-snug">
+              <h2 className="text-base font-semibold text-soot mb-0.5 leading-snug">
                 {t('contact.phoneSupport')}
               </h2>
               <p className="text-sm font-semibold text-soot dir-ltr" dir="ltr">+966 50 000 0000</p>
@@ -182,21 +179,16 @@ export default function Contact() {
 
         {/* Contact Form */}
         <div
-          style={{
-            backgroundColor: 'var(--plaster-surface, #FFFFFF)',
-            borderColor: 'var(--border, rgba(45, 53, 54, 0.12))',
-          }}
-          className="lg:col-span-2 rounded-3xl border p-6 sm:p-8 shadow-md flex flex-col justify-between"
+          className="lg:col-span-2 rounded-[1.5rem] border border-soot/[0.08] bg-white p-6 sm:p-8 shadow-ambient flex flex-col justify-between"
         >
           {submitted ? (
             <div className="text-center py-12 space-y-4 my-auto">
               <div
-                style={{ backgroundColor: 'var(--eucalyptus, #648099)' }}
-                className="w-16 h-16 rounded-full bg-opacity-20 mx-auto flex items-center justify-center"
+                className="w-16 h-16 rounded-full bg-accent text-white ring-8 ring-accent-soft shadow-glow mx-auto flex items-center justify-center"
               >
-                <CheckCircle2 size={36} style={{ color: 'var(--soot, #132B47)' }} />
+                <CheckCircle2 size={32} aria-hidden="true" />
               </div>
-              <h2 className="text-2xl text-soot font-normal font-serif-display">{t('contact.ticketSubmitted')}</h2>
+              <h2 className="text-2xl text-soot font-semibold">{t('contact.ticketSubmitted')}</h2>
               <p className="text-moss text-sm max-w-md mx-auto leading-relaxed">
                 {t('contact.thanks')} <strong className="text-soot">{name}</strong>. {t('contact.ticketRegarding')} <span className={`px-2 py-0.5 rounded-md border text-xs font-semibold ${inquiryLabels[inquiryType].badgeColor}`}>{translateMessage(inquiryLabels[inquiryType].label)}</span> {t('contact.logged')} <strong className="text-soot">{email}</strong> {t('contact.shortly')}
               </p>
@@ -230,11 +222,11 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              <h2 className="text-xl font-normal text-soot font-serif-display">{t('contact.submitASupportRequest')}</h2>
+              <h2 className="font-semibold text-xl text-soot">{t('contact.submitASupportRequest')}</h2>
 
               {/* Inquiry Type Category Selection */}
               <div>
-                <label className="block text-xs font-semibold text-soot mb-2 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-2">
                   {t('contact.inquiryTopic')} <span className="text-rose-600">*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -243,8 +235,8 @@ export default function Contact() {
                     onClick={() => setInquiryType('general')}
                     className={`p-3.5 rounded-2xl border text-start transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                       inquiryType === 'general'
-                        ? 'border-emerald-600 bg-emerald-50/70 text-emerald-950 shadow-2xs ring-1 ring-emerald-600'
-                        : 'border-soot/12 bg-plaster-dark/20 text-soot hover:bg-plaster-dark/40'
+                        ? 'border-accent bg-accent-soft text-soot ring-1 ring-accent'
+                        : 'border-soot/[0.1] bg-plaster text-soot hover:border-eucalyptus/40'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
@@ -262,7 +254,7 @@ export default function Contact() {
                     className={`p-3.5 rounded-2xl border text-start transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                       inquiryType === 'complaint'
                         ? 'border-rose-600 bg-rose-50/70 text-rose-950 shadow-2xs ring-1 ring-rose-600'
-                        : 'border-soot/12 bg-plaster-dark/20 text-soot hover:bg-plaster-dark/40'
+                        : 'border-soot/[0.1] bg-plaster text-soot hover:border-eucalyptus/40'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
@@ -280,7 +272,7 @@ export default function Contact() {
                     className={`p-3.5 rounded-2xl border text-start transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                       inquiryType === 'refund'
                         ? 'border-amber-600 bg-amber-50/70 text-amber-950 shadow-2xs ring-1 ring-amber-600'
-                        : 'border-soot/12 bg-plaster-dark/20 text-soot hover:bg-plaster-dark/40'
+                        : 'border-soot/[0.1] bg-plaster text-soot hover:border-eucalyptus/40'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
@@ -297,7 +289,7 @@ export default function Contact() {
               {/* Name & Email Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-soot mb-1.5">
                     {t('contact.fullName')} <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -316,7 +308,7 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-soot mb-1.5">
                     {t('contact.emailAddress')} <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -337,7 +329,7 @@ export default function Contact() {
 
               {/* Subject */}
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-1.5">
                   {t('contact.subject')} <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -363,7 +355,7 @@ export default function Contact() {
 
               {/* Message */}
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-1.5">
                   {t('contact.messageDetails')} <span className="text-rose-600">*</span>
                 </label>
                 <textarea
@@ -389,7 +381,7 @@ export default function Contact() {
 
               {/* Image Upload Widget */}
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider flex items-center justify-between">
+                <label className="block text-xs font-semibold text-soot mb-1.5 flex items-center justify-between">
                   <span>{t('contact.attachScreenshotOrDocumentOptional')}</span>
                   <span className="text-moss font-normal text-[11px] lowercase">{t('contact.max5mbPngJpg')}</span>
                 </label>

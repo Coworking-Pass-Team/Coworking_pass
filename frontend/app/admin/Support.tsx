@@ -24,6 +24,7 @@ import {
   X
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero } from '@/components/ui/PortalKit';
 import { SupportTicket, TicketCategory, TicketStatus, TicketPriority } from '@/types';
 import Modal from '@/components/ui/Modal';
 
@@ -154,80 +155,21 @@ export default function SupportAdmin() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Page Title Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soot/5 border border-soot/10 text-moss text-xs font-semibold mb-2">
-            <ShieldAlert size={14} className="text-soot" />
-            <span>{t('support.eyebrow')}</span>
-          </div>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {translateMessage('Support & Complaints Desk')}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1">
-            {t('support.subtitle')}
-          </p>
-        </div>
-      </div>
-
-      {/* Website Theme Neutral KPI Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: 'Total Tickets',
-            count: totalCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            pct: t('supportAdmin.logged', { count: totalCount }),
-            icon: MessageSquare,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: 'Active Complaints',
-            count: complaintCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            pct: t('supportAdmin.active', { count: complaintCount }),
-            icon: AlertCircle,
-            iconBg: 'bg-soot/10 text-soot border-soot/20',
-          },
-          {
-            label: 'Refund Requests',
-            count: refundCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            pct: t('supportAdmin.pending', { count: refundCount }),
-            icon: RotateCcw,
-            iconBg: 'bg-soot/10 text-soot border-soot/20',
-          },
-          {
-            label: 'Resolved Tickets',
-            count: resolvedCount,
-            badge: 'bg-eucalyptus/25 text-soot border border-eucalyptus/35',
-            pct: `${Math.round((resolvedCount / (totalCount || 1)) * 100)}%`,
-            icon: CheckCircle2,
-            iconBg: 'bg-eucalyptus/25 text-soot border-eucalyptus/35',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
-              </div>
-            </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
-              {stat.pct}
-            </span>
-          </div>
-        ))}
-      </div>
+      <PortalHero
+        icon={ShieldAlert}
+        eyebrow={t('support.eyebrow')}
+        title={translateMessage('Support & Complaints Desk')}
+        subtitle={t('support.subtitle')}
+        stats={[
+          { key: 'all', icon: MessageSquare, label: translateMessage('Total Tickets'), value: totalCount, hint: t('supportAdmin.logged', { count: totalCount }), active: categoryFilter === 'all' && statusFilter === 'all', onClick: () => { setCategoryFilter('all'); setStatusFilter('all'); } },
+          { key: 'complaints', icon: AlertCircle, label: translateMessage('Active Complaints'), value: complaintCount, accent: complaintCount > 0 ? 'alert' : undefined, hint: t('supportAdmin.active', { count: complaintCount }), active: categoryFilter === 'complaint', onClick: () => { setCategoryFilter('complaint'); setStatusFilter('all'); } },
+          { key: 'refunds', icon: RotateCcw, label: translateMessage('Refund Requests'), value: refundCount, hint: t('supportAdmin.pending', { count: refundCount }), active: categoryFilter === 'refund', onClick: () => { setCategoryFilter('refund'); setStatusFilter('all'); } },
+          { key: 'resolved', icon: CheckCircle2, label: translateMessage('Resolved Tickets'), value: resolvedCount, hint: `${Math.round((resolvedCount / (totalCount || 1)) * 100)}%`, active: statusFilter === 'resolved', onClick: () => { setCategoryFilter('all'); setStatusFilter('resolved'); } },
+        ]}
+      />
 
       {/* Filter & Search Toolbar */}
-      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-2xs space-y-4">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-4 sm:p-5 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-4">
         {/* Row 1: Search Input Bar & Filter Dropdowns Inline */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 relative z-30">
           {/* Search Box */}
@@ -567,7 +509,7 @@ export default function SupportAdmin() {
         >
           <div className="space-y-6 pt-1">
             {/* Ticket Summary Header Card */}
-            <div className="p-5 rounded-2xl bg-plaster-surface border border-soot/12 space-y-3 shadow-2xs">
+            <div className="p-5 rounded-[1.25rem] bg-white border border-soot/[0.08] space-y-3 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-lg border border-soot/12 bg-soot/8 text-soot">
                   {translateMessage(categoryBadges[selectedTicket.category].label)}

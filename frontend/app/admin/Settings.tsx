@@ -35,6 +35,7 @@ import { useApp } from '@/app/store';
 import UserAvatar from '@/components/ui/UserAvatar';
 import Modal from '@/components/ui/Modal';
 import MembershipPlansAdmin from './MembershipPlans';
+import { PortalHero } from '@/components/ui/PortalKit';
 import SubscriptionsAdmin from './Subscriptions';
 import HourlyBookingsAdmin from './HourlyBookings';
 import PaymentsAdmin from './Payments';
@@ -154,27 +155,23 @@ export default function AdminSettings() {
   };
 
   return (
-    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Top Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {activeTab === 'profile' ? translateMessage('Admin Profile & Security') : activeTab === 'plans' ? 'Membership Plans Management' : 'Platform Settings'}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
-            {t('admin.set.superAdminSystemAdministrationSecurity')}
-          </p>
-        </div>
-
+      <PortalHero
+        icon={Settings}
+        eyebrow={t('shell.items.settings')}
+        title={activeTab === 'profile' ? translateMessage('Admin Profile & Security') : activeTab === 'plans' ? translateMessage('Membership Plans Management') : translateMessage('Platform Settings')}
+        subtitle={t('admin.set.superAdminSystemAdministrationSecurity')}
+      >
         {/* Tab Toggle */}
-        <div className="inline-flex items-center gap-2 bg-white rounded-full p-1.5 border border-soot/8 shadow-xs self-start sm:self-auto">
+        <div className="mt-6 flex flex-wrap items-center gap-1.5 rounded-2xl bg-white/[0.07] border border-white/10 p-1.5" role="tablist">
           <button
             type="button"
             onClick={() => setActiveTab('profile')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'profile'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Shield size={15} />
@@ -183,10 +180,10 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('plans')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'plans'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <CreditCard size={15} />
@@ -195,10 +192,10 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('subscriptions')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'subscriptions'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Calendar size={15} />
@@ -207,10 +204,10 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('payments')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'payments'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <CreditCard size={15} />
@@ -219,10 +216,10 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('payouts')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'payouts'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <DollarSign size={15} />
@@ -231,10 +228,10 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('loyalty')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'loyalty'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Sparkles size={15} />
@@ -243,26 +240,26 @@ export default function AdminSettings() {
           <button
             type="button"
             onClick={() => setActiveTab('settings')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'settings'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5 font-semibold'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Settings size={15} />
             <span>{t('admin.set.systemSettings')}</span>
           </button>
         </div>
-      </div>
+      </PortalHero>
 
       {activeTab === 'plans' ? (
-        <MembershipPlansAdmin />
+        <MembershipPlansAdmin embedded />
       ) : activeTab === 'subscriptions' ? (
-        <SubscriptionsAdmin />
+        <SubscriptionsAdmin embedded />
       ) : activeTab === 'payments' ? (
-        <PaymentsAdmin />
+        <PaymentsAdmin embedded />
       ) : activeTab === 'payouts' ? (
-        <PayoutsAdmin />
+        <PayoutsAdmin embedded />
       ) : activeTab === 'loyalty' ? (
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-[1.25rem] border border-soot/[0.08] shadow-sm">
@@ -302,7 +299,7 @@ export default function AdminSettings() {
                         className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1 ${
                           isEarning
                             ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/20'
-                            : 'bg-blue-500/15 text-blue-800 border border-blue-500/20'
+                            : 'bg-soot/[0.06] text-soot border border-soot/10'
                         }`}
                       >
                         {isEarning ? <Coins size={12} /> : <Gift size={12} />}
@@ -411,7 +408,7 @@ export default function AdminSettings() {
           {/* Card 1: Main Admin Header Card */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Decorative Header Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r rtl:bg-gradient-to-l from-accent-soft via-mist-light to-brand-gold-soft border-b border-soot/[0.06] overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
@@ -439,19 +436,18 @@ export default function AdminSettings() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2
-                    className="text-2xl sm:text-3xl font-normal text-soot tracking-tight"
-                    style={{ fontFamily: 'var(--font-display)' }}
+                    className="text-2xl sm:text-3xl font-semibold text-soot"
                   >
                     {currentUser.name}
                   </h2>
 
                   {/* Super Admin Badge matching Org Badge styling */}
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#E4F4F2] text-soot border border-soot/6 shadow-2xs">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-accent-soft text-soot border border-soot/6 shadow-2xs">
                     <Shield size={13} className="text-soot" />
                     <span>{t('admin.set.superAdminPortal')}</span>
                   </span>
 
-                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6 shadow-2xs">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-medium bg-accent-soft text-soot border border-soot/6 shadow-2xs">
                     <UserCheck size={12} className="text-soot" />
                     <span>{t('admin.set.fullPlatformPrivileges')}</span>
                   </span>
@@ -470,7 +466,7 @@ export default function AdminSettings() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {t('admin.set.administratorInformation')}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('admin.set.systemCredentialsAndPlatformContact')}</p>
@@ -478,7 +474,7 @@ export default function AdminSettings() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('admin.set.editProfile')}</span>
@@ -527,7 +523,7 @@ export default function AdminSettings() {
                 </div>
               </div>
 
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('admin.set.systemProvisionDate')}
@@ -543,7 +539,7 @@ export default function AdminSettings() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {t('admin.set.systemSecurityPassword')}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('admin.set.updateSuperAdministratorAuthenticationCredentials')}</p>
@@ -636,7 +632,7 @@ export default function AdminSettings() {
         <div className="space-y-6">
           {/* Platform Operating Controls */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('admin.set.platformSystemSettings')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('admin.set.globalSystemSwitchesAndAdministrative')}</p>
@@ -706,7 +702,7 @@ export default function AdminSettings() {
 
           {/* Danger Zone */}
           <div className="bg-white rounded-3xl border border-red-200 p-6 sm:p-8 shadow-sm">
-            <h3 className="text-xl font-normal text-red-600 mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-red-600 mb-1">
               {t('admin.set.superAdminSession')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">

@@ -21,12 +21,14 @@ export default function ProfilePage() {
         <Navbar />
 
         <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 my-auto">
-          <div className="w-full max-w-md bg-plaster-surface rounded-3xl border border-soot/12 p-8 sm:p-10 shadow-xl text-center">
-            <div className="w-12 h-12 rounded-2xl bg-eucalyptus/25 text-soot flex items-center justify-center mx-auto mb-5 shadow-xs">
-              <Lock size={22} className="text-soot" />
+          <div className="w-full max-w-md bg-white rounded-[1.75rem] border border-soot/[0.08] overflow-hidden shadow-float text-center">
+            <div className="ui-hero-gradient h-24 relative" aria-hidden="true" />
+            <div className="px-8 sm:px-10 pb-10 -mt-8 relative">
+            <div className="w-16 h-16 rounded-2xl bg-white text-eucalyptus-dark border border-soot/[0.08] flex items-center justify-center mx-auto mb-5 shadow-ambient">
+              <Lock size={24} />
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-soot mb-2">
               {t('profilePage.authRequired')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed mb-8 max-w-xs mx-auto">
@@ -41,6 +43,7 @@ export default function ProfilePage() {
               <span>{t('profilePage.signIn')}</span>
               <ArrowRight size={16} />
             </button>
+            </div>
           </div>
         </div>
 

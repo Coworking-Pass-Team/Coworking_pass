@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import UnitsEditor from '@/components/spaces/UnitsEditor';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
 import { useSpaceText } from '@/i18n/space-text';
 import { durationLabel } from '@/i18n/duration';
 import { Space, SpaceBookingPackage, SpaceCategory, ALL_SPACE_TYPES, isHourlyOnlySpace, isOfficeSpace, isHourlyAllowed, getSpaceCategory, AmenityRequest, SAUDI_CITIES, SAUDI_CITIES_DATA, hhmmTo12h } from '@/types';
@@ -439,78 +440,24 @@ export default function SpacesAdmin() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('admin.spaces.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('admin.spaces.title')}
-          </h1>
-        </div>
-
-        <button
-          type="button"
-          onClick={openAdd}
-          className="btn-primary"
-        >
-          <Plus size={17} className="text-[#FFFFFF]/80" />
-          <span>{t('mySpaces.addSpace')}</span>
-        </button>
-      </div>
-
-      {/* Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: 'Total Spaces',
-            count: spaces.length,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Building2,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: 'Visible Listings',
-            count: visibleCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: Eye,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: 'Hidden Spaces',
-            count: hiddenCount,
-            badge: 'bg-amber-500/15 text-amber-800 border border-amber-500/30',
-            icon: EyeOff,
-            iconBg: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
-          },
-          {
-            label: 'Fully Booked',
-            count: fullyBookedCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: AlertCircle,
-            iconBg: 'bg-red-500/15 text-red-700 border-red-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
-              </div>
-            </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
-              {Math.round((stat.count / (spaces.length || 1)) * 100)}%
-            </span>
-          </div>
-        ))}
-      </div>
+      <PortalHero
+        icon={Building2}
+        eyebrow={t('admin.spaces.eyebrow')}
+        title={t('admin.spaces.title')}
+        subtitle={t('portal.spaces.subtitle')}
+        actions={
+          <button type="button" onClick={openAdd} className={heroPrimaryBtn}>
+            <Plus size={17} />
+            <span>{t('mySpaces.addSpace')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'total', icon: Building2, label: translateMessage('Total Spaces'), value: spaces.length },
+          { key: 'visible', icon: Eye, label: translateMessage('Visible Listings'), value: visibleCount, hint: `${Math.round((visibleCount / (spaces.length || 1)) * 100)}%` },
+          { key: 'hidden', icon: EyeOff, label: translateMessage('Hidden Spaces'), value: hiddenCount, hint: `${Math.round((hiddenCount / (spaces.length || 1)) * 100)}%` },
+          { key: 'full', icon: AlertCircle, label: translateMessage('Fully Booked'), value: fullyBookedCount, accent: fullyBookedCount > 0 ? 'alert' : undefined, hint: `${Math.round((fullyBookedCount / (spaces.length || 1)) * 100)}%` },
+        ]}
+      />
 
       {/* Category Tabs & Amenity Requests */}
       <div className="flex flex-wrap gap-2.5">
@@ -533,23 +480,23 @@ export default function SpacesAdmin() {
               key={tab.id}
               type="button"
               onClick={() => setCategoryFilter(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 h-11 ps-4 pe-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                 isSelected
-                  ? 'bg-soot text-plaster shadow-xs'
-                  : 'bg-plaster-surface border border-soot/10 text-moss hover:text-soot hover:border-soot/30'
+                  ? 'bg-soot border-soot text-white shadow-ambient'
+                  : 'bg-white border-soot/[0.1] text-moss hover:text-soot hover:border-eucalyptus/40'
               }`}
             >
               <tab.icon size={15} />
               <span>{translateMessage(tab.label)}</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                  isSelected ? 'bg-plaster/20 text-plaster' : 'bg-plaster-dark/60 text-soot'
+                className={`min-w-7 h-7 px-2 inline-flex items-center justify-center text-[11px] rounded-full font-semibold ${
+                  isSelected ? 'bg-white/15 text-white' : 'bg-accent-soft text-eucalyptus-dark'
                 }`}
               >
                 {tab.count}
               </span>
               {tab.pendingCount ? (
-                <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-500 text-white animate-pulse">
+                <span className="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-brand-gold text-soot">
                   {t('admin.spaces.pendingCount', { count: tab.pendingCount })}
                 </span>
               ) : null}
@@ -559,7 +506,7 @@ export default function SpacesAdmin() {
       </div>
 
       {/* Search & Custom City Dropdown Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -891,7 +838,7 @@ export default function SpacesAdmin() {
                             ? 'bg-red-500'
                             : space.availableCapacity <= 5
                             ? 'bg-amber-500'
-                            : 'bg-[#18456E]'
+                            : 'bg-soot-light'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(0, occupancyRatio))}%` }}
                       />
@@ -1420,7 +1367,7 @@ export default function SpacesAdmin() {
                       ? t('admin.spaces.ratesHall')
                       : t('admin.spaces.ratesOffice')}
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF3F5] text-soot">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-mist-light text-soot">
                     {isHourlyAllowed(form.type)
                       ? t('admin.spaces.ratesHallBadge')
                       : t('admin.spaces.ratesOfficeBadge')}
@@ -1610,7 +1557,7 @@ export default function SpacesAdmin() {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs font-semibold border border-soot/8 cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs font-semibold border border-soot/8 cursor-pointer shadow-2xs"
                   >
                     <Upload size={13} />
                     <span>{t('admin.spaces.uploadPhoto')}</span>

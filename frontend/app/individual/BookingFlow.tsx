@@ -70,31 +70,30 @@ const DURATION_OPTIONS = [1, 2, 3, 4, 6, 8];
 function StepIndicator({ current }: { current: number }) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center gap-2 mb-8">
-      {STEP_KEYS.map((key, i) => (
-        <div key={key} className="flex items-center gap-2">
-          <div
-            className={`flex items-center gap-2.5 ${
-              i < current ? 'text-moss' : i === current ? 'text-soot font-semibold' : 'text-moss/40'
+    <ol className="grid grid-cols-4 gap-1.5 sm:gap-2 mb-6 rounded-[1.25rem] border border-soot/[0.08] bg-white p-1.5 sm:p-2 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
+      {STEP_KEYS.map((key, i) => {
+        const done = i < current;
+        const active = i === current;
+        return (
+          <li
+            key={key}
+            aria-current={active ? 'step' : undefined}
+            className={`flex min-w-0 items-center justify-center sm:justify-start gap-2 rounded-xl px-2 sm:px-3 py-2 transition-colors ${
+              active ? 'bg-soot text-white' : done ? 'bg-accent-soft text-eucalyptus-dark' : 'text-moss'
             }`}
           >
-            <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all shadow-sm ${
-                i < current
-                  ? 'bg-soot text-plaster'
-                  : i === current
-                  ? 'bg-eucalyptus text-soot ring-4 ring-eucalyptus/20'
-                  : 'bg-plaster-dark text-moss'
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                active ? 'bg-white/15 text-white' : done ? 'bg-accent text-white' : 'bg-plaster-dark text-moss'
               }`}
             >
-              {i < current ? <Check size={14} /> : i + 1}
-            </div>
-            <span className="text-sm hidden sm:inline">{t(key)}</span>
-          </div>
-          {i < STEP_KEYS.length - 1 && <div className="w-8 h-px bg-soot/15" />}
-        </div>
-      ))}
-    </div>
+              {done ? <Check size={14} aria-hidden="true" /> : i + 1}
+            </span>
+            <span className="hidden sm:inline truncate text-sm font-semibold">{t(key)}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -559,19 +558,19 @@ export default function BookingFlow() {
       : t('bf.yearlyPassTitle');
 
     return (
-      <div className="max-w-xl mx-auto px-6 py-12">
+      <div className="portal-page max-w-xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
         <div className="text-center">
-          <div className="w-18 h-18 rounded-3xl bg-eucalyptus/20 border border-eucalyptus/30 flex items-center justify-center mx-auto mb-6 shadow-sm">
-            <Check size={32} className="text-moss" />
+          <div className="w-18 h-18 rounded-full bg-accent text-white flex items-center justify-center mx-auto mb-6 shadow-glow ring-8 ring-accent-soft">
+            <Check size={32} aria-hidden="true" />
           </div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal mb-2 font-serif-display">
+          <h1 className="font-semibold text-3xl sm:text-4xl text-soot mb-2">
             {t('bf.confirmedTitle')}
           </h1>
           <p className="text-moss text-sm mb-8 font-normal">
             {t('bf.confirmedBody')}
           </p>
 
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 text-start mb-8 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 text-start mb-8 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center gap-4 mb-6 pb-6 border-b border-soot/8">
               <img
                 src={space.images?.[0] || FALLBACK_SPACE_IMAGE}
@@ -617,9 +616,9 @@ export default function BookingFlow() {
             </div>
 
             {/* Entry QR Code Pass Card Matching Mockup */}
-            <div className="mt-6 pt-6 border-t border-soot/8 bg-[#F8FAFC] -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 rounded-b-3xl text-center space-y-3">
+            <div className="mt-6 pt-6 border-t border-soot/8 bg-plaster -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-6 rounded-b-3xl text-center space-y-3">
               <div>
-                <h3 className="text-base font-semibold text-soot font-serif-display">{t('qr.entryQr')}</h3>
+                <h3 className="text-base font-semibold text-soot">{t('qr.entryQr')}</h3>
                 <p className="text-xs text-moss mt-0.5">{t('bf.qrHint')}</p>
               </div>
 
@@ -653,7 +652,7 @@ export default function BookingFlow() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={() => navigate('my-bookings')}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-accent-soft text-soot font-medium text-sm hover:bg-emerald-100 transition-all shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('bf.viewMyBookings')}
             </button>
@@ -679,12 +678,12 @@ export default function BookingFlow() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 sm:px-8 py-10">
+    <div className="portal-page max-w-3xl mx-auto px-4 sm:px-8 py-6 sm:py-10">
       <div className="flex items-center justify-between mb-6">
         <button
           type="button"
           onClick={back}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/12 bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/[0.1] bg-white hover:border-eucalyptus/40 hover:text-eucalyptus-dark text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
           title={step === 0 ? t('bf.backToDetails') : t('bf.backToStep', { step })}
         >
           <ArrowLeft size={15} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
@@ -699,16 +698,17 @@ export default function BookingFlow() {
       <StepIndicator current={step} />
 
       {/* Prominent Space & Live Price Header Bar */}
-      <div className="flex items-center justify-between gap-4 bg-white rounded-3xl border border-soot/8 p-5 mb-8 shadow-sm">
+      <div className="ui-hero-gradient relative overflow-hidden flex items-center justify-between gap-4 rounded-[1.5rem] p-4 sm:p-5 mb-6 shadow-float text-white">
+        <span aria-hidden="true" className="pointer-events-none absolute -top-16 -end-16 h-44 w-44 rounded-full border border-white/10" />
         <div className="flex items-center gap-4 min-w-0">
           <img
             src={space.images?.[0] || FALLBACK_SPACE_IMAGE}
             alt={st.name(space)}
-            className="w-14 h-14 rounded-2xl object-cover shadow-sm shrink-0"
+            className="relative w-14 h-14 rounded-2xl object-cover ring-2 ring-white/15 shrink-0"
           />
           <div className="min-w-0">
-            <div className="font-semibold text-soot text-base truncate">{st.name(space)}</div>
-            <div className="flex items-center gap-1.5 text-xs text-moss mt-0.5">
+            <div className="font-semibold text-white text-base truncate">{st.name(space)}</div>
+            <div className="flex items-center gap-1.5 text-xs text-white/70 mt-0.5">
               <MapPin size={12} />
               <span>{st.city(space)} · {t(`bf.category.${getSpaceCategory(space)}` as never)}</span>
             </div>
@@ -716,28 +716,28 @@ export default function BookingFlow() {
         </div>
 
         {/* Live Dynamic Price Display */}
-        <div className="text-end shrink-0 bg-plaster-dark/40 px-4 py-2.5 rounded-2xl border border-soot/10">
+        <div className="relative text-end shrink-0 bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15">
           {planInfo.effectivePrice === 0 ? (
             <>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-moss block">
+              <span className="text-[11px] font-bold text-white/70 block">
                 {t('bf.subscriptionStatus')}
               </span>
-              <div className="font-bold text-emerald-800 text-sm sm:text-base leading-tight mt-0.5">
+              <div className="font-bold text-white text-sm sm:text-base leading-tight mt-0.5">
                 {t('bf.activePass')}
               </div>
-              <div className="text-[11px] text-moss mt-0.5">
+              <div className="text-[11px] text-white/70 mt-0.5">
                 {t('bf.includedInPlan')}
               </div>
             </>
           ) : (
             <>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-moss block">
+              <span className="text-[11px] font-bold text-white/70 block">
                 {seats > 1 ? t('bf.totalSeats', { seats: seatsText(seats) }) : translateMessage('Total Price')}
               </span>
-              <div className="font-bold text-soot text-lg sm:text-xl leading-tight">
+              <div className="font-bold text-white text-lg sm:text-xl leading-tight">
                 {t('common.sar')} {planInfo.effectivePrice.toLocaleString()}
               </div>
-              <div className="text-[11px] text-moss mt-0.5">
+              <div className="text-[11px] text-white/70 mt-0.5">
                 {(planInfo.coveredHours || 0) > 0
                   ? t('bf.coveredExtra', { covered: planInfo.coveredHours ?? 0, extra: planInfo.payableHours ?? 0 })
                   : planInfo.isCovered
@@ -751,9 +751,9 @@ export default function BookingFlow() {
 
       {/* Step 0: Choose Plan */}
       {step === 0 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-6">
           <div>
-            <h2 className="text-2xl text-soot font-normal mb-1 font-serif-display">
+            <h2 className="font-semibold text-2xl text-soot mb-1">
               {isHourlySpace
                 ? t('bf.selectHourlyPlan')
                 : isOffice
@@ -780,7 +780,7 @@ export default function BookingFlow() {
                   onClick={() => setPlan(p)}
                   className={`w-full p-4 sm:p-5 rounded-2xl border text-start transition-all flex items-center justify-between cursor-pointer ${
                     isSelected
-                      ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-sm'
+                      ? 'border-eucalyptus bg-mist-light/60 shadow-sm'
                       : 'border-soot/8 bg-white hover:border-soot/20'
                   }`}
                 >
@@ -788,12 +788,12 @@ export default function BookingFlow() {
                     <div className="font-semibold text-soot text-base capitalize flex items-center gap-2">
                       <span>{t('bf.planLabel', { plan: t(('bf.planName.' + p) as never) })}</span>
                       {p === 'hourly' && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-eucalyptus/30 text-soot font-semibold uppercase tracking-wider">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-eucalyptus/30 text-soot font-semibold">
                           {t('bf.hourlyBooking')}
                         </span>
                       )}
                       {p === 'monthly' && durationMonths > 1 && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-soot/10 text-soot font-semibold uppercase tracking-wider">
+                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-soot/10 text-soot font-semibold">
                           {monthsText(durationMonths)}
                         </span>
                       )}
@@ -840,10 +840,10 @@ export default function BookingFlow() {
 
           {/* Multi-Month Duration Selector when Monthly is selected */}
           {plan === 'monthly' && (
-            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-4">
+            <div className="p-5 rounded-2xl bg-plaster border border-soot/8 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                  <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                     <Calendar size={13} />
                     <span>{t('spaceDetails.selectMonths')}</span>
                   </h4>
@@ -865,7 +865,7 @@ export default function BookingFlow() {
                       onClick={() => setDurationMonths(m)}
                       className={`py-3 px-1 rounded-xl text-center border transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#E4F4F2] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
+                          ? 'bg-accent-soft text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
                           : 'bg-white border-soot/10 text-moss hover:text-soot hover:border-soot/20'
                       }`}
                     >
@@ -882,10 +882,10 @@ export default function BookingFlow() {
 
           {/* Hourly Exact Time Range Selector for Halls, Theaters, and Hourly Plan */}
           {isHourly && (
-            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-4">
+            <div className="p-5 rounded-2xl bg-plaster border border-soot/8 space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                  <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                     <Clock size={13} />
                     <span>{t('bf.specifyDateTime')}</span>
                   </h4>
@@ -913,11 +913,11 @@ export default function BookingFlow() {
 
               <div className="bg-white p-3 rounded-xl border border-soot/8 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.selectedSchedule')}</span>
+                  <span className="text-moss block text-[11px] font-semibold">{t('bf.selectedSchedule')}</span>
                   <span className="font-semibold text-soot">{dateText(startDate)} · {timeRange(startTime, endTime)}</span>
                 </div>
                 <div className="text-end">
-                  <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.totalDuration')}</span>
+                  <span className="text-moss block text-[11px] font-semibold">{t('bf.totalDuration')}</span>
                   <span className="font-bold text-soot">{hoursText(durationHours)}</span>
                 </div>
               </div>
@@ -948,7 +948,7 @@ export default function BookingFlow() {
             <button
               type="button"
               onClick={next}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
             >
               <span>{planInfo.effectivePrice === 0 ? t('bf.continueSchedule') : t('bf.continueSchedulePrice', { currency: t('common.sar'), amount: planInfo.effectivePrice.toLocaleString() })}</span>
               <ChevronRight size={16} />
@@ -959,9 +959,9 @@ export default function BookingFlow() {
 
       {/* Step 1: Schedule & Details */}
       {step === 1 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-6">
           <div>
-            <h2 className="text-2xl text-soot font-normal mb-1 font-serif-display">
+            <h2 className="font-semibold text-2xl text-soot mb-1">
               {t('bf.scheduleSeats')}
             </h2>
             <p className="text-moss text-sm">{t('bf.chooseDateDuration')}</p>
@@ -970,10 +970,10 @@ export default function BookingFlow() {
           <div className="space-y-6">
             {/* Daily Date Range Selector */}
             {plan === 'daily' && !isHourlySpace ? (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-plaster border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                    <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                       <Calendar size={13} />
                       <span>{t('bf.dailyRange')}</span>
                     </h4>
@@ -986,7 +986,7 @@ export default function BookingFlow() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-2 flex items-center gap-1.5">
                       <Calendar size={13} />
                       <span>{t('spaceDetails.startDate')}</span>
                     </label>
@@ -1000,7 +1000,7 @@ export default function BookingFlow() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-2 flex items-center gap-1.5">
                       <Calendar size={13} />
                       <span>{t('spaceDetails.endDate')}</span>
                     </label>
@@ -1019,11 +1019,11 @@ export default function BookingFlow() {
 
                 <div className="bg-white p-3.5 rounded-xl border border-soot/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div>
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.selectedRange')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('bf.selectedRange')}</span>
                     <span className="font-semibold text-soot text-sm">{rangeText(startDate, endDate)}</span>
                   </div>
                   <div className="text-start sm:text-end">
-                    <span className="text-moss block text-[10px] uppercase font-semibold">
+                    <span className="text-moss block text-[11px] font-semibold">
                       {hasActiveSubscription ? translateMessage('Pass Coverage') : translateMessage('Daily Rate Calculation')}
                     </span>
                     <span className="font-bold text-soot">
@@ -1038,7 +1038,7 @@ export default function BookingFlow() {
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2 flex items-center gap-1.5">
+                <label className="block text-xs font-semibold text-moss mb-2 flex items-center gap-1.5">
                   <Calendar size={13} />
                   <span>{isHourlySpace ? t('spaceDetails.reservationDate') : isHourly ? t('qr.bookingDate') : t('spaceDetails.startDate')}</span>
                 </label>
@@ -1050,17 +1050,17 @@ export default function BookingFlow() {
                     setStartDate(e.target.value);
                     setDailyEndDate(e.target.value);
                   }}
-                  className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F6F8FA] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white font-medium cursor-pointer"
+                  className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-plaster text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white font-medium cursor-pointer"
                 />
               </div>
             )}
 
             {/* Time Controls for Halls and Theaters */}
             {(isHourlySpace || isHourly) && (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-plaster border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                    <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{t('bf.hourlyDurationTime')}</span>
                     </h4>
@@ -1075,7 +1075,7 @@ export default function BookingFlow() {
 
                 {!isHourlySpace && (
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                  <span className="text-[11px] font-semibold text-moss block">
                     {t('bf.durationHours')}
                   </span>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -1111,7 +1111,7 @@ export default function BookingFlow() {
 
                 {isHourlySpace ? (
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                    <span className="text-[11px] font-semibold text-moss block">
                       {t('spaceDetails.sessions2h')}
                     </span>
                     {fixedSlots.length === 0 ? (
@@ -1148,7 +1148,7 @@ export default function BookingFlow() {
                   <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-2 flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{isHourlySpace ? t('spaceDetails.sessionStart') : t('bf.startTime')}</span>
                     </label>
@@ -1166,7 +1166,7 @@ export default function BookingFlow() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-2 flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{isHourlySpace ? t('spaceDetails.sessionEnd') : t('bf.endTime')}</span>
                     </label>
@@ -1184,7 +1184,7 @@ export default function BookingFlow() {
 
                 <div className="bg-white p-3 rounded-xl border border-soot/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div>
-                    <span className="text-moss block text-[10px] uppercase font-semibold">
+                    <span className="text-moss block text-[11px] font-semibold">
                       {t('spaceDetails.reservationWindow')}
                     </span>
                     <span className="font-semibold text-soot">
@@ -1192,7 +1192,7 @@ export default function BookingFlow() {
                     </span>
                   </div>
                   <div className="text-start sm:text-end">
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('spaceDetails.venueHours')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('spaceDetails.venueHours')}</span>
                     <span className="font-semibold text-soot">{localizeTime(space.openHours) || t('spaceDetails.standardHours')}</span>
                   </div>
                 </div>
@@ -1201,9 +1201,9 @@ export default function BookingFlow() {
 
             {/* Monthly Schedule Summary */}
             {plan === 'monthly' && (
-              <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-3">
+              <div className="p-4 rounded-2xl bg-plaster border border-soot/8 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-moss">
+                  <span className="text-xs font-semibold text-moss">
                     {t('bf.monthlyDuration')}
                   </span>
                   <span className="text-xs font-bold text-soot">{monthsText(durationMonths)}</span>
@@ -1226,11 +1226,11 @@ export default function BookingFlow() {
                 </div>
                 <div className="bg-white p-3 rounded-xl border border-soot/8 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.period')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('bf.period')}</span>
                     <span className="font-semibold text-soot">{dateText(startDate)} → {dateText(endDate)}</span>
                   </div>
                   <div className="text-end">
-                    <span className="text-moss block text-[10px] uppercase font-semibold">
+                    <span className="text-moss block text-[11px] font-semibold">
                       {hasActiveSubscription ? translateMessage('Plan Coverage') : translateMessage('Months Total')}
                     </span>
                     <span className="font-bold text-soot">
@@ -1247,7 +1247,7 @@ export default function BookingFlow() {
 
             {/* Number of Seats */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2">
+              <label className="block text-xs font-semibold text-moss mb-2">
                 {t('bf.numReserved')}
               </label>
               <div className="flex items-center gap-4">
@@ -1274,7 +1274,7 @@ export default function BookingFlow() {
 
             {/* Special Requests */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-2">
+              <label className="block text-xs font-semibold text-moss mb-2">
                 {t('bf.notes')}
               </label>
               <textarea
@@ -1282,7 +1282,7 @@ export default function BookingFlow() {
                 onChange={e => setNotes(e.target.value)}
                 placeholder={t('bf.notesPlaceholder')}
                 rows={3}
-                className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-[#F6F8FA] text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white resize-none"
+                className="w-full px-4 py-3 rounded-2xl border border-soot/10 bg-plaster text-soot text-sm outline-none focus:border-eucalyptus focus:bg-white resize-none"
               />
             </div>
           </div>
@@ -1296,7 +1296,7 @@ export default function BookingFlow() {
             </button>
             <button
               onClick={next}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3.5 px-6 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 font-medium text-sm transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
             >
               <span>{totalPrice === 0 ? t('bf.reviewReservation') : t('bf.reviewBookingPrice')}</span>
               <ChevronRight size={16} />
@@ -1307,9 +1307,9 @@ export default function BookingFlow() {
 
       {/* Step 2: Review & Payment */}
       {step === 2 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-6">
           <div>
-            <h2 className="text-2xl text-soot font-normal mb-1 font-serif-display">
+            <h2 className="font-semibold text-2xl text-soot mb-1">
               {totalPrice === 0 ? translateMessage('Review & Confirm Reservation') : translateMessage('Review & Payment')}
             </h2>
             <p className="text-moss text-sm">
@@ -1321,7 +1321,7 @@ export default function BookingFlow() {
 
           <div className="space-y-4">
             {/* Booking Details Summary */}
-            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 divide-y divide-soot/6">
+            <div className="p-5 rounded-2xl bg-plaster border border-soot/8 divide-y divide-soot/6">
               <Row label={t('bf.workspace')} value={st.name(space)} />
               <Row label={t('bf.location')} value={st.location(space)} />
               <Row label={t('bf.deskType')} value={st.typeLabel(deskType)} />
@@ -1343,11 +1343,11 @@ export default function BookingFlow() {
 
             {totalPrice === 0 ? (
               /* Subscription Plan Coverage Card */
-              <div className="p-5 rounded-2xl bg-[#EAF3F5]/60 border-2 border-eucalyptus/40 space-y-3.5">
+              <div className="p-5 rounded-2xl bg-mist-light/60 border-2 border-eucalyptus/40 space-y-3.5">
                 <div className="flex items-center justify-between pb-2.5 border-b border-soot/8">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={18} className="text-emerald-700" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-soot">
+                    <span className="text-xs font-semibold text-soot">
                       {t('bf.planCoverage')}
                     </span>
                   </div>
@@ -1439,7 +1439,7 @@ export default function BookingFlow() {
                         <span>{t('bf.willEarn')} <strong>{t('bf.loyaltyPointsPlus', { points: earnedPoints })}</strong> {t('bf.uponCompletion')}</span>
                       </span>
                       {multiplier > 1 && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-600 text-white px-2 py-0.5 rounded-full ms-2">
+                        <span className="text-[11px] font-bold bg-amber-600 text-white px-2 py-0.5 rounded-full ms-2">
                           {t('spaceDetails.pointsBonus', { multiplier })}
                         </span>
                       )}
@@ -1478,10 +1478,10 @@ export default function BookingFlow() {
                 </div>
 
                 {/* Clear Itemized Price Breakdown */}
-                <div className="p-5 rounded-2xl bg-white border-2 border-soot/10 space-y-3">
+                <div className="p-5 rounded-[1.25rem] bg-white border-2 border-soot/[0.08] space-y-3 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
                   <div className="flex items-center gap-2 pb-2 border-b border-soot/8">
                     <Receipt size={16} className="text-moss" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-soot">
+                    <span className="text-xs font-semibold text-soot">
                       {t('bf.priceBreakdown')}
                     </span>
                   </div>
@@ -1622,7 +1622,7 @@ export default function BookingFlow() {
             <button
               onClick={confirmBooking}
               disabled={loading}
-              className="flex-1 py-3.5 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3.5 px-6 rounded-full bg-accent-soft text-soot font-medium text-sm hover:bg-emerald-100 transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <span>{t('bf.confirming')}</span>

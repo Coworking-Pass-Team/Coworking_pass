@@ -64,7 +64,7 @@ export default function UnitPicker({ units, selectedId, onSelect }: UnitPickerPr
   if (units.length === 0) return null;
   return (
     <div className="space-y-1.5">
-      <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+      <span className="text-[11px] font-semibold text-moss block">
         {t('units.selectRoom')}
       </span>
       <div className="grid grid-cols-1 gap-1.5">

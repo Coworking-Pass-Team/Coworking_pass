@@ -16,6 +16,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PageIntro } from '@/components/ui/Dashboard';
 import { formatRelativeTime } from '@/i18n/relative-time';
 
 export default function Notifications() {
@@ -35,17 +36,17 @@ export default function Notifications() {
   const iconFor = (type: string) => {
     switch (type) {
       case 'booking':
-        return <CalendarDays size={18} className="text-emerald-600" />;
+        return <CalendarDays size={18} className="text-eucalyptus-dark" />;
       case 'cancelled':
         return <XCircle size={18} className="text-rose-500" />;
       case 'reminder':
-        return <Clock size={18} className="text-amber-500" />;
+        return <Clock size={18} className="text-brand-gold-dark" />;
       case 'payment':
-        return <CreditCard size={18} className="text-blue-500" />;
+        return <CreditCard size={18} className="text-soot" />;
       case 'system':
-        return <ShieldAlert size={18} className="text-indigo-500" />;
+        return <ShieldAlert size={18} className="text-soot-light" />;
       default:
-        return <Info size={18} className="text-teal-600" />;
+        return <Info size={18} className="text-eucalyptus-dark" />;
     }
   };
 
@@ -53,17 +54,17 @@ export default function Notifications() {
     if (read) return 'bg-soot/8 text-moss';
     switch (type) {
       case 'booking':
-        return 'bg-emerald-100 text-emerald-800';
+        return 'bg-accent-soft text-eucalyptus-dark';
       case 'cancelled':
         return 'bg-rose-100 text-rose-800';
       case 'reminder':
-        return 'bg-amber-100 text-amber-800';
+        return 'bg-brand-gold-soft text-brand-gold-dark';
       case 'payment':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-soot/[0.06] text-soot';
       case 'system':
-        return 'bg-indigo-100 text-indigo-800';
+        return 'bg-mist-light text-soot-light';
       default:
-        return 'bg-teal-100 text-teal-800';
+        return 'bg-accent-soft text-eucalyptus-dark';
     }
   };
 
@@ -86,49 +87,45 @@ export default function Notifications() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="portal-page max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-3xl text-soot font-semibold" style={{ fontFamily: 'var(--font-display)' }}>
-              {t('nav.notifications')}
-            </h1>
+      <PageIntro
+        icon={Bell}
+        title={t('nav.notifications')}
+        badge={unreadCount > 0 ? (
+          <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent-soft text-eucalyptus-dark border border-eucalyptus/25">
+            {t('notifPage.newCount', { count: unreadCount })}
+          </span>
+        ) : undefined}
+        subtitle={t('notifPage.subtitle')}
+        actions={
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-eucalyptus/20 text-soot border border-eucalyptus/30">
-                {t('notifPage.newCount', { count: unreadCount })}
-              </span>
+              <button
+                type="button"
+                onClick={markAllNotificationsRead}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-soot/[0.1] bg-white text-xs font-semibold text-soot hover:border-eucalyptus/40 hover:text-eucalyptus-dark transition-colors shadow-[0_1px_2px_rgba(19,43,71,0.04)] cursor-pointer"
+              >
+                <CheckCheck size={14} /> {t('nav.markAllRead')}
+              </button>
+            )}
+
+            {notifications.length > 0 && (
+              <button
+                type="button"
+                onClick={clearAllNotifications}
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/50 text-xs font-medium text-rose-700 hover:bg-rose-100/70 transition-colors cursor-pointer"
+                title={t('notifPage.clearAllTitle')}
+              >
+                <Trash2 size={14} /> {t('notifPage.clearAll')}
+              </button>
             )}
           </div>
-          <p className="text-sm text-moss mt-1">{t('notifPage.subtitle')}</p>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              onClick={markAllNotificationsRead}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-soot/12 bg-white text-xs font-medium text-soot hover:bg-soot/5 transition-colors shadow-2xs cursor-pointer"
-            >
-              <CheckCheck size={14} /> {t('nav.markAllRead')}
-            </button>
-          )}
-
-          {notifications.length > 0 && (
-            <button
-              type="button"
-              onClick={clearAllNotifications}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/50 text-xs font-medium text-rose-700 hover:bg-rose-100/70 transition-colors cursor-pointer"
-              title={t('notifPage.clearAllTitle')}
-            >
-              <Trash2 size={14} /> {t('notifPage.clearAll')}
-            </button>
-          )}
-        </div>
-      </div>
+        }
+      />
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1 border-b border-soot/10 pb-2 overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-1 rounded-2xl border border-soot/[0.08] bg-white p-1.5 shadow-[0_1px_2px_rgba(19,43,71,0.04)] overflow-x-auto scrollbar-none">
         {[
           { id: 'all', label: t('notifPage.tabAll'), count: notifications.length },
           { id: 'unread', label: t('notifPage.tabUnread'), count: unreadCount },
@@ -142,7 +139,7 @@ export default function Notifications() {
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               activeTab === tab.id
                 ? 'bg-soot text-white shadow-xs'
-                : 'text-moss hover:text-soot hover:bg-soot/5'
+                : 'text-moss hover:text-soot hover:bg-plaster'
             }`}
           >
             <span>{tab.label}</span>
@@ -156,10 +153,10 @@ export default function Notifications() {
       </div>
 
       {/* Notifications List Container */}
-      <div className="bg-white rounded-2xl border border-soot/8 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] overflow-hidden">
         {filteredNotifications.length === 0 ? (
           <div className="py-20 text-center px-4">
-            <Bell size={36} className="mx-auto text-moss/40 mb-3" />
+            <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-eucalyptus-dark"><Bell size={26} aria-hidden="true" /></span>
             <h3 className="text-base font-semibold text-soot">{t('notifPage.none')}</h3>
             <p className="text-sm text-moss max-w-sm mx-auto mt-1">
               {activeTab === 'unread'
@@ -174,7 +171,7 @@ export default function Notifications() {
               <div
                 key={notification.id}
                 className={`group flex items-start gap-3.5 p-4 sm:p-5 transition-all ${
-                  notification.read ? 'bg-white hover:bg-soot/2' : 'bg-[#EAF1F5]/60 hover:bg-[#EAF1F5]'
+                  notification.read ? 'bg-white hover:bg-plaster' : 'bg-accent-soft/40 hover:bg-accent-soft/70'
                 }`}
               >
                 {/* Icon Badge */}
@@ -195,13 +192,13 @@ export default function Notifications() {
                       {translateMessage(notification.title)}
                     </h2>
                     {!notification.read && (
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 mt-1 shadow-xs" title={t('notifPage.tabUnread')} />
+                      <span className="w-2.5 h-2.5 rounded-full bg-accent shrink-0 mt-1 ring-4 ring-accent-soft" title={t('notifPage.tabUnread')} />
                     )}
                   </div>
                   <p className="text-sm text-moss mt-1 leading-relaxed">{translateMessage(notification.message)}</p>
                   <div className="flex items-center gap-3 mt-2 text-xs text-moss/70 font-medium">
                     <span>{formatWhen(notification.createdAt)}</span>
-                    <span className="px-2 py-0.5 rounded-md bg-soot/5 text-soot/70 text-[10px]">
+                    <span className="px-2 py-0.5 rounded-md bg-plaster-dark text-soot/80 text-[11px]">
                       {typeLabel(notification.type)}
                     </span>
                   </div>

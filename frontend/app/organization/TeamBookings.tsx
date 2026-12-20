@@ -27,6 +27,8 @@ import {
   CalendarClock
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
+import PriceTag from '@/components/ui/PriceTag';
 import { Booking, BookingStatus, Employee, getHourlyPriceForDuration, getBookingPrice, isCancellationRefundEligible, calculateDailyDurationDays } from '@/types';
 import RescheduleModal, { type RescheduleTarget } from '@/components/bookings/RescheduleModal';
 import Modal from '@/components/ui/Modal';
@@ -124,81 +126,27 @@ function TeamBookingsContent() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('org.tb2b.enterpriseBookingWorkspaceActivity')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('org.tb2b.teamBookings')}
-          </h1>
-          <p className="text-moss text-sm mt-1">
-            {t('org.tb2.subtitle', { count: orgBookings.length })}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => navigate('browse')}
-          className="btn-primary"
-        >
-          <Plus size={16} />
-          <span>{t('org.tb2b.newBooking')}</span>
-        </button>
-      </div>
-
-      {/* Admin-Matching Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: t('org.tb2b.activeBookings'),
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: CalendarDays,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: t('org.tb2b.completedVisits'),
-            count: previousCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Clock,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: t('org.tb2b.cancelled'),
-            count: cancelledCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: Ban,
-            iconBg: 'bg-red-500/15 text-red-700 border-red-500/30',
-          },
-          {
-            label: t('org.tb2b.totalSpend'),
-            count: `${t('common.sar')} ${totalSpend.toLocaleString()}`,
-            badge: 'bg-blue-500/15 text-blue-800 border border-blue-500/30',
-            icon: DollarSign,
-            iconBg: 'bg-blue-500/15 text-blue-800 border-blue-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{translateMessage(stat.label)}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <PortalHero
+        icon={CalendarDays}
+        eyebrow={t('org.tb2b.enterpriseBookingWorkspaceActivity')}
+        title={t('org.tb2b.teamBookings')}
+        subtitle={t('org.tb2.subtitle', { count: orgBookings.length })}
+        actions={
+          <button type="button" onClick={() => navigate('browse')} className={heroPrimaryBtn}>
+            <Plus size={16} />
+            <span>{t('org.tb2b.newBooking')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'active', icon: CalendarDays, label: translateMessage(t('org.tb2b.activeBookings')), value: activeCount, active: activeTab === 'active', onClick: () => setActiveTab('active') },
+          { key: 'previous', icon: Clock, label: translateMessage(t('org.tb2b.completedVisits')), value: previousCount, active: activeTab === 'previous', onClick: () => setActiveTab('previous') },
+          { key: 'cancelled', icon: Ban, label: translateMessage(t('org.tb2b.cancelled')), value: cancelledCount, active: activeTab === 'cancelled', onClick: () => setActiveTab('cancelled') },
+          { key: 'spend', icon: DollarSign, label: translateMessage(t('org.tb2b.totalSpend')), value: <PriceTag amount={totalSpend} />, accent: 'gold' },
+        ]}
+      />
 
       {/* Admin-Matching Search & Tab Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs items-center justify-between">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] items-center justify-between">
         <div className="relative flex-1 w-full">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -206,12 +154,12 @@ function TeamBookingsContent() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('org.tb2b.searchByWorkspaceNameOr')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-soot/12 bg-plaster-dark/30 text-soot text-sm placeholder:text-moss/70 outline-none focus:border-eucalyptus focus:bg-plaster-surface transition-all"
+            className="w-full h-11 ps-10 pe-4 rounded-xl border border-soot/[0.1] bg-plaster text-soot text-sm placeholder:text-moss/60 outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
           />
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center gap-1 bg-plaster-dark/30 p-1 rounded-xl border border-soot/10 shrink-0 w-full sm:w-auto overflow-x-auto">
+        <div className="flex items-center gap-1 bg-plaster p-1 rounded-full border border-soot/[0.08] shrink-0 w-full sm:w-auto overflow-x-auto">
           {[
             { id: 'active', label: t('org.tb2b.active'), count: activeCount },
             { id: 'previous', label: t('org.tb2b.previous'), count: previousCount },
@@ -220,9 +168,9 @@ function TeamBookingsContent() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as BookingStatus)}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-soot text-plaster shadow-2xs'
+                  ? 'bg-soot text-white shadow-ambient'
                   : 'text-moss hover:text-soot hover:bg-soot/5'
               }`}
             >

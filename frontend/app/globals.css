@@ -566,3 +566,20 @@ html[dir="rtl"] input[type="password"] {
   border-color: rgba(24, 134, 125, 0.55);
   box-shadow: 0 0 0 4px var(--ring-focus);
 }
+
+/* Hero buttons reused inside the light panel header (embedded admin tools): swap to light-surface colours. */
+.panel-actions .bg-white.text-soot {
+  background-color: var(--color-soot);
+  color: #FFFFFF;
+}
+.panel-actions .bg-white.text-soot:hover {
+  background-color: var(--color-soot-light);
+}
+.panel-actions .bg-white\/10 {
+  background-color: #FFFFFF;
+  border-color: rgba(19, 43, 71, 0.12);
+  color: var(--color-soot);
+}
+.panel-actions .bg-white\/10:hover {
+  background-color: var(--color-plaster);
+}

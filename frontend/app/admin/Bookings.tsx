@@ -19,6 +19,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero } from '@/components/ui/PortalKit';
 import { useSpaceText } from '@/i18n/space-text';
 import { useLabels } from '@/i18n/labels';
 import { Booking, BookingStatus, getBookingPrice, calculateDailyDurationDays } from '@/types';
@@ -128,76 +129,21 @@ export default function BookingsAdmin() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('admin.bk.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('admin.bk.title')}
-          </h1>
-        </div>
-      </div>
-
-      {/* 4 Clean Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: t('dash.totalBookings'),
-            count: bookings.length,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            pct: '100%',
-            icon: CalendarDays,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: t('admin.bk.activeBookings'),
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            pct: `${Math.round((activeCount / (bookings.length || 1)) * 100)}%`,
-            icon: Clock,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: t('admin.bk.completedVisits'),
-            count: previousCount,
-            badge: 'bg-eucalyptus/25 text-soot border border-eucalyptus/35',
-            pct: `${Math.round((previousCount / (bookings.length || 1)) * 100)}%`,
-            icon: Check,
-            iconBg: 'bg-eucalyptus/25 text-soot border-eucalyptus/35',
-          },
-          {
-            label: t('admin.bk.cancelled'),
-            count: cancelledCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            pct: `${Math.round((cancelledCount / (bookings.length || 1)) * 100)}%`,
-            icon: Ban,
-            iconBg: 'bg-red-500/15 text-red-700 border border-red-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
-              </div>
-            </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
-              {stat.pct}
-            </span>
-          </div>
-        ))}
-      </div>
+      <PortalHero
+        icon={CalendarDays}
+        eyebrow={t('admin.bk.eyebrow')}
+        title={t('admin.bk.title')}
+        subtitle={t('portal.bk.subtitle')}
+        stats={[
+          { key: 'all', icon: CalendarDays, label: t('dash.totalBookings'), value: bookings.length, active: !filterStatus, onClick: () => setFilterStatus('') },
+          { key: 'active', icon: Clock, label: t('admin.bk.activeBookings'), value: activeCount, hint: `${Math.round((activeCount / (bookings.length || 1)) * 100)}%`, active: filterStatus === 'active', onClick: () => setFilterStatus(filterStatus === 'active' ? '' : 'active') },
+          { key: 'previous', icon: Check, label: t('admin.bk.completedVisits'), value: previousCount, hint: `${Math.round((previousCount / (bookings.length || 1)) * 100)}%`, active: filterStatus === 'previous', onClick: () => setFilterStatus(filterStatus === 'previous' ? '' : 'previous') },
+          { key: 'cancelled', icon: Ban, label: t('admin.bk.cancelled'), value: cancelledCount, hint: `${Math.round((cancelledCount / (bookings.length || 1)) * 100)}%`, active: filterStatus === 'cancelled', onClick: () => setFilterStatus(filterStatus === 'cancelled' ? '' : 'cancelled') },
+        ]}
+      />
 
       {/* Search & Custom Dropdown Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input

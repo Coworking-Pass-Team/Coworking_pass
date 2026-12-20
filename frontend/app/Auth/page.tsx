@@ -64,7 +64,7 @@ function AuthVisualBanner({
   const { t, translateMessage } = useI18n();
   return (
     <div className="hidden lg:block lg:w-1/2 p-4 lg:p-6 h-[100dvh]">
-      <div className="relative h-full w-full rounded-3xl overflow-hidden border border-eucalyptus/25 shadow-2xl bg-soot">
+      <div className="relative h-full w-full rounded-[1.75rem] overflow-hidden shadow-float bg-soot">
         <img
           src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&auto=format&fit=crop&q=80"
           alt={t('auth.interiorAlt')}
@@ -72,18 +72,20 @@ function AuthVisualBanner({
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-soot/95 via-soot/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-soot via-soot/45 to-soot/10 pointer-events-none" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-24 -end-24 h-72 w-72 rounded-full border border-white/10" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-10 -end-10 h-44 w-44 rounded-full border border-white/10" />
 
-        <div className="absolute bottom-6 start-6 end-6 bg-plaster-surface/95 backdrop-blur-md rounded-2xl p-5 border border-eucalyptus/25 shadow-xl">
-          <div className="flex items-center gap-2 text-moss text-xs font-bold uppercase tracking-wider mb-2">
-            <CheckCircle2 size={15} className="text-eucalyptus shrink-0" />
-            <span className="text-soot">{translateMessage(tag)}</span>
+        <div className="absolute bottom-6 start-6 end-6 rounded-[1.25rem] p-5 sm:p-6 bg-white/10 backdrop-blur-md border border-white/15 text-white">
+          <div className="flex items-center gap-2 text-xs font-semibold mb-3">
+            <CheckCircle2 size={15} className="text-brand-gold shrink-0" />
+            <span className="text-white/90">{translateMessage(tag)}</span>
           </div>
-          <p className="text-sm font-serif-display leading-relaxed italic text-soot mb-2.5">
+          <p className="font-semibold text-base leading-relaxed text-white mb-3">
             &ldquo;{translateMessage(quote)}&rdquo;
           </p>
-          <div className="text-xs text-moss">
-            <span className="font-semibold text-soot">{translateMessage(author)}</span> &bull; {translateMessage(role)}
+          <div className="text-xs text-white/70">
+            <span className="font-semibold text-white">{translateMessage(author)}</span> &bull; {translateMessage(role)}
           </div>
         </div>
       </div>
@@ -147,13 +149,13 @@ export function LoginScreen() {
               <Sparkles size={13} className="text-eucalyptus shrink-0" />
               <span>{t('auth.memberPortal')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-soot mb-2">
               {t('auth.welcomeBack')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
               {t('auth.signInSubtitle')}
             </p>
-            <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-plaster-surface border border-soot/10 text-xs text-moss leading-relaxed">
+            <div className="mt-4 flex items-start gap-2.5 p-3 rounded-2xl bg-white border border-soot/[0.08] text-xs text-moss leading-relaxed shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
               <Building2 size={15} className="text-soot shrink-0 mt-0.5" />
               <span>{t('auth.oneSignInHint')}</span>
             </div>
@@ -206,7 +208,7 @@ export function LoginScreen() {
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1.5">
                 {t('auth.emailAddress')} <span className="text-rose-600">*</span>
               </label>
               <div className="relative">
@@ -233,7 +235,7 @@ export function LoginScreen() {
             {/* Password */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold text-soot uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot">
                   {t('auth.password')} <span className="text-rose-600">*</span>
                 </label>
                 <button
@@ -652,7 +654,7 @@ export function SignUpScreen() {
         {/* Center Form */}
         <div className="w-full max-w-md mx-auto my-auto py-2">
           <div className="mb-4">
-            <h1 className="text-2xl sm:text-3xl font-normal font-serif-display text-soot tracking-tight mb-1">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-soot mb-1">
               {step === 1 ? translateMessage('Choose Account Type') : step === 'org' ? t('auth.orgChoiceTitle') : translateMessage('Create Account')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -781,7 +783,7 @@ export function SignUpScreen() {
               {/* Row 1: Name & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-soot mb-1">
                     {t('auth.fullName')} <span className="text-rose-600">*</span>
                   </label>
                   <div className="relative">
@@ -802,7 +804,7 @@ export function SignUpScreen() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-soot mb-1">
                     {t('auth.phoneNumber')} <span className="text-rose-600">*</span>
                   </label>
                   <div
@@ -842,7 +844,7 @@ export function SignUpScreen() {
 
               {/* Email */}
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-soot mb-1">
                   {t('auth.emailAddress')} <span className="text-rose-600">*</span>
                 </label>
                 <div className="relative">
@@ -866,7 +868,7 @@ export function SignUpScreen() {
               {/* Company employee: names the company by the HR admin's email */}
               {isEmployee && (
                 <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-2.5 shadow-xs">
-                  <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
+                  <div className="text-xs font-semibold text-soot flex items-center justify-between">
                     <span>{t('auth.employeeSection')}</span>
                     <Badge variant="eucalyptus">B2C</Badge>
                   </div>
@@ -897,7 +899,7 @@ export function SignUpScreen() {
               {/* Organization Fields */}
               {role === 'organization' && !isEmployee && (
                 <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-3 shadow-xs">
-                  <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
+                  <div className="text-xs font-semibold text-soot flex items-center justify-between">
                     <span>{t('auth.companyDetails')}</span>
                     <Badge variant="soot">HR_ADMIN</Badge>
                   </div>
@@ -956,7 +958,7 @@ export function SignUpScreen() {
               {/* Provider Fields */}
               {role === 'provider' && (
                 <div className="p-3.5 rounded-2xl bg-plaster-surface border border-eucalyptus/25 space-y-3 shadow-xs">
-                  <div className="text-xs font-semibold text-soot uppercase tracking-wider flex items-center justify-between">
+                  <div className="text-xs font-semibold text-soot flex items-center justify-between">
                     <span>{t('auth.partnerInfo')}</span>
                     <Badge variant="gold">PARTNER_ADMIN</Badge>
                   </div>
@@ -1002,7 +1004,7 @@ export function SignUpScreen() {
               {/* Password & Confirm Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.passwordRequired')}</label>
+                  <label className="block text-xs font-semibold text-soot mb-1">{t('auth.passwordRequired')}</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-moss">
                       <Lock size={15} />
@@ -1030,7 +1032,7 @@ export function SignUpScreen() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.confirmPasswordRequired')}</label>
+                  <label className="block text-xs font-semibold text-soot mb-1">{t('auth.confirmPasswordRequired')}</label>
                   <div className="relative">
                     <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-moss">
                       <Lock size={15} />
@@ -1211,7 +1213,7 @@ export function ChooseAccountType() {
 
         <div className="w-full max-w-lg mx-auto my-auto py-6">
           <div className="mb-6">
-            <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-soot mb-2">
               {t('auth.finishSetup')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -1290,7 +1292,7 @@ export function ChooseAccountType() {
           {selected === 'provider' && (
             <div className="bg-accent-soft/50 rounded-2xl border border-eucalyptus/25 p-4 mb-5 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.businessName')}</label>
+                <label className="block text-xs font-semibold text-soot mb-1">{t('auth.businessName')}</label>
                 <input
                   type="text"
                   value={businessName}
@@ -1300,7 +1302,7 @@ export function ChooseAccountType() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.crNumber')}</label>
+                <label className="block text-xs font-semibold text-soot mb-1">{t('auth.crNumber')}</label>
                 <input
                   type="text"
                   value={crNumber}
@@ -1320,7 +1322,7 @@ export function ChooseAccountType() {
           {selected === 'organization' && (
             <div className="bg-accent-soft/50 rounded-2xl border border-eucalyptus/25 p-4 mb-5 space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.orgName')}</label>
+                <label className="block text-xs font-semibold text-soot mb-1">{t('auth.orgName')}</label>
                 <input
                   type="text"
                   value={orgName}
@@ -1331,7 +1333,7 @@ export function ChooseAccountType() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.teamSize')}</label>
+                  <label className="block text-xs font-semibold text-soot mb-1">{t('auth.teamSize')}</label>
                   <input
                     type="number"
                     min="1"
@@ -1342,7 +1344,7 @@ export function ChooseAccountType() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-soot mb-1 uppercase tracking-wider">{t('auth.industry')}</label>
+                  <label className="block text-xs font-semibold text-soot mb-1">{t('auth.industry')}</label>
                   <input
                     type="text"
                     value={industry}
@@ -1431,7 +1433,7 @@ export function ForgotPasswordScreen() {
               <ShieldCheck size={14} className="text-emerald-800 shrink-0" />
               <span>{t('auth.passwordRecovery')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-soot mb-2">
               {t('auth.forgotYourPassword')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -1447,7 +1449,7 @@ export function ForgotPasswordScreen() {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1.5">
                 {t('auth.emailAddress')}
               </label>
               <div className="relative">
@@ -1698,7 +1700,7 @@ export function OtpVerificationScreen() {
                 <Sparkles size={13} className="text-amber-600 shrink-0" />
                 <span>{t('auth.partnerPending')}</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-normal font-serif-display text-soot tracking-tight mb-2">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-soot mb-2">
                 {t('auth.emailVerifiedTitle')}
               </h1>
               <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -1707,7 +1709,7 @@ export function OtpVerificationScreen() {
             </div>
 
             {/* Steps Tracker Card */}
-            <div className="bg-plaster-surface rounded-2xl p-5 border border-soot/10 shadow-xs mb-6 space-y-4">
+            <div className="bg-white rounded-[1.25rem] p-5 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] mb-6 space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-7 h-7 rounded-full bg-emerald-500/15 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
                   <CheckCircle2 size={16} />
@@ -1800,7 +1802,7 @@ export function OtpVerificationScreen() {
               <ShieldCheck size={14} className="text-emerald-800 shrink-0" />
               <span>{isForgotPassword ? translateMessage('Password Recovery Verification') : translateMessage('Two-Factor Security Verification')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-soot mb-2">
               {t('auth.enterCode')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -1829,7 +1831,7 @@ export function OtpVerificationScreen() {
 
             {/* 6 Digit Input Boxes */}
             <div>
-              <label className="block text-xs font-semibold text-soot mb-2.5 uppercase tracking-wider text-center">
+              <label className="block text-xs font-semibold text-soot mb-2.5 text-center">
                 {translateMessage('6-Digit Security Code')}
               </label>
               {/* Codes are read left to right in both languages */}
@@ -1987,7 +1989,7 @@ export function ResetPasswordScreen() {
               <Lock size={14} className="text-emerald-800 shrink-0" />
               <span>{t('auth.identityVerified')}</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-normal font-serif-display text-soot tracking-tight mb-2">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-soot mb-2">
               {t('auth.setNewPassword')}
             </h1>
             <p className="text-moss text-xs sm:text-sm leading-relaxed">
@@ -2003,7 +2005,7 @@ export function ResetPasswordScreen() {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1.5">
                 {t('auth.newPassword')}
               </label>
               <div className="relative">
@@ -2035,7 +2037,7 @@ export function ResetPasswordScreen() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-soot mb-1.5 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-soot mb-1.5">
                 {t('auth.confirmNewPassword')}
               </label>
               <div className="relative">

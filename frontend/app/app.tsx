@@ -9,7 +9,6 @@ import Footer from '@/components/layout/Footer';
 import { ChromeContext } from '@/components/layout/Chrome';
 import PortalShell from '@/components/layout/PortalShell';
 import CartDrawer from './CartDrawer';
-import { DashboardPage, DashboardHeader } from '@/components/ui/Dashboard';
 
 // Guest screens
 import Landing from './Landing';
@@ -113,19 +112,8 @@ function EmployeePassesRedirect() {
   return null;
 }
 
-/** Gives admin tools that are also embedded in other screens a page frame and header when opened on their own. */
-function PortalPage({ eyebrow, title, children }: { eyebrow?: string; title?: string; children: React.ReactNode }) {
-  return (
-    <DashboardPage>
-      {title && <DashboardHeader eyebrow={eyebrow} title={title} />}
-      {children}
-    </DashboardPage>
-  );
-}
-
 function Router() {
   const { nav, currentUser, logout } = useApp();
-  const { t } = useI18n();
   const publicScreens = ['landing', 'browse', 'space-details', 'pricing', 'contact', 'legal', 'privacy-policy', 'terms-of-service', 'login', 'signup', 'choose-type', 'forgot-password', 'otp-verify', 'reset-password', 'account-suspended'];
   const dashboard = currentUser?.role === 'admin' ? 'admin-dashboard' : currentUser?.role === 'organization' ? 'org-dashboard' : currentUser?.role === 'provider' ? 'provider-dashboard' : 'ind-dashboard';
   const screen = !currentUser && !publicScreens.includes(nav.screen) ? 'login'
@@ -184,11 +172,11 @@ function Router() {
         {screen === 'admin-spaces' && <SpacesAdmin />}
         {screen === 'admin-users' && <UsersAdmin />}
         {screen === 'admin-bookings' && <BookingsAdmin />}
-        {screen === 'admin-hourly-bookings' && <PortalPage eyebrow={t('shell.groups.marketplace')} title={t('shell.items.hourlyBookings')}><HourlyBookingsAdmin /></PortalPage>}
-        {screen === 'admin-plans' && <PortalPage><MembershipPlansAdmin /></PortalPage>}
-        {screen === 'admin-subscriptions' && <PortalPage><SubscriptionsAdmin /></PortalPage>}
-        {screen === 'admin-payments' && <PortalPage eyebrow={t('shell.groups.revenue')} title={t('shell.items.payments')}><PaymentsAdmin /></PortalPage>}
-        {screen === 'admin-payouts' && <PortalPage eyebrow={t('shell.groups.revenue')} title={t('shell.items.payouts')}><PayoutsAdmin /></PortalPage>}
+        {screen === 'admin-hourly-bookings' && <HourlyBookingsAdmin />}
+        {screen === 'admin-plans' && <MembershipPlansAdmin />}
+        {screen === 'admin-subscriptions' && <SubscriptionsAdmin />}
+        {screen === 'admin-payments' && <PaymentsAdmin />}
+        {screen === 'admin-payouts' && <PayoutsAdmin />}
         {screen === 'admin-loyalty-proposals' && <LoyaltyProposalsAdmin />}
         {screen === 'admin-support' && <SupportAdmin />}
         {screen === 'admin-reports' && <Reports />}

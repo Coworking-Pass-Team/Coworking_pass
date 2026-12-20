@@ -28,6 +28,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero } from '@/components/ui/PortalKit';
 import { CR_NUMBER_ERROR, Employee, isValidSaudiCrNumber, normalizeCrNumber } from '@/types';
 import Modal from '@/components/ui/Modal';
 import UserAvatar from '@/components/ui/UserAvatar';
@@ -212,30 +213,26 @@ export default function OrgProfile() {
   };
 
   return (
-    <div className="portal-page max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="portal-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Top Header Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {translateMessage(activeTab === 'profile' ? 'Organization Profile' : 'Organization Settings')}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1 font-normal">
-            {t('org.op.manageYourCompanyIdentityCorporate')}
-          </p>
-        </div>
-
+      <PortalHero
+        icon={Building2}
+        eyebrow={t('shell.groups.account')}
+        title={<>{translateMessage(activeTab === 'profile' ? 'Organization Profile' : 'Organization Settings')}</>}
+        subtitle={t('org.op.manageYourCompanyIdentityCorporate')}
+      >
         {/* Tab Toggle */}
-        <div className="inline-flex items-center gap-2 bg-white rounded-full p-1.5 border border-soot/8 shadow-xs self-start sm:self-auto">
+        <div className="mt-6 inline-flex flex-wrap items-center gap-1.5 rounded-2xl bg-white/[0.07] border border-white/10 p-1.5" role="tablist">
           <button
             type="button"
             onClick={() => {
               setActiveTab('profile');
               navigate('org-profile');
             }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'profile'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Building2 size={15} />
@@ -247,24 +244,24 @@ export default function OrgProfile() {
               setActiveTab('settings');
               navigate('org-settings');
             }}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+            className={`flex shrink-0 items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
               activeTab === 'settings'
-                ? 'bg-[#E4F4F2] text-soot shadow-xs border border-soot/5'
-                : 'text-moss hover:text-soot'
+                ? 'bg-white text-soot shadow-ambient'
+                : 'text-white/75 hover:text-white hover:bg-white/10'
             }`}
           >
             <Settings size={15} />
             <span>{t('org.op.settings')}</span>
           </button>
         </div>
-      </div>
+      </PortalHero>
 
       {activeTab === 'profile' ? (
         <div className="space-y-7">
           {/* Card 1: Main Organization Header Card */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm overflow-hidden">
             {/* Top Patterned Decorative Banner */}
-            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r from-[#EAF3F5] via-[#E4F2F0] to-[#DCECEB] border-b border-soot/6 overflow-hidden">
+            <div className="h-32 sm:h-40 w-full relative bg-gradient-to-r rtl:bg-gradient-to-l from-accent-soft via-mist-light to-brand-gold-soft border-b border-soot/[0.06] overflow-hidden">
               <div
                 className="absolute inset-0 opacity-15"
                 style={{
@@ -302,14 +299,13 @@ export default function OrgProfile() {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2
-                    className="text-2xl sm:text-3xl font-normal text-soot tracking-tight"
-                    style={{ fontFamily: 'var(--font-display)' }}
+                    className="text-2xl sm:text-3xl font-semibold text-soot"
                   >
                     {currentUser.orgName || translateMessage('Organization')}
                   </h2>
 
                   {/* Account Role Badge */}
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#E4F4F2] text-soot border border-soot/6">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-accent-soft text-soot border border-soot/6">
                     {t('org.op.organizationAccount')}
                   </span>
 
@@ -361,7 +357,7 @@ export default function OrgProfile() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {t('org.op.organizationInformation')}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('org.op.officialCorporateEntityCredentialsAnd')}</p>
@@ -369,7 +365,7 @@ export default function OrgProfile() {
               <button
                 type="button"
                 onClick={handleOpenEdit}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Edit3 size={15} />
                 <span>{t('org.op.editProfile')}</span>
@@ -397,7 +393,7 @@ export default function OrgProfile() {
                 </div>
                 <div className="text-sm sm:text-base font-normal text-soot flex items-center justify-between">
                   <span>{currentUser.name}</span>
-                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#E4F4F2] text-soot">
+                  <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-accent-soft text-soot">
                     {t('org.op.hrAdmin')}
                   </span>
                 </div>
@@ -481,7 +477,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Company Overview */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <FileText size={13} className="text-moss/80" />
                   {t('org.op.companyDescriptionOverview')}
@@ -492,7 +488,7 @@ export default function OrgProfile() {
               </div>
 
               {/* Account Member Since */}
-              <div className="bg-[#F6F8FA] rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
+              <div className="bg-plaster rounded-2xl p-4 border border-soot/6 sm:col-span-2 transition-all hover:border-soot/12">
                 <div className="text-[11px] font-medium text-moss mb-1 flex items-center gap-1.5">
                   <Calendar size={13} className="text-moss/80" />
                   {t('org.op.corporateAccountMemberSince')}
@@ -508,7 +504,7 @@ export default function OrgProfile() {
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-center justify-between mb-6 pb-4 border-b border-soot/8 gap-4 flex-wrap">
               <div>
-                <h3 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-xl font-semibold text-soot">
                   {translateMessage(`Team Members Roster (${employees.length})`)}
                 </h3>
                 <p className="text-moss text-xs mt-0.5 font-normal">{t('org.op.colleaguesAndTeamMembersAuthorized')}</p>
@@ -516,7 +512,7 @@ export default function OrgProfile() {
               <button
                 type="button"
                 onClick={() => setAddEmpModal(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
               >
                 <Plus size={15} />
                 <span>{t('org.op.addTeamMember')}</span>
@@ -532,7 +528,7 @@ export default function OrgProfile() {
                 {employees.map(emp => (
                   <div
                     key={emp.id}
-                    className="flex items-center justify-between p-4 rounded-2xl bg-[#F6F8FA] border border-soot/6 hover:border-soot/12 transition-all"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-plaster border border-soot/6 hover:border-soot/12 transition-all"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className="w-10 h-10 rounded-2xl bg-white border border-soot/8 flex items-center justify-center font-bold text-xs text-soot shadow-2xs shrink-0">
@@ -562,7 +558,7 @@ export default function OrgProfile() {
         <div className="space-y-6">
           {/* Notification Preferences */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('org.op.corporateNotificationPreferences')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('org.op.configureAlertsForTeamReservations')}</p>
@@ -604,7 +600,7 @@ export default function OrgProfile() {
 
           {/* Security & Password */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('org.op.corporateSecurityPassword')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('org.op.updateTheAdministrativePasswordFor')}</p>
@@ -682,7 +678,7 @@ export default function OrgProfile() {
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer active:scale-98"
                 >
                   <Lock size={14} />
                   <span>{t('org.op.updatePassword')}</span>
@@ -693,7 +689,7 @@ export default function OrgProfile() {
 
           {/* Corporate Workspace Access & Billing Policies */}
           <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-7 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-            <h3 className="text-xl font-normal text-soot mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-soot mb-1">
               {t('org.op.corporateWorkspacePolicies')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">{t('org.op.managePermissionsForTeamReservations')}</p>
@@ -743,7 +739,7 @@ export default function OrgProfile() {
 
           {/* Danger Zone */}
           <div className="bg-white rounded-3xl border border-red-200 p-6 sm:p-8 shadow-sm">
-            <h3 className="text-xl font-normal text-red-600 mb-1" style={{ fontFamily: 'var(--font-display)' }}>
+            <h3 className="text-xl font-semibold text-red-600 mb-1">
               {t('org.op.dangerZone')}
             </h3>
             <p className="text-moss text-xs mb-6 font-normal">
@@ -770,7 +766,7 @@ export default function OrgProfile() {
       >
         <form onSubmit={handleSaveProfile} className="space-y-6">
           {/* Avatar Section */}
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-5 rounded-2xl bg-plaster border border-soot/8">
             <div className="relative shrink-0">
               <UserAvatar
                 src={editAvatar}
@@ -801,7 +797,7 @@ export default function OrgProfile() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="h-10 px-5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                  className="h-10 px-5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <Upload size={14} className="shrink-0" />
                   <span>{t('org.op.uploadLogo')}</span>
@@ -987,7 +983,7 @@ export default function OrgProfile() {
             <button
               type="submit"
               disabled={isSaving}
-              className="px-7 py-3 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
+              className="px-7 py-3 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs sm:text-sm font-medium transition-all shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50 active:scale-98"
             >
               {isSaving ? t('org.op.saving') : t('org.op.saveChanges')}
             </button>
@@ -1070,7 +1066,7 @@ export default function OrgProfile() {
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 text-xs font-medium shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('org.op.addMember')}
             </button>

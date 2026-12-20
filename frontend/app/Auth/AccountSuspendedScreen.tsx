@@ -27,13 +27,13 @@ export default function AccountSuspendedScreen() {
 
   return (
     <div className="min-h-screen bg-plaster flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-md w-full bg-white rounded-3xl border border-soot/10 p-8 sm:p-10 shadow-xl text-center space-y-6 animate-in fade-in duration-300">
+      <div className="max-w-md w-full bg-white rounded-[1.75rem] border border-soot/[0.08] p-8 sm:p-10 shadow-float text-center space-y-6 animate-in fade-in duration-300">
         
         {/* Brand Logo */}
         <div className="flex justify-center mb-2">
           <div className="flex items-center gap-2.5">
             <LogoImage className="h-9 w-auto" />
-            <span className="font-semibold text-soot text-lg tracking-tight">Muttaka</span>
+            <span className="font-semibold text-soot text-lg">Muttaka</span>
           </div>
         </div>
 
@@ -44,11 +44,11 @@ export default function AccountSuspendedScreen() {
 
         {/* Status Headings */}
         <div className="space-y-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-800 bg-rose-100/90 px-3 py-1 rounded-full border border-rose-200">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-800 bg-rose-100/90 px-3 py-1 rounded-full border border-rose-200">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
             {t('suspended.badge')}
           </span>
-          <h2 className="text-2xl font-serif-display font-normal text-soot mt-2">
+          <h2 className="text-2xl font-semibold text-soot mt-2">
             {t('suspended.restricted')}
           </h2>
           <p className="text-xs sm:text-sm text-moss leading-relaxed">
@@ -60,7 +60,7 @@ export default function AccountSuspendedScreen() {
         </div>
 
         {/* Contact Support Direct Box */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-plaster-dark/40 border border-soot/8 text-start space-y-3">
+        <div className="p-4 sm:p-5 rounded-2xl bg-plaster border border-soot/[0.06] text-start space-y-3">
           <div className="text-xs font-semibold text-soot flex items-center gap-2">
             <Headphones size={15} className="text-moss" />
             <span>{t('suspended.supportAssistance')}</span>
@@ -91,7 +91,7 @@ export default function AccountSuspendedScreen() {
         <div className="space-y-2.5 pt-1">
           <a
             href="mailto:support@muttakasa.com?subject=Account%20Suspension%20Review"
-            className="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-soot text-plaster hover:bg-moss active:scale-[0.99] transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-xl font-semibold text-sm bg-soot text-plaster hover:bg-soot-light active:scale-[0.99] transition-all duration-200 shadow-ambient flex items-center justify-center gap-2 cursor-pointer"
           >
             <Mail size={16} />
             <span>{t('suspended.contactTeam')}</span>

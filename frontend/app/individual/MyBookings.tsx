@@ -14,7 +14,6 @@ import {
   CalendarDays,
   Clock,
   Ban,
-  DollarSign,
   Eye,
   CreditCard,
   Building2,
@@ -24,6 +23,8 @@ import {
   CalendarClock,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero } from '@/components/ui/PortalKit';
+import PriceTag from '@/components/ui/PriceTag';
 import { useSpaceText } from '@/i18n/space-text';
 import { Booking, BookingStatus, getHourlyPriceForDuration, getBookingPrice, isCancellationRefundEligible, calculateDailyDurationDays } from '@/types';
 import Modal from '@/components/ui/Modal';
@@ -179,51 +180,50 @@ function MyBookingsContent() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('myBookings.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('myBookings.title')}
-          </h1>
-          <p className="text-moss text-sm mt-1">{t('myBookings.subtitle')}</p>
-        </div>
-
-        {/* Category Switcher */}
-        <div className="inline-flex p-1 rounded-2xl bg-white border border-soot/12 shadow-2xs">
-          <button
-            type="button"
-            onClick={() => setBookingCategory('direct')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              bookingCategory === 'direct'
-                ? 'bg-soot text-plaster shadow-xs'
-                : 'text-moss hover:text-soot'
-            }`}
-          >
-            <CalendarDays size={15} />
-            <span>{t('myBookings.passDirect')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setBookingCategory('hourly')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              bookingCategory === 'hourly'
-                ? 'bg-soot text-plaster shadow-xs'
-                : 'text-moss hover:text-soot'
-            }`}
-          >
-            <Clock size={15} />
-            <span>{t('myBookings.hourlyBookings')}</span>
-          </button>
-        </div>
-      </div>
+      <PortalHero
+        icon={CalendarDays}
+        eyebrow={t('myBookings.eyebrow')}
+        title={t('myBookings.title')}
+        subtitle={t('myBookings.subtitle')}
+        actions={
+          <div className="inline-flex p-1 rounded-2xl bg-white/[0.08] border border-white/15" role="tablist" aria-label={t('myBookings.title')}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={bookingCategory === 'direct'}
+              onClick={() => setBookingCategory('direct')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                bookingCategory === 'direct' ? 'bg-white text-soot shadow-ambient' : 'text-white/75 hover:text-white'
+              }`}
+            >
+              <CalendarDays size={15} />
+              <span>{t('myBookings.passDirect')}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={bookingCategory === 'hourly'}
+              onClick={() => setBookingCategory('hourly')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                bookingCategory === 'hourly' ? 'bg-white text-soot shadow-ambient' : 'text-white/75 hover:text-white'
+              }`}
+            >
+              <Clock size={15} />
+              <span>{t('myBookings.hourlyBookings')}</span>
+            </button>
+          </div>
+        }
+        stats={bookingCategory === 'direct' ? [
+          { key: 'active', icon: CalendarDays, label: t('dash.activeBookings'), value: activeCount, active: activeTab === 'active', onClick: () => setActiveTab('active') },
+          { key: 'previous', icon: Clock, label: t('myBookings.stat.previous'), value: previousCount, active: activeTab === 'previous', onClick: () => setActiveTab('previous') },
+          { key: 'cancelled', icon: Ban, label: t('myBookings.tab.cancelled'), value: cancelledCount, active: activeTab === 'cancelled', onClick: () => setActiveTab('cancelled') },
+          { key: 'spend', icon: Wallet, label: t('myBookings.stat.totalSpend'), value: <PriceTag amount={totalSpend} />, accent: 'gold' },
+        ] : undefined}
+      />
 
       {bookingCategory === 'hourly' ? (
         <div className="space-y-6">
-          <div className="bg-white rounded-3xl p-6 border border-soot/10 shadow-xs flex items-center justify-between">
+          <div className="bg-white rounded-[1.25rem] p-5 sm:p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex items-center justify-between gap-4">
             <div>
               <h3 className="text-xl text-soot font-semibold">{t('myBookings.hourlyPackages')}</h3>
               <p className="text-xs text-moss mt-0.5">{translateMessage('Your hourly meeting room & desk packages booked across Saudi Arabia.')}</p>
@@ -268,7 +268,7 @@ function MyBookingsContent() {
           {loadingHourly && hourlyBookings.length === 0 ? (
             <ListSkeleton rows={3} label={t('myBookings.loadingHourly')} />
           ) : hourlyBookings.length === 0 ? (
-            <div className="text-center py-12 bg-white rounded-[1.25rem] border border-soot/[0.08] text-moss text-xs">
+            <div className="text-center py-14 bg-white rounded-[1.25rem] border border-dashed border-soot/15 text-moss text-sm">
               {t('myBookings.noHourly')}
             </div>
           ) : (
@@ -329,57 +329,8 @@ function MyBookingsContent() {
       ) : (
         <>
 
-      {/* Admin-Matching Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: t('dash.activeBookings'),
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: CalendarDays,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: t('myBookings.stat.previous'),
-            count: previousCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Clock,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: t('myBookings.tab.cancelled'),
-            count: cancelledCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: Ban,
-            iconBg: 'bg-red-500/15 text-red-700 border-red-500/30',
-          },
-          {
-            label: t('myBookings.stat.totalSpend'),
-            count: `${t('common.sar')} ${totalSpend.toLocaleString()}`,
-            badge: 'bg-blue-500/15 text-blue-800 border border-blue-500/30',
-            icon: DollarSign,
-            iconBg: 'bg-blue-500/15 text-blue-800 border-blue-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* Admin-Matching Search & Tab Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs items-center justify-between">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] items-center justify-between">
         <div className="relative flex-1 w-full">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -387,12 +338,12 @@ function MyBookingsContent() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('myBookings.searchPlaceholder')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-soot/12 bg-plaster-dark/30 text-soot text-sm placeholder:text-moss/70 outline-none focus:border-eucalyptus focus:bg-plaster-surface transition-all"
+            className="w-full h-11 ps-10 pe-4 rounded-xl border border-soot/[0.1] bg-plaster text-soot text-sm placeholder:text-moss/60 outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
           />
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex items-center gap-1 bg-plaster-dark/30 p-1 rounded-xl border border-soot/10 shrink-0 w-full sm:w-auto overflow-x-auto">
+        <div className="flex items-center gap-1 bg-plaster p-1 rounded-full border border-soot/[0.08] shrink-0 w-full sm:w-auto overflow-x-auto">
           {[
             { id: 'active', label: t('myBookings.tab.active'), count: activeCount },
             { id: 'previous', label: t('myBookings.tab.previous'), count: previousCount },
@@ -401,9 +352,9 @@ function MyBookingsContent() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as BookingStatus)}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-soot text-plaster shadow-2xs'
+                  ? 'bg-soot text-white shadow-ambient'
                   : 'text-moss hover:text-soot hover:bg-soot/5'
               }`}
             >
@@ -429,8 +380,8 @@ function MyBookingsContent() {
       />
 
       {/* Admin-Matching 12-Column Table Layout */}
-      <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-2xs relative z-10">
-        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-10">
+        <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-3.5 border-b border-soot/[0.08] text-xs font-semibold text-moss bg-plaster items-center">
           <div className="col-span-5 flex items-center gap-3">
             <input
               type="checkbox"
@@ -459,7 +410,7 @@ function MyBookingsContent() {
               <div
                 key={b.id}
                 onClick={() => setSelectedBooking(b)}
-                className="px-6 py-4 hover:bg-plaster-dark/30 transition-colors flex flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:items-center cursor-pointer group"
+                className="px-6 py-4 hover:bg-accent-soft/40 transition-colors flex flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:items-center cursor-pointer group"
               >
                 {/* Workspace Name & Image */}
                 <div className="col-span-5 flex items-center gap-3.5 min-w-0">

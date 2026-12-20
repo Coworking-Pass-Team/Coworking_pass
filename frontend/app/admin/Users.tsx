@@ -28,6 +28,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
 import { User, UserRole } from '@/types';
 import { createCompanyApi } from '@/services/api';
 import Badge from '@/components/ui/Badge';
@@ -298,33 +299,32 @@ export default function UsersAdmin() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('admin.users.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('footer.manageUsers')}
-          </h1>
-        </div>
-
-        <button
-          type="button"
-          onClick={openAddModal}
-          className="btn-primary"
-        >
-          <Plus size={17} className="text-[#FFFFFF]/80" />
-          <span>{t('admin.users.addUser')}</span>
-        </button>
-      </div>
+      <PortalHero
+        icon={UsersIcon}
+        eyebrow={t('admin.users.eyebrow')}
+        title={t('footer.manageUsers')}
+        subtitle={t('portal.users.subtitle')}
+        actions={
+          <button type="button" onClick={openAddModal} className={heroPrimaryBtn}>
+            <Plus size={17} />
+            <span>{t('admin.users.addUser')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'all', icon: UsersIcon, label: t('admin.users.totalUsers'), value: nonAdmins.length, active: !filterRole && !filterStatus, onClick: () => { setFilterRole(''); setFilterStatus(''); } },
+          { key: 'pending', icon: ShieldAlert, label: t('auth.pendingApproval'), value: pendingPartnersCount, accent: pendingPartnersCount > 0 ? 'alert' : undefined, active: filterRole === 'pending', onClick: () => { setFilterRole(filterRole === 'pending' ? '' : 'pending'); setFilterStatus(''); } },
+          { key: 'active', icon: UserCheck, label: t('admin.users.activeMembers'), value: activeCount, hint: `${Math.round((activeCount / (nonAdmins.length || 1)) * 100)}%`, active: filterStatus === 'active', onClick: () => { setFilterStatus(filterStatus === 'active' ? '' : 'active'); setFilterRole(''); } },
+          { key: 'blocked', icon: UserX, label: t('admin.users.blockedAccounts'), value: blockedCount, active: filterStatus === 'blocked', onClick: () => { setFilterStatus(filterStatus === 'blocked' ? '' : 'blocked'); setFilterRole(''); } },
+          { key: 'orgs', icon: Building2, label: translateMessage('Organizations (B2B)'), value: orgCount, active: filterRole === 'organization', onClick: () => { setFilterRole(filterRole === 'organization' ? '' : 'organization'); setFilterStatus(''); } },
+        ]}
+      />
 
       {/* Dedicated Pending Space Partner Applications Alert & Action Section */}
       {pendingPartnersCount > 0 && (
-        <div className="bg-amber-500/10 border-2 border-amber-500/35 rounded-3xl p-6 shadow-xs space-y-4">
+        <div className="bg-brand-gold-soft border border-brand-gold/35 rounded-[1.25rem] p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-900 flex items-center justify-center shrink-0 border border-amber-500/30">
+              <div className="w-11 h-11 rounded-2xl bg-brand-gold text-soot flex items-center justify-center shrink-0">
                 <ShieldAlert size={22} />
               </div>
               <div>
@@ -332,7 +332,7 @@ export default function UsersAdmin() {
                   <h2 className="text-base font-bold text-soot">
                     {t('admin.users.pendingApps')}
                   </h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-2xs">
+                  <span className="px-2.5 py-0.5 rounded-full bg-soot text-white text-xs font-semibold">
                     {t('admin.users.actionRequired', { count: pendingPartnersCount })}
                   </span>
                 </div>
@@ -347,7 +347,7 @@ export default function UsersAdmin() {
             {pendingPartners.map((partner) => (
               <div
                 key={partner.id}
-                className="bg-white rounded-2xl p-5 border border-amber-500/25 shadow-xs flex flex-col justify-between space-y-3"
+                className="bg-white rounded-2xl p-5 border border-brand-gold/25 shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex flex-col justify-between space-y-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -378,7 +378,7 @@ export default function UsersAdmin() {
                     onClick={async () => {
                       await approvePartner(partner.id);
                     }}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-accent hover:bg-eucalyptus-dark text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Check size={15} />
                     <span>{t('admin.users.approvePartner')}</span>
@@ -403,84 +403,8 @@ export default function UsersAdmin() {
         </div>
       )}
 
-      {/* Premium Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {[
-          {
-            label: t('admin.users.totalUsers'),
-            count: nonAdmins.length,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: UsersIcon,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-            active: !filterRole && !filterStatus,
-            onClick: () => { setFilterRole(''); setFilterStatus(''); },
-          },
-          {
-            label: t('auth.pendingApproval'),
-            count: pendingPartnersCount,
-            badge: pendingPartnersCount > 0
-              ? 'bg-amber-500/20 text-amber-900 border border-amber-500/35 font-bold'
-              : 'bg-soot/10 text-soot border border-soot/15',
-            icon: ShieldAlert,
-            iconBg: pendingPartnersCount > 0
-              ? 'bg-amber-500/20 text-amber-900 border border-amber-500/35'
-              : 'bg-soot/10 text-soot border border-soot/20',
-            active: filterRole === 'pending',
-            onClick: () => { setFilterRole(filterRole === 'pending' ? '' : 'pending'); setFilterStatus(''); },
-          },
-          {
-            label: t('admin.users.activeMembers'),
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: UserCheck,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            active: filterStatus === 'active',
-            onClick: () => { setFilterStatus(filterStatus === 'active' ? '' : 'active'); setFilterRole(''); },
-          },
-          {
-            label: t('admin.users.blockedAccounts'),
-            count: blockedCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: UserX,
-            iconBg: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            active: filterStatus === 'blocked',
-            onClick: () => { setFilterStatus(filterStatus === 'blocked' ? '' : 'blocked'); setFilterRole(''); },
-          },
-          {
-            label: translateMessage('Organizations (B2B)'),
-            count: orgCount,
-            badge: 'bg-eucalyptus/25 text-soot border border-eucalyptus/35',
-            icon: Building2,
-            iconBg: 'bg-eucalyptus/25 text-soot border-eucalyptus/35',
-            active: filterRole === 'organization',
-            onClick: () => { setFilterRole(filterRole === 'organization' ? '' : 'organization'); setFilterStatus(''); },
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            onClick={stat.onClick}
-            className={`bg-plaster-surface rounded-3xl border p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group cursor-pointer ${
-              stat.active ? 'border-soot ring-1 ring-soot bg-plaster-dark/40' : 'border-soot/12'
-            }`}
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
-              </div>
-            </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
-              {Math.round((stat.count / (nonAdmins.length || 1)) * 100)}%
-            </span>
-          </div>
-        ))}
-      </div>
-
       {/* Search & Custom Styled Dropdowns */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input

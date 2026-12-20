@@ -20,6 +20,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PageIntro } from '@/components/ui/Dashboard';
 import { getLoyaltyPointsApi, getPointsTransactionsApi } from '@/services/api';
 
 export default function LoyaltyPage() {
@@ -98,41 +99,35 @@ export default function LoyaltyPage() {
   const myBookings = bookings.filter(b => b.userId === currentUser.id);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-in fade-in duration-200">
-      {/* Theme-Conforming Page Header */}
-      <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-soot/10">
-        <div>
-          <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
-            <span className="text-xs font-bold tracking-wider uppercase text-moss block">
-              {t('loyalty.memberRewardsProgram')}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8F0F5] border border-[#132B47]/15 text-soot text-xs font-semibold shadow-2xs">
-              <Sparkles size={13} className="text-moss" />
-              <span>{translateMessage(tier.name)}</span>
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display">
-            {t('loyalty.loyaltyRewardsHub')}
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1">
-            {t('loyalty.earnPointsOnEveryPass')}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => navigate('browse')}
-          className="btn-primary flex items-center gap-2 shadow-xs cursor-pointer"
-        >
-          <Building2 size={16} />
-          <span>{t('loyalty.bookWorkspacesToEarnPoints')}</span>
-        </button>
-      </div>
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7 animate-in fade-in duration-200">
+      {/* Page Header */}
+      <PageIntro
+        icon={Award}
+        eyebrow={t('loyalty.memberRewardsProgram')}
+        badge={
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold-soft border border-brand-gold/30 text-brand-gold-dark text-xs font-semibold">
+            <Sparkles size={13} aria-hidden="true" />
+            <span>{translateMessage(tier.name)}</span>
+          </span>
+        }
+        title={t('loyalty.loyaltyRewardsHub')}
+        subtitle={t('loyalty.earnPointsOnEveryPass')}
+        actions={
+          <button
+            type="button"
+            onClick={() => navigate('browse')}
+            className="btn-primary flex items-center gap-2 cursor-pointer"
+          >
+            <Building2 size={16} />
+            <span>{t('loyalty.bookWorkspacesToEarnPoints')}</span>
+          </button>
+        }
+      />
 
       {/* Main Points Overview & Tier Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Points Balance Card (Theme Dark Gradient) */}
-        <div className="bg-gradient-to-br from-soot via-soot/95 to-moss text-plaster rounded-3xl p-6 sm:p-8 shadow-md border border-soot/20 relative overflow-hidden flex flex-col justify-between">
+        <div className="ui-hero-gradient text-plaster rounded-[1.75rem] p-6 sm:p-8 shadow-float relative overflow-hidden flex flex-col justify-between">
           <div className="space-y-4 relative z-10">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-eucalyptus/30 text-plaster text-xs font-semibold border border-eucalyptus/40 shadow-2xs">
@@ -143,7 +138,7 @@ export default function LoyaltyPage() {
             </div>
 
             <div>
-              <div className="text-4xl sm:text-5xl font-normal font-serif-display text-plaster">
+              <div className="text-4xl sm:text-5xl font-semibold text-plaster">
                 {points.toLocaleString()} <span className="text-lg font-sans text-plaster/70 font-normal">{t('loyalty.pts')}</span>
               </div>
               <div className="text-xs text-eucalyptus font-semibold mt-1">
@@ -171,12 +166,12 @@ export default function LoyaltyPage() {
         </div>
 
         {/* Tier Status & Progress */}
-        <div className="lg:col-span-2 bg-plaster-surface rounded-3xl border border-soot/12 p-6 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-2 bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 shadow-[0_1px_2px_rgba(19,43,71,0.04)] flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-moss block mb-1">{t('loyalty.currentMembershipTier')}</span>
-                <h3 className="text-2xl font-semibold text-soot font-serif-display">{translateMessage(tier.name)}</h3>
+                <span className="text-xs font-bold text-moss block mb-1">{t('loyalty.currentMembershipTier')}</span>
+                <h3 className="text-2xl font-semibold text-soot">{translateMessage(tier.name)}</h3>
               </div>
               <div className="text-end">
                 <span className="text-xs font-medium text-moss block">{t('loyalty.nextTierTarget')}</span>
@@ -201,7 +196,7 @@ export default function LoyaltyPage() {
 
           {/* Current Tier Perks */}
           <div className="space-y-3 pt-4 border-t border-soot/10">
-            <span className="text-xs font-bold uppercase tracking-wider text-moss block">{t('loyalty.activeTierBenefits')}</span>
+            <span className="text-xs font-bold text-moss block">{t('loyalty.activeTierBenefits')}</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {tier.perks.map((perk, idx) => (
                 <div
@@ -220,36 +215,36 @@ export default function LoyaltyPage() {
       {/* How it Works Grid */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-normal font-serif-display text-soot">{t('loyalty.howTheRewardsProgramWorks')}</h2>
+          <h2 className="text-xl font-semibold text-soot">{t('loyalty.howTheRewardsProgramWorks')}</h2>
           <p className="text-xs text-moss mt-0.5">{t('loyalty.simpleRulesForEarningAnd')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-xs space-y-3">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
             <div className="w-11 h-11 rounded-2xl bg-soot text-plaster border border-soot/20 flex items-center justify-center shadow-2xs">
               <TrendingUp size={20} />
             </div>
-            <h3 className="text-base font-semibold text-soot font-serif-display">{t('loyalty.step1')}</h3>
+            <h3 className="text-base font-semibold text-soot">{t('loyalty.step1')}</h3>
             <p className="text-xs text-moss leading-relaxed">
               {t('loyalty.earnBody1')} <strong>{t('loyalty.earnPoints')}</strong> {t('loyalty.earnBody2')} <strong>{t('loyalty.earnSar')}</strong> {t('loyalty.earnBody3')}
             </p>
           </div>
 
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-xs space-y-3">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
             <div className="w-11 h-11 rounded-2xl bg-eucalyptus/25 text-soot border border-eucalyptus/30 flex items-center justify-center shadow-2xs">
               <Zap size={20} className="text-moss" />
             </div>
-            <h3 className="text-base font-semibold text-soot font-serif-display">{t('loyalty.step2')}</h3>
+            <h3 className="text-base font-semibold text-soot">{t('loyalty.step2')}</h3>
             <p className="text-xs text-moss leading-relaxed">
               {t('loyalty.bonusBody1')} <strong>{t('loyalty.bonusStrong')}</strong> {t('loyalty.bonusBody2')}
             </p>
           </div>
 
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-6 shadow-xs space-y-3">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
             <div className="w-11 h-11 rounded-2xl bg-soot/10 text-soot border border-soot/15 flex items-center justify-center shadow-2xs">
               <Gift size={20} className="text-moss" />
             </div>
-            <h3 className="text-base font-semibold text-soot font-serif-display">{t('loyalty.step3')}</h3>
+            <h3 className="text-base font-semibold text-soot">{t('loyalty.step3')}</h3>
             <p className="text-xs text-moss leading-relaxed">
               {t('loyalty.redeemBody1')} <strong>{t('loyalty.redeemStrong')}</strong> {t('loyalty.redeemBody2')}
             </p>
@@ -262,7 +257,7 @@ export default function LoyaltyPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-normal font-serif-display text-soot">{t('loyalty.bonusMultiplierPartnerSpaces')}</h2>
+              <h2 className="text-xl font-semibold text-soot">{t('loyalty.bonusMultiplierPartnerSpaces')}</h2>
               <p className="text-xs text-moss mt-0.5">{t('loyalty.bookTheseLocationsToEarn')}</p>
             </div>
 
@@ -281,7 +276,7 @@ export default function LoyaltyPage() {
               <div
                 key={space.id}
                 onClick={() => navigate('space-details', { spaceId: space.id })}
-                className="bg-plaster-surface rounded-3xl border border-soot/12 overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+                className="bg-white rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-[0_1px_2px_rgba(19,43,71,0.04)] hover:shadow-ambient transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-44 overflow-hidden">
@@ -332,13 +327,13 @@ export default function LoyaltyPage() {
       {/* Points History & Activity Log (Admin Table Style) */}
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-normal font-serif-display text-soot">{t('loyalty.pointsEarningActivityHistory')}</h2>
+          <h2 className="text-xl font-semibold text-soot">{t('loyalty.pointsEarningActivityHistory')}</h2>
           <p className="text-xs text-moss mt-0.5">{t('loyalty.recentRewardsEarnedAndRedeemed')}</p>
         </div>
 
         {dbTransactions.length > 0 ? (
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 overflow-hidden shadow-xs">
-            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
+            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
               <div className="col-span-5">{t('loyalty.activityDescription')}</div>
               <div className="col-span-3">{t('loyalty.type')}</div>
               <div className="col-span-2">{t('loyalty.date')}</div>
@@ -371,16 +366,16 @@ export default function LoyaltyPage() {
             </div>
           </div>
         ) : myBookings.length === 0 ? (
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-8 text-center shadow-xs">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-8 text-center shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <Sparkles size={28} className="text-moss mx-auto mb-2" />
-            <h4 className="text-sm font-semibold text-soot mb-1 font-serif-display">{t('loyalty.noPointsActivityYet')}</h4>
+            <h4 className="text-sm font-semibold text-soot mb-1">{t('loyalty.noPointsActivityYet')}</h4>
             <p className="text-xs text-moss max-w-sm mx-auto">
               {t('loyalty.yourPointsHistoryWillAppear')}
             </p>
           </div>
         ) : (
-          <div className="bg-plaster-surface rounded-3xl border border-soot/12 overflow-hidden shadow-xs">
-            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 border-b border-soot/10 text-xs font-semibold uppercase tracking-wider text-moss bg-plaster-dark/40 items-center">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] overflow-hidden shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
+            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 border-b border-soot/10 text-xs font-semibold text-moss bg-plaster-dark/40 items-center">
               <div className="col-span-5">{t('loyalty.reservationActivity')}</div>
               <div className="col-span-3">{t('loyalty.bookingDate')}</div>
               <div className="col-span-2">{t('loyalty.passAmount')}</div>

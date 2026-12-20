@@ -21,14 +21,14 @@ export default function CompanyMembershipCard({ compact = false }: { compact?: b
   const teamSize = Array.isArray(company?.employees) ? company.employees.length : null;
 
   return (
-    <div className={`rounded-3xl border border-eucalyptus/40 bg-[#EAF3F5]/60 ${compact ? 'p-4' : 'p-5 sm:p-6'} shadow-2xs`}>
+    <div className={`rounded-3xl border border-eucalyptus/40 bg-mist-light/60 ${compact ? 'p-4' : 'p-5 sm:p-6'} shadow-2xs`}>
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="flex items-start gap-3 min-w-0">
           <div className="w-11 h-11 rounded-2xl bg-soot text-plaster flex items-center justify-center shrink-0">
             <Building2 size={20} />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-moss">{t('companyMember.title')}</div>
+            <div className="text-[11px] font-semibold text-moss">{t('companyMember.title')}</div>
             <div className="text-lg font-semibold text-soot truncate">{companyName}</div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-moss">
               {hrAdmin?.name && (

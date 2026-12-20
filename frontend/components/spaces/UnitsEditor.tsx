@@ -52,13 +52,13 @@ export default function UnitsEditor({ units, defaultSubType, onChange }: UnitsEd
     onChange(units.map((u, i) => (i === index ? { ...u, ...patch } : u)));
 
   const input = 'w-full px-3 py-2 rounded-xl border border-soot/12 bg-white text-soot text-sm outline-none focus:border-eucalyptus';
-  const label = 'block text-[10px] font-semibold uppercase tracking-wider text-moss mb-1';
+  const label = 'block text-[11px] font-semibold  text-moss mb-1';
 
   return (
     <div className="space-y-3 rounded-2xl border border-soot/12 bg-plaster-dark/20 p-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-moss block">{t('units.title')}</span>
+          <span className="text-[11px] font-bold text-moss block">{t('units.title')}</span>
           <span className="text-[11px] text-moss">{t('units.helpRooms')}</span>
         </div>
         <button

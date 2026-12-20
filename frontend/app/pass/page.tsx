@@ -77,8 +77,8 @@ function PassVerificationContent() {
   }, [spaceId, userId]);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4 sm:p-6 text-soot">
-      <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-soot/10 space-y-6 text-center animate-in zoom-in-95 duration-200">
+    <div className="min-h-screen bg-plaster flex items-center justify-center p-4 sm:p-6 text-soot">
+      <div className="w-full max-w-md bg-white rounded-[1.75rem] p-6 sm:p-8 shadow-float border border-soot/[0.08] space-y-6 text-center animate-in zoom-in-95 duration-200">
         
         {/* Verification Status Badge */}
         {status === 'verifying' ? (
@@ -86,7 +86,7 @@ function PassVerificationContent() {
             <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600 animate-pulse">
               <Loader2 size={32} className="animate-spin" />
             </div>
-            <h1 className="text-xl font-bold font-serif-display text-soot">{t('passScan.verifying')}</h1>
+            <h1 className="text-xl font-bold text-soot">{t('passScan.verifying')}</h1>
             <p className="text-xs text-moss">{t('passScan.connecting')}</p>
           </div>
         ) : (
@@ -98,14 +98,14 @@ function PassVerificationContent() {
               <span className="inline-block px-3 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
                 {t('passScan.authorized')}
               </span>
-              <h1 className="text-2xl font-bold font-serif-display text-soot">{t('passScan.accessGranted')}</h1>
+              <h1 className="text-2xl font-bold text-soot">{t('passScan.accessGranted')}</h1>
               <p className="text-xs text-moss mt-0.5">{t('passScan.registered')}</p>
             </div>
           </div>
         )}
 
         {/* Pass Details Card */}
-        <div className="bg-[#F8FAFC] rounded-2xl p-4 sm:p-5 text-start border border-soot/8 space-y-3.5 text-xs sm:text-sm">
+        <div className="bg-plaster rounded-2xl p-4 sm:p-5 text-start border border-soot/[0.06] space-y-3.5 text-xs sm:text-sm">
           <div className="flex items-center justify-between pb-3 border-b border-soot/8">
             <span className="text-moss">Workspace</span>
             <span className="font-bold text-soot text-end">{displayName}</span>
@@ -205,7 +205,7 @@ function PassVerificationContent() {
 export default function PassVerificationPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-plaster flex items-center justify-center p-4">
         <Loader2 size={28} className="animate-spin text-moss" />
       </div>
     }>

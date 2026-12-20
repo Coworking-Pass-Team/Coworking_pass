@@ -17,6 +17,9 @@ import {
   Building2,
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import PriceTag from '@/components/ui/PriceTag';
+import { PortalHero, Panel } from '@/components/ui/PortalKit';
+import { TrendAreaChart, SegmentedBar, bucketByMonth } from '@/components/ui/DashboardCharts';
 import { useSpaceText } from '@/i18n/space-text';
 import { useLabels } from '@/i18n/labels';
 import { Booking, BookingStatus, getBookingPrice, calculateDailyDurationDays } from '@/types';
@@ -33,7 +36,7 @@ export default function ProviderSpaceBookings() {
 
 /** All hooks live here, so the session check above can return early without changing the hook order. */
 function ProviderSpaceBookingsContent() {
-  const { t, translateMessage, localizeTime } = useI18n();
+  const { t, translateMessage, localizeTime, lang } = useI18n();
   const sx = useSpaceText();
   const lb = useLabels();
   const { currentUser: sessionUser, spaces, partners, bookings, users, updateBookingStatus, showToast } = useApp();
@@ -120,6 +123,14 @@ function ProviderSpaceBookingsContent() {
     .filter((b) => b.status !== 'cancelled')
     .reduce((sum, b) => sum + getBookingPrice(b, spaces), 0);
 
+  const revenueSeries = bucketByMonth(
+    myBookings.filter((b) => b.status !== 'cancelled'),
+    (b) => (b as { createdAt?: string }).createdAt || b.startDate,
+    (b) => getBookingPrice(b, spaces),
+    6,
+    lang,
+  );
+
   const handleUpdateStatus = (bookingId: string, status: BookingStatus) => {
     updateBookingStatus(bookingId, status);
     if (selectedBooking && selectedBooking.id === bookingId) {
@@ -130,72 +141,43 @@ function ProviderSpaceBookingsContent() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('prov.bk.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('prov.bk.title')}
-          </h1>
-          <p className="text-moss text-sm mt-1">
-            {t('prov.bk.subtitle', { count: myBookings.length })}
-          </p>
-        </div>
-      </div>
+      <PortalHero
+        icon={CalendarDays}
+        eyebrow={t('prov.bk.eyebrow')}
+        title={t('prov.bk.title')}
+        subtitle={t('prov.bk.subtitle', { count: myBookings.length })}
+        stats={[
+          { key: 'revenue', icon: DollarSign, label: t('prov.bk.totalRevenueLbl'), value: <PriceTag amount={totalRevenue} />, accent: 'gold', active: !filterStatus, onClick: () => setFilterStatus('') },
+          { key: 'active', icon: CalendarDays, label: t('prov.bk.activeBookingsLbl'), value: activeCount, active: filterStatus === 'active', onClick: () => setFilterStatus(filterStatus === 'active' ? '' : 'active') },
+          { key: 'previous', icon: Clock, label: t('admin.bk.completedVisits'), value: previousCount, active: filterStatus === 'previous', onClick: () => setFilterStatus(filterStatus === 'previous' ? '' : 'previous') },
+          { key: 'cancelled', icon: Ban, label: t('admin.bk.cancelled'), value: cancelledCount, active: filterStatus === 'cancelled', onClick: () => setFilterStatus(filterStatus === 'cancelled' ? '' : 'cancelled') },
+        ]}
+      />
 
-      {/* Elevated Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: t('prov.bk.totalRevenueLbl'),
-            count: `${t('common.sar')} ${totalRevenue.toLocaleString()}`,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: DollarSign,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: t('prov.bk.activeBookingsLbl'),
-            count: activeCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: CalendarDays,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: t('admin.bk.completedVisits'),
-            count: previousCount,
-            badge: 'bg-[#18456E]/15 text-[#18456E] border border-[#18456E]/30',
-            icon: Clock,
-            iconBg: 'bg-[#18456E]/15 text-[#18456E] border border-[#18456E]/30',
-          },
-          {
-            label: t('admin.bk.cancelled'),
-            count: cancelledCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: Ban,
-            iconBg: 'bg-red-500/15 text-red-700 border border-red-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
-              </div>
-            </div>
-          </div>
-        ))}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <Panel className="lg:col-span-8" icon={DollarSign} title={t('portal.prov.revenueTrend')} subtitle={t('portal.common.last6Months')}>
+          <TrendAreaChart
+            data={revenueSeries}
+            height={180}
+            ariaLabel={t('portal.prov.revenueTrend')}
+            formatValue={v => <PriceTag amount={Math.round(v)} />}
+            emptyLabel={t('portal.common.noData')}
+          />
+        </Panel>
+        <Panel className="lg:col-span-4" icon={CalendarDays} title={t('portal.prov.statusMix')}>
+          <SegmentedBar
+            label={t('portal.prov.statusMix')}
+            segments={[
+              { key: 'active', label: t('admin.bk.active'), value: activeCount, tone: 'teal' },
+              { key: 'previous', label: t('prov.bk.previous'), value: previousCount, tone: 'navy' },
+              { key: 'cancelled', label: t('admin.bk.cancelled'), value: cancelledCount, tone: 'gold' },
+            ]}
+          />
+        </Panel>
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -203,7 +185,7 @@ function ProviderSpaceBookingsContent() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('prov.bk.search')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-soot/12 bg-plaster-dark/30 text-soot text-sm placeholder:text-moss/70 outline-none focus:border-eucalyptus focus:bg-plaster-surface transition-all"
+            className="w-full h-11 ps-10 pe-4 rounded-xl border border-soot/[0.1] bg-plaster text-soot text-sm placeholder:text-moss/60 outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
           />
         </div>
 

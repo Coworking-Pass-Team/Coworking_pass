@@ -85,7 +85,7 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-soot/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200" dir={dir}>
-      <div className="bg-plaster-surface w-full max-w-lg rounded-3xl shadow-2xl border border-soot/12 overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-white w-full max-w-lg rounded-[1.25rem] shadow-2xl border border-soot/[0.08] overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="px-6 py-5 bg-plaster-dark/40 border-b border-soot/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -94,8 +94,8 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-lg font-serif-display font-normal text-soot">{t('sharedWallet.title')}</h2>
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full font-semibold bg-[#E4F4F2] text-soot border border-soot/10 tracking-wide uppercase">
+                <h2 className="text-lg font-semibold text-soot">{t('sharedWallet.title')}</h2>
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full font-semibold bg-accent-soft text-soot border border-soot/10">
                   {t('sharedWallet.pool')}
                 </span>
               </div>
@@ -115,14 +115,14 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {/* Main Shared Wallet Balance Card */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#132B47] via-[#18456E] to-[#0D6D69] p-6 text-white shadow-xl border border-soot/20">
-            <div className="absolute -top-10 -end-10 w-40 h-40 bg-[#F2B03F]/20 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-10 -end-10 w-40 h-40 bg-brand-gold/20 rounded-full blur-2xl pointer-events-none" />
             <div className="flex justify-between items-start mb-4">
               <div>
-                <span className="text-xs font-semibold text-plaster/70 tracking-wider uppercase flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-plaster/70 flex items-center gap-1.5">
                   <Coins size={14} className="text-[#648099]" />
                   <span>{t('wallet.availableBalance')}</span>
                 </span>
-                <div className="text-3xl sm:text-4xl font-serif-display font-normal mt-1 tracking-tight text-plaster">
+                <div className="text-3xl sm:text-4xl font-semibold mt-1 text-plaster">
                   <span dir="ltr" className="inline-flex items-baseline gap-2">
                     <span className="text-xl font-sans font-medium text-plaster/70">{t('common.sar')}</span>
                     <span>{currentBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -152,7 +152,7 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
                   setAmountInput('');
                   setSuccessMessage(null);
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#E4F4F2] hover:bg-[#CBEAE5] text-soot text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-accent-soft hover:bg-emerald-100 text-soot text-xs font-semibold transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 <PlusCircle size={15} />
                 <span>{activeTab === 'deposit' ? translateMessage('View Overview') : translateMessage('Top Up Wallet')}</span>
@@ -253,22 +253,22 @@ export default function SharedWalletModal({ isOpen, onClose }: SharedWalletModal
           {/* Quick Metrics Grid for B2B Allocation */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="p-4 rounded-2xl bg-plaster-dark/30 border border-soot/10 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#E4F4F2] text-soot flex items-center justify-center shrink-0 border border-soot/10 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-accent-soft text-soot flex items-center justify-center shrink-0 border border-soot/10 shadow-2xs">
                 <Users size={18} />
               </div>
               <div>
                 <div className="text-xs text-moss font-medium">{t('sharedWallet.enrolled')}</div>
-                <div className="text-base font-serif-display font-normal text-soot">{employeeCount} Team Members</div>
+                <div className="text-base font-semibold text-soot">{employeeCount} Team Members</div>
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-plaster-dark/30 border border-soot/10 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#E4F4F2] text-soot flex items-center justify-center shrink-0 border border-soot/10 shadow-2xs">
+              <div className="w-10 h-10 rounded-xl bg-accent-soft text-soot flex items-center justify-center shrink-0 border border-soot/10 shadow-2xs">
                 <Briefcase size={18} />
               </div>
               <div>
                 <div className="text-xs text-moss font-medium">{t('sharedWallet.allocated')}</div>
-                <div className="text-base font-serif-display font-normal text-soot">{totalPassesAllocated} Monthly Passes</div>
+                <div className="text-base font-semibold text-soot">{totalPassesAllocated} Monthly Passes</div>
               </div>
             </div>
           </div>

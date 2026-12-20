@@ -35,12 +35,13 @@ import {
   HourlyBookingItemApi 
 } from '@/services/api';
 import Modal from '@/components/ui/Modal';
+import { PortalHero, SegmentTabs, Toolbar, heroGhostBtn, heroPrimaryBtn, portalPageClass, toolbarInputClass } from '@/components/ui/PortalKit';
 import BookingSortSelect from '@/components/bookings/BookingSortSelect';
 import BulkActionBar from '@/components/bookings/BulkActionBar';
 import { useBookingSelection } from '@/hooks/useBookingSelection';
 import { hourlyEffectiveStatus, sortBookings, type BookingSortOrder } from '@/lib/booking-lifecycle';
 
-export default function HourlyBookingsAdmin() {
+export default function HourlyBookingsAdmin({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, translateMessage, lang } = useI18n();
   const st = useSpaceText();
   const { showToast, users, hourlyBookingsApi, fetchHourlyBookings, bookings: storeBookings, spaces } = useApp();
@@ -286,150 +287,66 @@ export default function HourlyBookingsAdmin() {
   const packagesCount = packages.length;
 
   return (
-    <div className="space-y-8">
-      {/* 4 Theme-Aligned Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: 'Total Hourly Bookings',
-            count: totalCount,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Clock,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: 'Active Bookings',
-            count: activeCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: CheckCircle2,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: 'Cancelled Bookings',
-            count: cancelledCount,
-            badge: 'bg-rose-500/15 text-rose-800 border border-rose-500/30',
-            icon: XCircle,
-            iconBg: 'bg-rose-500/15 text-rose-800 border-rose-500/30',
-          },
-          {
-            label: 'Available Packages',
-            count: packagesCount,
-            badge: 'bg-moss/10 text-moss border border-moss/20',
-            icon: Package,
-            iconBg: 'bg-moss/10 text-moss border-moss/20',
-          },
-        ].map((st, i) => (
-          <div
-            key={i}
-            className="bg-white rounded-3xl p-5 border border-soot/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <span className="text-[11px] font-bold text-moss block">
-                  {t('admin.hb.metricsOverview')}
-                </span>
-                <h4 className="text-sm font-semibold text-soot mt-0.5">
-                  {translateMessage(st.label)}
-                </h4>
-              </div>
-              <div className={`p-2.5 rounded-2xl border ${st.iconBg} shrink-0`}>
-                <st.icon size={18} />
-              </div>
-            </div>
-            <div className="mt-4 flex items-baseline justify-between">
-              <span className="text-3xl text-soot font-semibold">
-                {st.count}
-              </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.badge}`}>
-                {t('admin.hb.prismaDb')}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Main Container Banner */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-soot/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-2">
-            <Sparkles size={14} className="text-emerald-700" />
-            <span>{t('admin.hb.hourlyBookingsManagement')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
-            {t('admin.hb.hourlyBookingsTable')}
-          </h2>
-          <p className="text-xs sm:text-sm text-moss mt-1 max-w-2xl leading-relaxed">
-            {t('admin.hb.monitorCreateAndManageAll')}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={fetchBookings}
-            className="p-3 rounded-2xl border border-soot/12 text-moss hover:text-soot hover:bg-soot/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-medium"
-            title={t('admin.hb.refreshDatabaseRecords')}
-          >
-            <RefreshCw size={16} className={loading ? 'animate-spin text-emerald-700' : ''} />
-            <span className="hidden sm:inline">{t('admin.hb.refresh')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setCreatedBookingId(null);
-              setFormError('');
-              setIsCreateModalOpen(true);
-            }}
-            className="bg-soot text-plaster hover:bg-soot/90 text-xs sm:text-sm font-semibold py-3 px-5 rounded-2xl flex items-center gap-2 shadow-xs transition-all cursor-pointer"
-          >
-            <Plus size={16} />
-            <span>{t('admin.hb.createHourlyBooking')}</span>
-          </button>
-        </div>
-      </div>
+    <div className={embedded ? 'space-y-6' : portalPageClass}>
+      <PortalHero
+        variant={embedded ? 'panel' : 'hero'}
+        icon={Clock}
+        eyebrow={t('shell.groups.marketplace')}
+        title={t('shell.items.hourlyBookings')}
+        subtitle={t('admin.hb.monitorCreateAndManageAll')}
+        actions={
+          <>
+            <button type="button" onClick={fetchBookings} className={heroGhostBtn} title={t('admin.hb.refreshDatabaseRecords')}>
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
+              <span className="hidden sm:inline">{t('admin.hb.refresh')}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCreatedBookingId(null);
+                setFormError('');
+                setIsCreateModalOpen(true);
+              }}
+              className={heroPrimaryBtn}
+            >
+              <Plus size={16} />
+              <span>{t('admin.hb.createHourlyBooking')}</span>
+            </button>
+          </>
+        }
+        stats={[
+          { key: 'all', icon: Clock, label: translateMessage('Total Hourly Bookings'), value: totalCount, onClick: () => setFilterStatus('ALL'), active: filterStatus === 'ALL' },
+          { key: 'active', icon: CheckCircle2, label: translateMessage('Active Bookings'), value: activeCount, onClick: () => setFilterStatus('ACTIVE'), active: filterStatus === 'ACTIVE' },
+          { key: 'cancelled', icon: XCircle, label: translateMessage('Cancelled Bookings'), value: cancelledCount, onClick: () => setFilterStatus('CANCELLED'), active: filterStatus === 'CANCELLED' },
+          { key: 'packages', icon: Package, label: translateMessage('Available Packages'), value: packagesCount, accent: 'gold' },
+        ]}
+      />
 
       {/* Filter and Search Toolbar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#F8FAFC] p-3.5 rounded-2xl border border-soot/10">
-        {/* Status Switcher */}
-        <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto">
-          {(
-            [
-              { key: 'ALL', label: 'All Statuses' },
-              { key: 'ACTIVE', label: 'Active' },
-              { key: 'CANCELLED', label: 'Cancelled' },
-              { key: 'EXPIRED', label: 'Expired' },
-            ] as const
-          ).map(tab => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setFilterStatus(tab.key)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                filterStatus === tab.key
-                  ? 'bg-soot text-plaster shadow-xs'
-                  : 'text-moss hover:text-soot hover:bg-soot/5'
-              }`}
-            >
-              {translateMessage(tab.label)}
-            </button>
-          ))}
-        </div>
-
-        {/* Search Input */}
-        <div className="relative w-full sm:w-72">
-          <div className="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none text-moss">
-            <Search size={15} />
-          </div>
+      <Toolbar className="md:justify-between">
+        <SegmentTabs
+          ariaLabel={t('admin.hb.hourlyBookingsTable')}
+          className="border-0 shadow-none p-0"
+          items={([
+            { id: 'ALL', label: translateMessage('All Statuses') },
+            { id: 'ACTIVE', label: translateMessage('Active') },
+            { id: 'CANCELLED', label: translateMessage('Cancelled') },
+            { id: 'EXPIRED', label: translateMessage('Expired') },
+          ] as const).map(x => ({ ...x }))}
+          value={filterStatus}
+          onChange={(v) => setFilterStatus(v)}
+        />
+        <div className="relative w-full md:w-80">
+          <Search size={15} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('admin.hb.searchByIdUserOr')}
-            className="w-full ps-10 pe-4 py-2 text-xs rounded-xl bg-white border border-soot/12 text-soot placeholder:text-moss/60 focus:outline-none focus:ring-2 focus:ring-eucalyptus shadow-2xs"
+            className={toolbarInputClass}
           />
         </div>
-      </div>
+      </Toolbar>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <BookingSortSelect value={sortOrder} onChange={setSortOrder} />
@@ -464,8 +381,8 @@ export default function HourlyBookingsAdmin() {
           <p className="text-sm text-soot font-medium">{t('admin.hb.loadingHourlyBookingsFromDatabase')}</p>
         </div>
       ) : filteredBookings.length === 0 ? (
-        <div className="text-center py-20 bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-xs">
-          <Clock size={36} className="text-moss/40 mx-auto mb-3" />
+        <div className="text-center py-16 bg-white rounded-[1.25rem] border border-dashed border-soot/15">
+          <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-eucalyptus-dark"><Clock size={26} aria-hidden="true" /></span>
           <h3 className="text-lg font-semibold text-soot font-semibold">{t('admin.hb.noHourlyBookingsFound')}</h3>
           <p className="text-xs text-moss mt-1">{t('admin.hb.tryAdjustingYourFilterOr')}</p>
         </div>
@@ -489,7 +406,7 @@ export default function HourlyBookingsAdmin() {
             return (
               <div 
                 key={b.id}
-                className="bg-white rounded-3xl p-6 border border-soot/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group relative"
+                className="bg-white rounded-[1.25rem] p-6 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] hover:shadow-ambient transition-all flex flex-col justify-between group relative"
               >
                 <div>
                   {/* Card Status & Actions Bar */}
@@ -560,7 +477,7 @@ export default function HourlyBookingsAdmin() {
                   })()}
 
                   {/* User Section */}
-                  <div className="mt-3 p-3 rounded-2xl bg-[#F8FAFC] border border-soot/8 space-y-1">
+                  <div className="mt-3 p-3 rounded-2xl bg-plaster border border-soot/8 space-y-1">
                     <div className="flex items-center gap-2 text-soot text-xs font-semibold">
                       <div className="w-6 h-6 rounded-full bg-soot text-plaster flex items-center justify-center text-[10px] font-bold">
                         {(b.user?.name || 'U').slice(0, 1).toUpperCase()}

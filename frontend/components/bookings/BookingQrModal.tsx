@@ -81,7 +81,7 @@ export default function BookingQrModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm sm:max-w-md bg-[#F8FAFC] rounded-3xl sm:rounded-[32px] p-4 sm:p-5 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 text-soot space-y-3 sm:space-y-3.5 border border-soot/10 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-sm sm:max-w-md bg-plaster rounded-3xl sm:rounded-[32px] p-4 sm:p-5 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 text-soot space-y-3 sm:space-y-3.5 border border-soot/10 max-h-[90vh] overflow-y-auto"
         style={{ fontFamily: 'var(--font-sans, system-ui, -apple-system, sans-serif)' }}
       >
         {/* Header with Close */}
@@ -109,7 +109,7 @@ export default function BookingQrModal({
                 <span>{st.bookingCity(booking) || (targetSpace ? st.city(targetSpace) : '') || t('qr.saudiArabia')}</span>
               </div>
             </div>
-            <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
               {booking.plan === 'daily'
                 ? t(durationDays === 1 ? 'qr.dailyDays' : 'qr.dailyDaysMany', { count: durationDays })
                 : booking.plan === 'hourly'
@@ -169,9 +169,9 @@ export default function BookingQrModal({
         </div>
 
         {/* Central Entry QR Code Card */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-center border border-soot/8 shadow-2xs space-y-3">
+        <div className="bg-white rounded-[1.25rem] sm:rounded-[1.25rem] p-5 sm:p-6 text-center border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3">
           <div>
-            <h4 className="text-base sm:text-lg font-medium text-soot font-serif-display">
+            <h4 className="text-base sm:text-lg font-medium text-soot">
               {t('qr.entryQr')}
             </h4>
             <p className="text-xs text-moss mt-0.5">

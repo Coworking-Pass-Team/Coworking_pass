@@ -9,7 +9,6 @@ import {
   XCircle,
   RefreshCw,
   Search,
-  DollarSign,
   Sparkles,
   ShieldCheck,
   Tag,
@@ -18,9 +17,12 @@ import {
   Calendar
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import PriceTag from '@/components/ui/PriceTag';
+import { PortalHero, Panel, SegmentTabs, Toolbar, heroGhostBtn, portalPageClass, toolbarInputClass } from '@/components/ui/PortalKit';
+import { TrendAreaChart, SegmentedBar, bucketByMonth } from '@/components/ui/DashboardCharts';
 import { getPaymentsApi, PaymentItemApi } from '@/services/api';
 
-export default function PaymentsAdmin() {
+export default function PaymentsAdmin({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, translateMessage, lang, formatDate } = useI18n();
   const st = useSpaceText();
   const { fetchPayments, paymentsApi } = useApp();
@@ -83,142 +85,87 @@ export default function PaymentsAdmin() {
     .filter(p => p.status === 'SUCCESS')
     .reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
 
+  const successRate = totalCount ? Math.round((successCount / totalCount) * 100) : 0;
+  const successful = payments.filter(p => p.status === 'SUCCESS');
+  const monthly = bucketByMonth(successful, p => p.createdAt, p => Number(p.amount) || 0, 6, lang);
+  const purposeTones = ['teal', 'navy', 'gold', 'royal'] as const;
+  const purposes = (['SUBSCRIPTION', 'DIRECT_BOOKING', 'HOURLY_BOOKING', 'POINTS_REDEMPTION'] as const).map((pf, i) => ({
+    key: pf,
+    label: translateMessage(pf),
+    value: successful.filter(p => p.paymentFor === pf).reduce((a, c) => a + (Number(c.amount) || 0), 0),
+    tone: purposeTones[i],
+  }));
+
   return (
-    <div className="space-y-8">
-      {/* 4 Theme-Aligned Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-moss">{t('admin.pay.automatedPayments')}</span>
-            <div className="w-8 h-8 rounded-xl bg-soot/5 flex items-center justify-center text-soot">
-              <CreditCard size={16} />
-            </div>
-          </div>
-          <div className="text-2xl text-soot font-semibold">{totalCount}</div>
-          <span className="text-[11px] text-moss mt-1 block">{t('admin.pay.autoSyncedWithPostgresql')}</span>
-        </div>
-
-        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-moss">{t('admin.pay.totalSalesVolume')}</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700">
-              <DollarSign size={16} />
-            </div>
-          </div>
-          <div className="text-2xl text-emerald-950 font-semibold">
-            {t('common.sar')} {totalVolume.toLocaleString()}
-          </div>
-          <span className="text-[11px] text-emerald-700 font-medium mt-1 block">
-            {translateMessage(`${successCount} Successful Checkout Records`)}
+    <div className={embedded ? 'space-y-6' : portalPageClass}>
+      <PortalHero
+        variant={embedded ? 'panel' : 'hero'}
+        icon={CreditCard}
+        eyebrow={t('shell.groups.revenue')}
+        title={embedded ? t('admin.pay.paymentsFinancialAuditLog') : t('shell.items.payments')}
+        subtitle={t('admin.pay.paymentsAreRecordedAutomaticallyIn')}
+        badge={
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white/85">
+            <ShieldCheck size={12} aria-hidden="true" /> {t('admin.pay.samaStandardCompliant')}
           </span>
-        </div>
+        }
+        actions={
+          <button type="button" onClick={loadPaymentsData} disabled={loading} className={heroGhostBtn}>
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <span>{t('admin.pay.syncRecords')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'count', icon: CreditCard, label: t('admin.pay.automatedPayments'), value: totalCount, onClick: () => setFilterStatus('ALL'), active: filterStatus === 'ALL' },
+          { key: 'volume', icon: Sparkles, label: t('admin.pay.totalSalesVolume'), value: <PriceTag amount={totalVolume} />, hint: translateMessage(`${successCount} Successful Checkout Records`), accent: 'gold', onClick: () => setFilterStatus('SUCCESS'), active: filterStatus === 'SUCCESS' },
+          { key: 'rate', icon: CheckCircle2, label: t('portal.pay.successRate'), value: <span dir="ltr">{successRate}%</span>, hint: t('admin.pay.madaVisaApplePay') },
+          { key: 'failed', icon: XCircle, label: t('admin.pay.failedTransactions'), value: failedCount, hint: t('admin.pay.autoFlaggedGatewayFailures'), accent: failedCount > 0 ? 'alert' : undefined, onClick: () => setFilterStatus('FAILED'), active: filterStatus === 'FAILED' },
+        ]}
+      />
 
-        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-moss">{t('admin.pay.failedTransactions')}</span>
-            <div className="w-8 h-8 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-700">
-              <XCircle size={16} />
-            </div>
-          </div>
-          <div className="text-2xl text-rose-950 font-semibold">{failedCount}</div>
-          <span className="text-[11px] text-rose-700 font-medium mt-1 block">
-            {t('admin.pay.autoFlaggedGatewayFailures')}
-          </span>
-        </div>
-
-        <div className="bg-white p-5 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:border-eucalyptus/25 hover:shadow-ambient">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-moss">{t('admin.pay.gatewayProtection')}</span>
-            <div className="w-8 h-8 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-700">
-              <ShieldCheck size={16} />
-            </div>
-          </div>
-          <div className="text-sm font-semibold text-soot">{t('admin.pay.madaVisaApplePay')}</div>
-          <span className="text-[11px] text-moss mt-1 block">{t('admin.pay.samaStandardCompliant')}</span>
-        </div>
+      <div className="grid gap-6 lg:grid-cols-12">
+        <Panel className="lg:col-span-8" icon={Calendar} title={t('portal.pay.monthlyVolume')} subtitle={t('portal.common.last6Months')}>
+          <TrendAreaChart
+            data={monthly}
+            height={190}
+            ariaLabel={t('portal.pay.monthlyVolume')}
+            formatValue={v => <PriceTag amount={Math.round(v)} />}
+            emptyLabel={t('portal.common.noData')}
+          />
+        </Panel>
+        <Panel className="lg:col-span-4" icon={Tag} title={t('portal.pay.byPurpose')} subtitle={t('admin.pay.totalSalesVolume')}>
+          <SegmentedBar label={t('portal.pay.byPurpose')} segments={purposes} formatValue={v => <PriceTag amount={Math.round(v)} />} />
+        </Panel>
       </div>
 
-      {/* Main Container */}
-      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] shadow-sm p-6 sm:p-8">
-        {/* Header & Refresh */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-soot/8">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soot/5 text-moss text-xs font-semibold mb-2">
-              <Sparkles size={13} className="text-eucalyptus shrink-0" />
-              <span>{t('admin.pay.automatedPostgresqlAuditLog')}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
-              {t('admin.pay.paymentsFinancialAuditLog')}
-            </h2>
-            <p className="text-moss text-xs sm:text-sm mt-1">
-              {t('admin.pay.paymentsAreRecordedAutomaticallyIn')}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={loadPaymentsData}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border border-soot/15 bg-white text-soot hover:bg-plaster-dark/40 text-xs sm:text-sm font-semibold transition-all cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-              <span>{t('admin.pay.syncRecords')}</span>
-            </button>
-          </div>
+      <Toolbar>
+        <div className="relative flex-1 min-w-[220px]">
+          <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss pointer-events-none" />
+          <input
+            type="text"
+            placeholder={t('admin.pay.searchByPaymentIdUser')}
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            className={toolbarInputClass}
+          />
         </div>
+        <SegmentTabs
+          className="border-0 shadow-none p-0 bg-transparent"
+          ariaLabel={t('admin.pay.status')}
+          items={(['ALL', 'SUCCESS', 'FAILED'] as const).map(st => ({ id: st, label: st === 'ALL' ? t('admin.bk.allStatus') : translateMessage(st) }))}
+          value={filterStatus}
+          onChange={setFilterStatus}
+        />
+        <SegmentTabs
+          className="border-0 shadow-none p-0 bg-transparent"
+          ariaLabel={t('admin.pay.paymentFor')}
+          items={(['ALL', 'SUBSCRIPTION', 'DIRECT_BOOKING', 'HOURLY_BOOKING', 'POINTS_REDEMPTION'] as const).map(pf => ({ id: pf, label: pf === 'ALL' ? translateMessage('All Purpose') : translateMessage(pf) }))}
+          value={filterPaymentFor}
+          onChange={setFilterPaymentFor}
+        />
+      </Toolbar>
 
-        {/* Filter Controls Bar */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3 my-6">
-          {/* Search Box */}
-          <div className="relative flex-1">
-            <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss pointer-events-none" />
-            <input
-              type="text"
-              placeholder={t('admin.pay.searchByPaymentIdUser')}
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className="w-full ps-10 pe-4 py-2.5 rounded-2xl border border-soot/15 bg-plaster-surface text-soot text-xs sm:text-sm placeholder:text-moss/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-eucalyptus shadow-2xs"
-            />
-          </div>
-
-          {/* Status Filter */}
-          <div className="flex items-center gap-1.5 p-1 bg-plaster-dark/40 rounded-2xl border border-soot/8 shrink-0">
-            {(['ALL', 'SUCCESS', 'FAILED'] as const).map(st => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setFilterStatus(st)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  filterStatus === st
-                    ? 'bg-soot text-plaster shadow-xs'
-                    : 'text-moss hover:text-soot'
-                }`}
-              >
-                {st === 'ALL' ? t('admin.bk.allStatus') : translateMessage(st)}
-              </button>
-            ))}
-          </div>
-
-          {/* Payment For Filter */}
-          <div className="flex items-center gap-1.5 p-1 bg-plaster-dark/40 rounded-2xl border border-soot/8 shrink-0 overflow-x-auto">
-            {(['ALL', 'SUBSCRIPTION', 'DIRECT_BOOKING', 'HOURLY_BOOKING', 'POINTS_REDEMPTION'] as const).map(pf => (
-              <button
-                key={pf}
-                type="button"
-                onClick={() => setFilterPaymentFor(pf)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  filterPaymentFor === pf
-                    ? 'bg-soot text-plaster shadow-xs'
-                    : 'text-moss hover:text-soot'
-                }`}
-              >
-                {pf === 'ALL' ? translateMessage('All Purpose') : translateMessage(pf)}
-              </button>
-            ))}
-          </div>
-        </div>
-
+      <Panel flush icon={CreditCard} title={t('admin.pay.paymentsFinancialAuditLog')} subtitle={t('portal.common.showingCount', { count: filteredPayments.length })}>
         {/* Payments Table */}
         {loading ? (
           <div className="py-16 text-center text-moss">
@@ -226,7 +173,7 @@ export default function PaymentsAdmin() {
             <p className="text-xs sm:text-sm font-medium">{t('admin.pay.fetchingPaymentAuditLogsFrom')}</p>
           </div>
         ) : filteredPayments.length === 0 ? (
-          <div className="py-16 text-center border border-dashed border-soot/15 rounded-3xl my-4">
+          <div className="py-16 text-center">
             <CreditCard size={32} className="mx-auto mb-3 text-moss/50" />
             <p className="text-soot font-semibold text-sm">{t('admin.pay.noPaymentRecordsFound')}</p>
             <p className="text-moss text-xs mt-1 max-w-sm mx-auto">
@@ -234,7 +181,7 @@ export default function PaymentsAdmin() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-soot/10 shadow-2xs">
+          <div className="overflow-x-auto">
             <table className="w-full text-start text-xs sm:text-sm">
               <thead className="bg-plaster-dark/60 border-b border-soot/10 text-moss font-semibold">
                 <tr>
@@ -282,7 +229,7 @@ export default function PaymentsAdmin() {
                         )}
                       </td>
                       <td className="py-3.5 px-4 font-bold text-soot">
-                        {t('common.sar')} {p.amount}
+                        <PriceTag amount={Number(p.amount) || 0} />
                       </td>
                       <td className="py-3.5 px-4">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-soot/5 border border-soot/10 text-soot font-semibold text-xs">
@@ -329,7 +276,7 @@ export default function PaymentsAdmin() {
             </table>
           </div>
         )}
-      </div>
+      </Panel>
     </div>
   );
 }

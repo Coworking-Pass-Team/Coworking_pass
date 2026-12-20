@@ -480,19 +480,19 @@ export default function TeamBooking() {
   // Success Screen
   if (step === 4 && confirmedBooking) {
     return (
-      <div className="max-w-md mx-auto px-4 py-12">
+      <div className="portal-page max-w-lg mx-auto px-4 py-10 sm:py-12">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-3xl bg-eucalyptus/20 border border-eucalyptus/30 flex items-center justify-center mx-auto mb-5 shadow-sm">
-            <Check size={28} className="text-moss" />
+          <div className="w-16 h-16 rounded-full bg-accent text-white flex items-center justify-center mx-auto mb-5 shadow-glow ring-8 ring-accent-soft">
+            <Check size={28} aria-hidden="true" />
           </div>
-          <h1 className="text-2xl sm:text-3xl text-soot mb-2 font-normal" style={{ fontFamily: 'var(--font-display)' }}>
+          <h1 className="text-2xl sm:text-3xl text-soot mb-2 font-semibold">
             {t('tb.confirmedTitle')}
           </h1>
           <p className="text-moss text-xs sm:text-sm mb-8 font-normal">
             {translateMessage(`Your workspace for ${seats} team member${seats > 1 ? 's' : ''} is reserved.`)}
           </p>
 
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 text-start mb-6 shadow-sm">
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 text-start mb-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
             <div className="flex items-start gap-3 mb-4 pb-4 border-b border-soot/8">
               <img src={space.images[0]} alt={space.name} className="w-14 h-14 rounded-2xl object-cover" />
               <div>
@@ -576,7 +576,7 @@ export default function TeamBooking() {
           <div className="flex gap-3">
             <button
               onClick={() => navigate('team-bookings')}
-              className="flex-1 py-3 rounded-full bg-[#E4F4F2] text-soot hover:bg-[#CBEAE5] font-medium text-sm transition-all shadow-xs border border-soot/8 cursor-pointer"
+              className="flex-1 py-3 rounded-full bg-accent-soft text-soot hover:bg-emerald-100 font-medium text-sm transition-all shadow-xs border border-soot/8 cursor-pointer"
             >
               {t('footer.teamBookings')}
             </button>
@@ -593,12 +593,12 @@ export default function TeamBooking() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+    <div className="portal-page max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
       <div className="flex items-center justify-between mb-6">
         <button
           type="button"
           onClick={back}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/12 bg-white hover:bg-plaster-dark/40 text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-soot/[0.1] bg-white hover:border-eucalyptus/40 hover:text-eucalyptus-dark text-soot text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-2xs group active:scale-98"
           title={step === 0 ? t('tb.backToWorkspaceDetails') : t('bf.backToStep', { step })}
         >
           <ArrowLeft size={15} className="group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5 transition-transform" />
@@ -611,32 +611,37 @@ export default function TeamBooking() {
       </div>
 
       {/* Step Indicator */}
-      <div className="flex items-center gap-1.5 mb-8">
+      <ol className="flex gap-1.5 sm:gap-2 mb-6 rounded-[1.25rem] border border-soot/[0.08] bg-white p-1.5 sm:p-2 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
         {STEPS.map((sk, i) => (
-          <div key={sk} className="flex items-center gap-1.5 flex-1">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
-              i < step ? 'bg-eucalyptus text-soot' : i === step ? 'bg-soot text-plaster' : 'bg-soot/8 text-moss/50'
+          <li
+            key={sk}
+            aria-current={i === step ? 'step' : undefined}
+            className={`flex flex-1 min-w-0 items-center justify-center sm:justify-start gap-2 rounded-xl px-2 sm:px-3 py-2 ${
+              i === step ? 'bg-soot text-white' : i < step ? 'bg-accent-soft text-eucalyptus-dark' : 'text-moss'
+            }`}
+          >
+            <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${
+              i === step ? 'bg-white/15 text-white' : i < step ? 'bg-accent text-white' : 'bg-plaster-dark text-moss'
             }`}>
-              {i < step ? <Check size={13} /> : i + 1}
-            </div>
-            <span className={`text-xs hidden sm:block ${i === step ? 'font-medium text-soot' : 'text-moss'}`}>{t(sk)}</span>
-            {i < STEPS.length - 1 && <div className={`h-px flex-1 ${i < step ? 'bg-eucalyptus' : 'bg-soot/10'}`} />}
-          </div>
+              {i < step ? <Check size={13} aria-hidden="true" /> : i + 1}
+            </span>
+            <span className="text-xs sm:text-sm font-semibold hidden sm:block truncate">{t(sk)}</span>
+          </li>
         ))}
-      </div>
+      </ol>
 
       {/* Space & Live Price Summary Card */}
-      <div className="bg-white rounded-3xl border border-soot/8 p-5 mb-6 flex items-center justify-between gap-3.5 shadow-sm">
+      <div className="ui-hero-gradient relative overflow-hidden rounded-[1.5rem] p-4 sm:p-5 mb-6 flex items-center justify-between gap-3.5 shadow-float text-white">
         <div className="flex items-center gap-3.5 min-w-0">
           <img src={space.images[0]} alt={space.name} className="w-12 h-12 rounded-2xl object-cover shrink-0" />
           <div className="min-w-0">
-            <div className="font-semibold text-soot text-sm truncate">{st.name(space)}</div>
-            <div className="text-xs text-moss flex items-center gap-1 mt-0.5">
+            <div className="font-semibold text-white text-sm truncate">{st.name(space)}</div>
+            <div className="text-xs text-white/70 flex items-center gap-1 mt-0.5">
               <MapPin size={11} />
               <span>{st.city(space)} · {t('tb.seatsAvailable', { count: durationLabel(t, 'seat', space.availableCapacity ?? 0) })}</span>
               {(space.loyaltyPointsMultiplier || 1) > 1 && (
-                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-900 border border-amber-500/30">
-                  <Sparkles size={10} className="text-amber-500" />
+                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-gold text-soot border border-brand-gold">
+                  <Sparkles size={10} className="text-soot" />
                   {t('spaceDetails.pointsBonus', { multiplier: space.loyaltyPointsMultiplier ?? 1 })}
                 </span>
               )}
@@ -645,28 +650,28 @@ export default function TeamBooking() {
         </div>
 
         {/* Dynamic Price Box */}
-        <div className="text-end shrink-0 bg-plaster-dark/40 px-3.5 py-2 rounded-2xl border border-soot/10">
+        <div className="text-end shrink-0 bg-white/10 px-3.5 py-2 rounded-2xl border border-white/15">
           {hasActiveSubscription ? (
             <>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-moss block">
+              <span className="text-[11px] font-bold text-white/70 block">
                 {t('tb.corporateSubscription')}
               </span>
-              <div className="font-bold text-emerald-800 text-xs sm:text-sm mt-0.5">
+              <div className="font-bold text-white text-xs sm:text-sm mt-0.5">
                 {t('tb.activeCorporatePass')}
               </div>
-              <div className="text-[10px] text-moss">
+              <div className="text-[11px] text-white/70">
                 {translateMessage(`Included in your Plan (${seats} seats)`)}
               </div>
             </>
           ) : (
             <>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-moss block">
+              <span className="text-[11px] font-bold text-white/70 block">
                 {translateMessage(`Total (${seats} seats)`)}
               </span>
-              <div className="font-bold text-soot text-base">
+              <div className="font-bold text-white text-base">
                 {planInfo.isCovered ? `${t('common.sar')} 0` : `${t('common.sar')} ${finalPayablePrice.toLocaleString()}`}
               </div>
-              <div className="text-[10px] text-moss">
+              <div className="text-[11px] text-white/70">
                 {planInfo.isCovered ? t('tb.includedInPlanSar0') : t('tb.perSeat', { currency: t('common.sar'), amount: pricePerSeat.toLocaleString() })}
               </div>
             </>
@@ -677,15 +682,15 @@ export default function TeamBooking() {
       {/* Step 0: Type & Plan */}
       {step === 0 && (
         <div className="space-y-6">
-          <div className="bg-white rounded-3xl border border-soot/8 p-6 shadow-sm space-y-5">
-            <h2 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+          <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-5">
+            <h2 className="text-xl font-semibold text-soot">
               {isHourlySpace ? t('tb.configHourly') : isOffice ? t('tb.selectOfficePlan') : t('tb.selectTypePlan')}
             </h2>
 
 
             {/* Plan selector */}
             <div className="pt-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-moss mb-3">{t('tb.choosePlan')}</h3>
+              <h3 className="text-xs font-semibold text-moss mb-3">{t('tb.choosePlan')}</h3>
               <div className={`grid gap-2 ${allowedPlans.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'}`}>
                 {allowedPlans.map(p => {
                   const pInfo = getEffectiveSpacePrice(currentUser, space, p, bookingType, durationHours, durationMonths);
@@ -696,8 +701,8 @@ export default function TeamBooking() {
                       onClick={() => setPlan(p)}
                       className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
                         plan === p
-                          ? 'bg-[#E4F4F2] text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
-                          : 'bg-[#F6F8FA] border-soot/8 text-moss hover:text-soot'
+                          ? 'bg-accent-soft text-soot border-soot/20 shadow-xs font-semibold ring-2 ring-soot/10'
+                          : 'bg-plaster border-soot/8 text-moss hover:text-soot'
                       }`}
                     >
                       <div className="text-xs font-semibold">{t(`bf.planName.${p}` as never)}</div>
@@ -712,9 +717,9 @@ export default function TeamBooking() {
 
             {/* Monthly duration selector */}
             {plan === 'monthly' && (
-              <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-3">
+              <div className="p-4 rounded-2xl bg-plaster border border-soot/8 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-moss flex items-center gap-1.5">
                     <Calendar size={12} />
                     <span>{t('spaceDetails.selectMonths')}</span>
                   </span>
@@ -730,7 +735,7 @@ export default function TeamBooking() {
                       onClick={() => setDurationMonths(m)}
                       className={`py-2 px-1 rounded-xl text-xs font-medium border text-center transition-all cursor-pointer ${
                         durationMonths === m
-                          ? 'bg-[#E4F4F2] border-soot/20 text-soot shadow-2xs font-semibold ring-2 ring-soot/10'
+                          ? 'bg-accent-soft border-soot/20 text-soot shadow-2xs font-semibold ring-2 ring-soot/10'
                           : 'bg-white border-soot/10 text-moss hover:text-soot'
                       }`}
                     >
@@ -746,7 +751,7 @@ export default function TeamBooking() {
 
             {/* Hourly Booking Policy Notice for Theaters & Halls */}
             {isHourlySpace && (
-              <div className="p-4 rounded-2xl bg-eucalyptus/20 border border-eucalyptus/30 text-xs flex items-start gap-2.5">
+              <div className="p-4 rounded-2xl bg-accent-soft border border-eucalyptus/25 text-xs flex items-start gap-2.5">
                 <Clock size={16} className="text-moss shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold text-soot block">{t('tb.hourlyPolicy')}</span>
@@ -762,10 +767,10 @@ export default function TeamBooking() {
 
       {/* Step 1: Team Members */}
       {step === 1 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 shadow-sm space-y-5">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h2 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+              <h2 className="text-xl font-semibold text-soot">
                 {t('tb.assignMembers')}
               </h2>
               <p className="text-moss text-xs mt-0.5">{t('tb.selectMembersHint')}</p>
@@ -778,7 +783,7 @@ export default function TeamBooking() {
                 <button
                   type="button"
                   onClick={toggleSelectAll}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-plaster-dark/60 hover:bg-[#E4F4F2] text-soot border border-soot/10 transition-all cursor-pointer"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-plaster-dark/60 hover:bg-accent-soft text-soot border border-soot/10 transition-all cursor-pointer"
                 >
                   {allEmployeesSelected ? translateMessage('Deselect All') : translateMessage('Select All')}
                 </button>
@@ -798,7 +803,7 @@ export default function TeamBooking() {
                 onClick={toggleSelectAll}
                 className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   allEmployeesSelected
-                    ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-xs'
+                    ? 'border-eucalyptus bg-mist-light/60 shadow-xs'
                     : 'border-soot/12 bg-plaster-dark/25 hover:border-soot/25'
                 }`}
               >
@@ -836,7 +841,7 @@ export default function TeamBooking() {
                       onClick={() => toggleEmployee(emp.id)}
                       className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-eucalyptus bg-[#EAF3F5]/60 shadow-xs'
+                          ? 'border-eucalyptus bg-mist-light/60 shadow-xs'
                           : 'border-soot/8 bg-white hover:border-soot/20'
                       }`}
                     >
@@ -860,9 +865,9 @@ export default function TeamBooking() {
 
       {/* Step 2: Schedule & Seats */}
       {step === 2 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 shadow-sm space-y-5">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-5">
           <div>
-            <h2 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+            <h2 className="text-xl font-semibold text-soot">
               {t('tb.scheduleCapacity')}
             </h2>
             <p className="text-moss text-xs">{t('tb.setDatesSeats')}</p>
@@ -871,10 +876,10 @@ export default function TeamBooking() {
           <div className="space-y-4">
             {/* Daily Date Range Selector (for standard office/desk spaces) */}
             {plan === 'daily' && !isHourlySpace ? (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-plaster border border-soot/8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-1.5 flex items-center gap-1.5">
                       <Calendar size={13} />
                       <span>{t('spaceDetails.startDate')}</span>
                     </label>
@@ -887,7 +892,7 @@ export default function TeamBooking() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-1.5 flex items-center gap-1.5">
                       <Calendar size={13} />
                       <span>{t('spaceDetails.endDate')}</span>
                     </label>
@@ -903,11 +908,11 @@ export default function TeamBooking() {
 
                 <div className="bg-white rounded-2xl p-4 border border-soot/8 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.selectedRange')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('bf.selectedRange')}</span>
                     <span className="font-semibold text-soot text-sm">{formatDateRange(startDate, effectiveDailyEndDate)}</span>
                   </div>
                   <div className="text-end">
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('bf.totalDuration')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('bf.totalDuration')}</span>
                     <span className="font-semibold text-soot text-sm">{daysText(durationDays)}</span>
                   </div>
                 </div>
@@ -919,7 +924,7 @@ export default function TeamBooking() {
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
+                <label className="block text-xs font-semibold text-moss mb-1.5 flex items-center gap-1.5">
                   <Calendar size={13} />
                   <span>{isHourlySpace ? t('spaceDetails.reservationDate') : t('spaceDetails.startDate')}</span>
                 </label>
@@ -938,10 +943,10 @@ export default function TeamBooking() {
 
             {/* Hourly Duration & Session Selector for Theaters and Halls */}
             {isHourlySpace && (
-              <div className="space-y-4 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+              <div className="space-y-4 p-5 rounded-2xl bg-plaster border border-soot/8">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                    <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{t('tb.hourlyDurationSession')}</span>
                     </h4>
@@ -956,7 +961,7 @@ export default function TeamBooking() {
 
                 {!isHourlySpace && (
                 <div className="space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                  <span className="text-[11px] font-semibold text-moss block">
                     {t('bf.durationHours')}
                   </span>
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -992,7 +997,7 @@ export default function TeamBooking() {
 
                 {isHourlySpace ? (
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-moss block">
+                    <span className="text-[11px] font-semibold text-moss block">
                       {t('spaceDetails.sessions2h')}
                     </span>
                     {fixedSlots.length === 0 ? (
@@ -1029,7 +1034,7 @@ export default function TeamBooking() {
                   <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-1.5 flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{t('spaceDetails.sessionStart')}</span>
                     </label>
@@ -1047,7 +1052,7 @@ export default function TeamBooking() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-moss mb-1.5 flex items-center gap-1.5">
+                    <label className="block text-xs font-semibold text-moss mb-1.5 flex items-center gap-1.5">
                       <Clock size={13} />
                       <span>{t('spaceDetails.sessionEnd')}</span>
                     </label>
@@ -1066,7 +1071,7 @@ export default function TeamBooking() {
 
                 <div className="bg-white rounded-2xl p-4 border border-soot/8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div>
-                    <span className="text-moss block text-[10px] uppercase font-semibold">
+                    <span className="text-moss block text-[11px] font-semibold">
                       {t('spaceDetails.reservationWindow')}
                     </span>
                     <span className="font-semibold text-soot text-sm">
@@ -1074,7 +1079,7 @@ export default function TeamBooking() {
                     </span>
                   </div>
                   <div className="text-start sm:text-end">
-                    <span className="text-moss block text-[10px] uppercase font-semibold">{t('tb.operatingHours')}</span>
+                    <span className="text-moss block text-[11px] font-semibold">{t('tb.operatingHours')}</span>
                     <span className="font-semibold text-soot text-sm">{localizeTime(space.openHours) || t('spaceDetails.standardHours')}</span>
                   </div>
                 </div>
@@ -1086,10 +1091,10 @@ export default function TeamBooking() {
             )}
 
             {/* Seat Quantity Selector in Schedule Step */}
-            <div className="space-y-3 p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8">
+            <div className="space-y-3 p-5 rounded-2xl bg-plaster border border-soot/8">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-moss flex items-center gap-1.5">
+                  <h4 className="text-xs font-semibold text-moss flex items-center gap-1.5">
                     <Users size={13} />
                     <span>{t('tb.numTeamSeats')}</span>
                   </h4>
@@ -1112,7 +1117,7 @@ export default function TeamBooking() {
                   –
                 </button>
                 <div className="flex-1 text-center">
-                  <span className="text-2xl font-serif-display font-normal text-soot">{seats}</span>
+                  <span className="text-2xl font-semibold text-soot">{seats}</span>
                   <span className="text-xs text-moss ms-1">{seats === 1 ? t('spaceDetails.seatSingular') : t('spaceDetails.seatPlural')}</span>
                 </div>
                 <button
@@ -1145,7 +1150,7 @@ export default function TeamBooking() {
 
             {/* Pricing Box in Schedule Step */}
             {hasActiveSubscription ? (
-              <div className="p-4 rounded-2xl bg-[#EAF3F5]/60 border border-eucalyptus/40 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-mist-light/60 border border-eucalyptus/40 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-soot block">{t('tb.corporateSubPlan')}</span>
                   <span className="text-[11px] text-moss">
@@ -1185,9 +1190,9 @@ export default function TeamBooking() {
 
       {/* Step 3: Review & Payment */}
       {step === 3 && (
-        <div className="bg-white rounded-3xl border border-soot/8 p-6 shadow-sm space-y-6">
+        <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-6">
           <div>
-            <h2 className="text-xl font-normal text-soot" style={{ fontFamily: 'var(--font-display)' }}>
+            <h2 className="text-xl font-semibold text-soot">
               {hasActiveSubscription ? t('tb.reviewTeam') : t('tb.reviewTeamPay')}
             </h2>
             <p className="text-moss text-xs">
@@ -1199,7 +1204,7 @@ export default function TeamBooking() {
 
           <div className="space-y-4">
             {/* Details Box */}
-            <div className="p-5 rounded-2xl bg-[#F6F8FA] border border-soot/8 divide-y divide-soot/6 text-sm">
+            <div className="p-5 rounded-2xl bg-plaster border border-soot/8 divide-y divide-soot/6 text-sm">
               <div className="pb-2.5 space-y-2">
                 <div className="flex justify-between">
                   <span className="text-moss">{t('bf.workspace')}</span>
@@ -1272,7 +1277,7 @@ export default function TeamBooking() {
             </div>
 
             {/* Interactive Seat Counter / Stepper in Checkout Summary */}
-            <div className="p-4 rounded-2xl bg-[#F6F8FA] border border-soot/8 space-y-2.5">
+            <div className="p-4 rounded-2xl bg-plaster border border-soot/8 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className="text-xs font-semibold text-soot flex items-center gap-1.5">
@@ -1307,11 +1312,11 @@ export default function TeamBooking() {
 
             {hasActiveSubscription ? (
               /* Corporate Subscription Plan Coverage Card (No Prices Displayed) */
-              <div className="p-5 rounded-2xl bg-[#EAF3F5]/60 border-2 border-eucalyptus/40 space-y-3.5">
+              <div className="p-5 rounded-2xl bg-mist-light/60 border-2 border-eucalyptus/40 space-y-3.5">
                 <div className="flex items-center justify-between pb-2.5 border-b border-soot/8">
                   <div className="flex items-center gap-2">
                     <ShieldCheck size={18} className="text-emerald-700" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-soot">
+                    <span className="text-xs font-semibold text-soot">
                       {t('tb.planCoverage')}
                     </span>
                   </div>
@@ -1416,10 +1421,10 @@ export default function TeamBooking() {
                 )}
 
                 {/* Prominent Price Breakdown Box */}
-                <div className="p-5 rounded-2xl bg-white border-2 border-soot/10 space-y-3">
+                <div className="p-5 rounded-[1.25rem] bg-white border-2 border-soot/[0.08] space-y-3 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
                   <div className="flex items-center gap-2 pb-2 border-b border-soot/8">
                     <Receipt size={16} className="text-moss" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-soot">
+                    <span className="text-xs font-semibold text-soot">
                       {t('bf.priceBreakdown')}
                     </span>
                   </div>
@@ -1497,7 +1502,7 @@ export default function TeamBooking() {
         {step < 3 ? (
           <button
             onClick={next}
-            className="flex-1 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
+            className="flex-1 py-3 px-6 rounded-full bg-accent-soft text-soot font-medium text-sm hover:bg-emerald-100 transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer"
           >
             <span>{t('tb.continue')}</span>
             <ChevronRight size={16} />
@@ -1541,7 +1546,7 @@ export default function TeamBooking() {
             <button
               onClick={confirmBooking}
               disabled={loading}
-              className="flex-1 py-3 px-6 rounded-full bg-[#E4F4F2] text-soot font-medium text-sm hover:bg-[#CBEAE5] transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
+              className="flex-1 py-3 px-6 rounded-full bg-accent-soft text-soot font-medium text-sm hover:bg-emerald-100 transition-all flex items-center justify-center gap-2 shadow-xs border border-soot/8 cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <span>{t('tb.confirming')}</span>

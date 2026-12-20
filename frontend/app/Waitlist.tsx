@@ -24,6 +24,7 @@ import {
 import { useApp } from '@/app/store';
 import { Space, WaitlistEntry } from '@/types';
 import Modal from '@/components/ui/Modal';
+import { PageIntro, StatStrip } from '@/components/ui/Dashboard';
 
 const FALLBACK_SPACE_IMAGE =
   'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80';
@@ -117,7 +118,7 @@ export default function WaitlistPage() {
         <div className="w-16 h-16 rounded-2xl bg-soot/5 flex items-center justify-center mx-auto mb-4 text-soot">
           <Clock size={32} />
         </div>
-        <h1 className="text-2xl font-serif-display text-soot mb-2">{t('waitlist.pleaseLogIn')}</h1>
+        <h1 className="font-semibold text-2xl text-soot mb-2">{t('waitlist.pleaseLogIn')}</h1>
         <p className="text-sm text-moss mb-6">{t('waitlist.logInToViewAnd')}</p>
         <button
           type="button"
@@ -140,11 +141,12 @@ export default function WaitlistPage() {
   const isOrg = currentUser.role === 'organization';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-7">
       {/* Header & Breadcrumb */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-soot/8">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-semibold text-moss uppercase tracking-wider mb-1.5">
+      <PageIntro
+        icon={Clock}
+        eyebrow={
+          <span className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => navigate(isOrg ? 'org-dashboard' : 'ind-dashboard')}
@@ -152,81 +154,33 @@ export default function WaitlistPage() {
             >
               {t('waitlist.dashboard')}
             </button>
-            <span>/</span>
+            <span aria-hidden="true" className="text-moss/50">/</span>
             <span className="text-soot">{t('waitlist.priorityWaitlist')}</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-soot font-normal font-serif-display tracking-tight flex items-center gap-3">
-            <span>{t('waitlist.workspaceWaitlist')}</span>
-            <Clock className="text-emerald-700 w-7 h-7 shrink-0 hidden sm:inline" />
-          </h1>
-          <p className="text-moss text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-            {t('waitlist.trackYourQueuedPositionsAt')}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5">
+          </span>
+        }
+        title={t('waitlist.workspaceWaitlist')}
+        subtitle={t('waitlist.trackYourQueuedPositionsAt')}
+        actions={
           <button
             type="button"
             onClick={() => navigate('browse')}
-            className="btn-primary px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2 shadow-xs cursor-pointer"
+            className="btn-primary px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
           >
             <Building2 size={16} />
             <span>{t('waitlist.browseWorkspaces')}</span>
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* Metrics Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            label: 'Active Waitlists',
-            count: waitlistItems.length,
-            desc: 'Currently queued spaces',
-            icon: Clock,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: 'Queue Status',
-            count: waitlistItems.length > 0 ? '#1 Priority' : 'Inactive',
-            desc: 'Real-time FIFO queue order',
-            icon: Users,
-            iconBg: 'bg-blue-500/15 text-blue-800 border-blue-500/30',
-          },
-          {
-            label: 'Alert Channels',
-            count: 'SMS & Email',
-            desc: 'Immediate vacancy alerts',
-            icon: Bell,
-            iconBg: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
-          },
-          {
-            label: 'Reservation Window',
-            count: '15 Minutes',
-            desc: 'Guaranteed desk hold',
-            icon: Zap,
-            iconBg: 'bg-soot/10 text-soot border-soot/20',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 shadow-xs flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-2xl font-serif-display font-medium text-soot tracking-tight">
-                  {typeof stat.count === 'string' ? translateMessage(stat.count) : stat.count}
-                </div>
-                <div className="text-xs font-semibold text-soot mt-0.5">{translateMessage(stat.label)}</div>
-                <div className="text-[11px] text-moss">{translateMessage(stat.desc)}</div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <StatStrip
+        items={[
+          { key: 'active', label: translateMessage('Active Waitlists'), value: waitlistItems.length, hint: translateMessage('Currently queued spaces'), icon: Clock, tone: 'teal' },
+          { key: 'queue', label: translateMessage('Queue Status'), value: translateMessage(waitlistItems.length > 0 ? '#1 Priority' : 'Inactive'), hint: translateMessage('Real-time FIFO queue order'), icon: Users, tone: 'navy' },
+          { key: 'alerts', label: translateMessage('Alert Channels'), value: translateMessage('SMS & Email'), hint: translateMessage('Immediate vacancy alerts'), icon: Bell, tone: 'gold' },
+          { key: 'hold', label: translateMessage('Reservation Window'), value: translateMessage('15 Minutes'), hint: translateMessage('Guaranteed desk hold'), icon: Zap, tone: 'neutral' },
+        ]}
+      />
 
       {/* Search Bar */}
       {waitlistItems.length > 0 && (
@@ -237,7 +191,7 @@ export default function WaitlistPage() {
             placeholder={t('waitlist.searchWaitlistedSpacesByName')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full ps-10 pe-4 py-2.5 rounded-2xl bg-plaster-surface border border-soot/15 text-sm text-soot placeholder:text-moss/60 focus:outline-none focus:ring-2 focus:ring-soot/20"
+            className="w-full ps-10 pe-4 py-2.5 rounded-2xl bg-white border border-soot/[0.1] text-sm text-soot placeholder:text-moss/60 shadow-[0_1px_2px_rgba(19,43,71,0.04)] focus:outline-none focus:ring-4 focus:ring-accent/15 focus:border-accent"
           />
         </div>
       )}
@@ -245,12 +199,12 @@ export default function WaitlistPage() {
       {/* Main Content Area */}
       {waitlistItems.length === 0 ? (
         /* Empty State */
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-12 text-center shadow-xs max-w-2xl mx-auto space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs border border-soot/10">
-            <Clock size={32} className="text-emerald-800" />
+        <div className="bg-white rounded-[1.25rem] border border-dashed border-soot/15 p-10 sm:p-12 text-center max-w-2xl mx-auto space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-accent-soft flex items-center justify-center mx-auto">
+            <Clock size={30} className="text-eucalyptus-dark" />
           </div>
           <div>
-            <h2 className="text-2xl font-serif-display text-soot font-medium">{t('waitlist.noActiveWaitlists')}</h2>
+            <h2 className="text-xl sm:text-2xl text-soot font-semibold">{t('waitlist.noActiveWaitlists')}</h2>
             <p className="text-xs sm:text-sm text-moss mt-1.5 max-w-md mx-auto leading-relaxed">
               {t('waitlist.whenAWorkspaceReaches100')}
             </p>
@@ -267,7 +221,7 @@ export default function WaitlistPage() {
           </div>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-plaster-surface rounded-3xl border border-soot/12 p-10 text-center shadow-xs text-moss">
+        <div className="bg-white rounded-[1.25rem] border border-dashed border-soot/15 p-10 text-center text-moss">
           <Search size={28} className="mx-auto mb-2 opacity-40" />
           <p className="text-sm font-medium">{t('waitlist.noWaitlistEntriesMatchYour')}</p>
           <button
@@ -286,7 +240,7 @@ export default function WaitlistPage() {
             return (
               <div
                 key={item.spaceId}
-                className="bg-plaster-surface rounded-3xl border border-soot/12 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+                className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] hover:shadow-ambient transition-all flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
               >
                 {/* Space Media & Info */}
                 <div className="flex items-start gap-4 min-w-0 flex-1">
@@ -380,12 +334,12 @@ export default function WaitlistPage() {
       )}
 
       {/* How Priority Waitlist Works Info Box */}
-      <div className="bg-[#FFFFFF] rounded-3xl border border-soot/12 p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-[1.25rem] border border-soot/[0.08] p-6 sm:p-8 space-y-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
         <div>
-          <span className="text-xs font-bold text-moss uppercase tracking-wider block mb-1">
+          <span className="text-xs font-bold text-moss block mb-1">
             {t('waitlist.fairTransparentAccess')}
           </span>
-          <h2 className="text-xl sm:text-2xl font-serif-display text-soot">{t('waitlist.howThePriorityWaitlistSystem')}</h2>
+          <h2 className="font-semibold text-xl sm:text-2xl text-soot">{t('waitlist.howThePriorityWaitlistSystem')}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -400,7 +354,7 @@ export default function WaitlistPage() {
           </div>
 
           <div className="space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-800 flex items-center justify-center border border-blue-500/25">
+            <div className="w-10 h-10 rounded-xl bg-soot/[0.06] text-soot flex items-center justify-center border border-soot/10">
               <Bell size={20} />
             </div>
             <h4 className="font-semibold text-soot text-sm">{t('waitlist.2InstantVacancyAlert')}</h4>

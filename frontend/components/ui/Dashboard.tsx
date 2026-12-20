@@ -56,6 +56,50 @@ export function DashboardHeader({
   );
 }
 
+/**
+ * The title block for standalone pages (legal, loyalty, waitlist, notifications…) that can render for guests as
+ * well as inside the portal shell. Same look as DashboardHeader, but a plain div so the page keeps a single
+ * <header> landmark (the site's navbar or the portal top bar).
+ */
+export function PageIntro({
+  eyebrow,
+  badge,
+  title,
+  subtitle,
+  actions,
+  icon: Icon,
+}: {
+  eyebrow?: React.ReactNode;
+  badge?: React.ReactNode;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  actions?: React.ReactNode;
+  icon?: LucideIcon;
+}) {
+  return (
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex min-w-0 items-start gap-4">
+        {Icon && (
+          <span className="hidden sm:inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-soot text-white shadow-ambient">
+            <Icon size={22} aria-hidden="true" />
+          </span>
+        )}
+        <div className="min-w-0 space-y-2">
+          {(eyebrow || badge) && (
+            <div className="flex flex-wrap items-center gap-2.5">
+              {eyebrow && <span className="text-xs font-semibold text-eucalyptus-dark">{eyebrow}</span>}
+              {badge}
+            </div>
+          )}
+          <h1 className="text-[1.75rem] sm:text-4xl leading-tight font-semibold text-soot break-words">{title}</h1>
+          {subtitle && <p className="text-sm text-moss leading-relaxed max-w-2xl">{subtitle}</p>}
+        </div>
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-2.5 shrink-0">{actions}</div>}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Status pills                                                         */
 /* ------------------------------------------------------------------ */

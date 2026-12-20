@@ -60,7 +60,7 @@ export default function CompanyMemberFundsCard() {
   };
 
   return (
-    <div className="rounded-3xl border border-soot/12 bg-plaster-surface p-5 sm:p-6 shadow-2xs space-y-4" data-testid="member-funds-card">
+    <div className="rounded-[1.25rem] border border-soot/[0.08] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-4" data-testid="member-funds-card">
       <div className="flex items-start gap-3">
         <div className="w-11 h-11 rounded-2xl bg-soot text-plaster flex items-center justify-center shrink-0"><Gauge size={20} /></div>
         <div className="min-w-0">
@@ -69,7 +69,7 @@ export default function CompanyMemberFundsCard() {
         </div>
       </div>
 
-      <ul className="divide-y divide-soot/8 rounded-2xl border border-soot/10 bg-white overflow-hidden">
+      <ul className="divide-y divide-soot/8 rounded-[1.25rem] border border-soot/[0.08] bg-white overflow-hidden shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
         {rows.map((row) => (
           <li key={row.userId} className="flex items-center gap-3 px-4 py-3 flex-wrap">
             <div className="min-w-0 flex-1 basis-40">

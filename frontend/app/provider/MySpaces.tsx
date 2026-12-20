@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import UnitsEditor from '@/components/spaces/UnitsEditor';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
 import { Space, SpaceType, SpaceCategory, ALL_SPACE_TYPES, isHourlyOnlySpace, isOfficeSpace, isHourlyAllowed, getSpaceCategory, SAUDI_CITIES, SAUDI_CITIES_DATA, AmenityRequest, hhmmTo12h } from '@/types';
 import Modal from '@/components/ui/Modal';
 
@@ -504,75 +505,24 @@ function ProviderMySpacesContent() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <span className="text-xs font-semibold text-eucalyptus-dark block mb-1.5">
-            {t('mySpaces.eyebrow')}
-          </span>
-          <h1 className="text-[1.75rem] sm:text-4xl leading-tight text-soot font-semibold">
-            {t('mySpaces.title')}
-          </h1>
-          <p className="text-moss text-sm mt-1">{t('mySpaces.subtitle')}</p>
-        </div>
-
-        <button type="button" onClick={openAdd} className="btn-primary">
-          <Plus size={17} className="text-[#FFFFFF]/80" />
-          <span>{t('mySpaces.addSpace')}</span>
-        </button>
-      </div>
-
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: t('mySpaces.totalSpaces'),
-            count: mySpaces.length,
-            badge: 'bg-soot/10 text-soot border border-soot/15',
-            icon: Building2,
-            iconBg: 'bg-soot text-plaster border-soot/20',
-          },
-          {
-            label: t('mySpaces.visibleListings'),
-            count: visibleCount,
-            badge: 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30',
-            icon: Eye,
-            iconBg: 'bg-emerald-500/15 text-emerald-800 border-emerald-500/30',
-          },
-          {
-            label: t('mySpaces.hiddenSpaces'),
-            count: hiddenCount,
-            badge: 'bg-amber-500/15 text-amber-800 border border-amber-500/30',
-            icon: EyeOff,
-            iconBg: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
-          },
-          {
-            label: t('mySpaces.fullyBooked'),
-            count: fullyBookedCount,
-            badge: 'bg-red-500/15 text-red-700 border border-red-500/30',
-            icon: AlertCircle,
-            iconBg: 'bg-red-500/15 text-red-700 border-red-500/30',
-          },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3.5">
-              <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-2xs ${stat.iconBg}`}>
-                <stat.icon size={20} />
-              </div>
-              <div>
-                <div className="text-3xl text-soot font-semibold">{stat.count}</div>
-                <div className="text-xs font-medium text-moss mt-0.5">{stat.label}</div>
-              </div>
-            </div>
-            <span className={`text-xs px-2.5 py-1 rounded-full font-semibold shadow-2xs ${stat.badge}`}>
-              {Math.round((stat.count / (mySpaces.length || 1)) * 100)}%
-            </span>
-          </div>
-        ))}
-      </div>
+      <PortalHero
+        icon={Building2}
+        eyebrow={t('mySpaces.eyebrow')}
+        title={t('mySpaces.title')}
+        subtitle={t('mySpaces.subtitle')}
+        actions={
+          <button type="button" onClick={openAdd} className={heroPrimaryBtn}>
+            <Plus size={17} />
+            <span>{t('mySpaces.addSpace')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'total', icon: Building2, label: t('mySpaces.totalSpaces'), value: mySpaces.length },
+          { key: 'visible', icon: Eye, label: t('mySpaces.visibleListings'), value: visibleCount, hint: `${Math.round((visibleCount / (mySpaces.length || 1)) * 100)}%` },
+          { key: 'hidden', icon: EyeOff, label: t('mySpaces.hiddenSpaces'), value: hiddenCount, hint: `${Math.round((hiddenCount / (mySpaces.length || 1)) * 100)}%` },
+          { key: 'full', icon: AlertCircle, label: t('mySpaces.fullyBooked'), value: fullyBookedCount, accent: fullyBookedCount > 0 ? 'alert' : undefined },
+        ]}
+      />
 
       {/* Category Tabs: All, Offices, Halls, Theaters */}
       <div className="flex flex-wrap gap-2.5">
@@ -588,17 +538,17 @@ function ProviderMySpacesContent() {
               key={tab.id}
               type="button"
               onClick={() => setCategoryFilter(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-2 h-11 ps-4 pe-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                 isSelected
-                  ? 'bg-soot text-plaster shadow-xs'
-                  : 'bg-plaster-surface border border-soot/10 text-moss hover:text-soot hover:border-soot/30'
+                  ? 'bg-soot border-soot text-white shadow-ambient'
+                  : 'bg-white border-soot/[0.1] text-moss hover:text-soot hover:border-eucalyptus/40'
               }`}
             >
               <tab.icon size={15} />
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                  isSelected ? 'bg-plaster/20 text-plaster' : 'bg-plaster-dark/60 text-soot'
+                className={`min-w-7 h-7 px-2 inline-flex items-center justify-center text-[11px] rounded-full font-semibold ${
+                  isSelected ? 'bg-white/15 text-white' : 'bg-accent-soft text-eucalyptus-dark'
                 }`}
               >
                 {tab.count}
@@ -609,7 +559,7 @@ function ProviderMySpacesContent() {
       </div>
 
       {/* Search & Custom City Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-plaster-surface p-3 rounded-2xl border border-soot/10 shadow-2xs relative z-30">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-3 sm:p-4 rounded-[1.25rem] border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] relative z-30">
         <div className="relative flex-1">
           <Search size={16} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss" />
           <input
@@ -617,7 +567,7 @@ function ProviderMySpacesContent() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('mySpaces.searchPlaceholder')}
-            className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-soot/12 bg-plaster-dark/30 text-soot text-sm placeholder:text-moss/70 outline-none focus:border-eucalyptus focus:bg-plaster-surface transition-all"
+            className="w-full h-11 ps-10 pe-4 rounded-xl border border-soot/[0.1] bg-plaster text-soot text-sm placeholder:text-moss/60 outline-none focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15 transition-all"
           />
         </div>
 
@@ -781,7 +731,7 @@ function ProviderMySpacesContent() {
                             ? 'bg-red-500'
                             : (space.availableCapacity ?? 0) <= 5
                             ? 'bg-amber-500'
-                            : 'bg-[#18456E]'
+                            : 'bg-soot-light'
                         }`}
                         style={{ width: `${Math.min(100, Math.max(0, occupancyRatio))}%` }}
                       />
@@ -1215,7 +1165,7 @@ function ProviderMySpacesContent() {
                     ? t('mySpaces.ratesGroup', { category: getSpaceCategory(form.type).toUpperCase() })
                     : t('mySpaces.ratesOffice')}
                 </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF3F5] text-soot">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-mist-light text-soot">
                   {isHourlyAllowed(form.type)
                     ? t('mySpaces.ratesBadgeAll')
                     : t('mySpaces.ratesBadgeNoHourly')}

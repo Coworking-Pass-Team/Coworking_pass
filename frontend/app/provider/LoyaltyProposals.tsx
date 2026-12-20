@@ -19,6 +19,7 @@ import {
   Gift
 } from 'lucide-react';
 import { useApp } from '@/app/store';
+import { PortalHero, heroPrimaryBtn } from '@/components/ui/PortalKit';
 import { LoyaltyRule, LoyaltyRuleType, ApprovalStatus } from '@/types';
 import Modal from '@/components/ui/Modal';
 
@@ -149,97 +150,34 @@ export default function ProviderLoyaltyProposals() {
 
   return (
     <div className="portal-page max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2 border-b border-soot/8">
-        <div>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-xs font-semibold text-moss bg-soot/5 px-2.5 py-0.5 rounded-md">
-              {t('prov.loy.spacePartnerRewardsProgram')}
-            </span>
-            <span className="text-xs font-medium text-emerald-800 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-              {t('prov.loy.adminModerated')}
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-soot flex items-center gap-3 font-semibold">
-            <span>{t('prov.loy.loyaltyPointsProposals')}</span>
-            <Sparkles className="text-emerald-700 w-7 h-7 shrink-0 hidden sm:inline" />
-          </h1>
-          <p className="text-moss text-sm mt-1 max-w-2xl">
-            {t('prov.loy.proposeCustomPointsEarningRules')}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => handleOpenModal()}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-soot text-plaster hover:bg-soot/90 text-sm font-medium transition-colors cursor-pointer shrink-0"
-        >
-          <Plus size={16} />
-          <span>{t('prov.loy.proposeNewRule')}</span>
-        </button>
-      </div>
-
-      {/* Metrics Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-soot/10 text-soot border border-soot/15 shrink-0">
-              <Award size={20} />
-            </div>
-            <div>
-              <div className="text-2xl font-semibold text-soot tracking-tight font-sans">{totalProposals}</div>
-              <div className="text-xs font-medium text-moss mt-0.5">{t('prov.loy.totalProposals')}</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-emerald-500/15 text-emerald-800 border border-emerald-500/30 shrink-0">
-              <CheckCircle2 size={20} />
-            </div>
-            <div>
-              <div className="text-2xl font-semibold text-emerald-800 tracking-tight font-sans">
-                {approvedProposals.length}
-              </div>
-              <div className="text-xs font-medium text-moss mt-0.5">{t('prov.loy.approvedActive')}</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-amber-500/15 text-amber-800 border border-amber-500/30 shrink-0">
-              <Clock size={20} />
-            </div>
-            <div>
-              <div className="text-2xl font-semibold text-amber-800 tracking-tight font-sans">
-                {pendingProposals.length}
-              </div>
-              <div className="text-xs font-medium text-moss mt-0.5">{t('prov.loy.underAdminReview')}</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-5 shadow-xs hover:shadow-md transition-all">
-          <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-rose-500/15 text-rose-800 border border-rose-500/30 shrink-0">
-              <XCircle size={20} />
-            </div>
-            <div>
-              <div className="text-2xl font-semibold text-rose-800 tracking-tight font-sans">
-                {rejectedProposals.length}
-              </div>
-              <div className="text-xs font-medium text-moss mt-0.5">{t('prov.loy.rejectedProposals')}</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PortalHero
+        icon={Sparkles}
+        eyebrow={t('prov.loy.spacePartnerRewardsProgram')}
+        badge={
+          <span className="text-[11px] font-semibold text-white/85 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15">
+            {t('prov.loy.adminModerated')}
+          </span>
+        }
+        title={t('prov.loy.loyaltyPointsProposals')}
+        subtitle={t('prov.loy.proposeCustomPointsEarningRules')}
+        actions={
+          <button type="button" onClick={() => handleOpenModal()} className={heroPrimaryBtn}>
+            <Plus size={16} />
+            <span>{t('prov.loy.proposeNewRule')}</span>
+          </button>
+        }
+        stats={[
+          { key: 'all', icon: Award, label: t('prov.loy.totalProposals'), value: totalProposals, active: statusFilter === 'ALL', onClick: () => setStatusFilter('ALL') },
+          { key: 'approved', icon: CheckCircle2, label: t('prov.loy.approvedActive'), value: approvedProposals.length, active: statusFilter === 'APPROVED', onClick: () => setStatusFilter('APPROVED') },
+          { key: 'pending', icon: Clock, label: t('prov.loy.underAdminReview'), value: pendingProposals.length, accent: pendingProposals.length > 0 ? 'alert' : undefined, active: statusFilter === 'PENDING_APPROVAL', onClick: () => setStatusFilter('PENDING_APPROVAL') },
+          { key: 'rejected', icon: XCircle, label: t('prov.loy.rejectedProposals'), value: rejectedProposals.length, active: statusFilter === 'REJECTED', onClick: () => setStatusFilter('REJECTED') },
+        ]}
+      />
 
       {/* Toolbar & Filters */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 bg-soot/5 rounded-2xl overflow-x-auto">
+          <div className="flex items-center gap-1 p-1.5 bg-white border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)] rounded-2xl overflow-x-auto">
             {(
               [
                 { key: 'ALL', label: 'All Proposals', count: totalProposals },
@@ -256,8 +194,8 @@ export default function ProviderLoyaltyProposals() {
                   onClick={() => setStatusFilter(tab.key)}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-white text-soot shadow-xs font-bold'
-                      : 'text-moss hover:text-soot hover:bg-white/50'
+                      ? 'bg-soot text-white font-semibold'
+                      : 'text-moss hover:text-soot hover:bg-plaster'
                   }`}
                 >
                   <span>{translateMessage(tab.label)}</span>
@@ -301,7 +239,7 @@ export default function ProviderLoyaltyProposals() {
       {/* Proposals List */}
       {filteredProposals.length === 0 ? (
         <div className="bg-plaster-surface rounded-[1.25rem] border border-soot/[0.08] p-12 text-center shadow-2xs space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#E4F4F2] text-soot flex items-center justify-center mx-auto shadow-2xs">
+          <div className="w-14 h-14 rounded-2xl bg-accent-soft text-soot flex items-center justify-center mx-auto shadow-2xs">
             <Sparkles size={26} className="text-moss" />
           </div>
           <div className="max-w-md mx-auto">
@@ -377,7 +315,7 @@ export default function ProviderLoyaltyProposals() {
                       className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-full font-semibold ${
                         isEarning
                           ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
-                          : 'bg-blue-500/15 text-blue-800 border border-blue-500/30'
+                          : 'bg-soot/[0.06] text-soot border border-soot/15'
                       }`}
                     >
                       {isEarning ? <Coins size={12} /> : <Gift size={12} />}
@@ -483,7 +421,7 @@ export default function ProviderLoyaltyProposals() {
                 onClick={() => setRuleType('EARNING')}
                 className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   ruleType === 'EARNING'
-                    ? 'bg-[#E4F2F0] border-emerald-700/40 text-soot shadow-xs'
+                    ? 'bg-accent-soft border-emerald-700/40 text-soot shadow-xs'
                     : 'bg-white border-soot/12 text-moss hover:bg-soot/5'
                 }`}
               >
@@ -501,12 +439,12 @@ export default function ProviderLoyaltyProposals() {
                 onClick={() => setRuleType('REDEMPTION')}
                 className={`p-3.5 rounded-2xl border text-start transition-all cursor-pointer ${
                   ruleType === 'REDEMPTION'
-                    ? 'bg-[#E4F2F0] border-emerald-700/40 text-soot shadow-xs'
+                    ? 'bg-accent-soft border-emerald-700/40 text-soot shadow-xs'
                     : 'bg-white border-soot/12 text-moss hover:bg-soot/5'
                 }`}
               >
                 <div className="flex items-center gap-2 font-bold text-xs text-soot">
-                  <Gift size={15} className="text-blue-600" />
+                  <Gift size={15} className="text-soot-light" />
                   <span>{t('prov.loy.redemptionDiscount')}</span>
                 </div>
                 <p className="text-[11px] text-moss mt-1">
@@ -598,7 +536,7 @@ export default function ProviderLoyaltyProposals() {
           </div>
 
           {/* Live Preview Inside Modal */}
-          <div className="p-4 rounded-2xl bg-[#F2EFE2] border border-soot/10 space-y-2">
+          <div className="p-4 rounded-2xl bg-plaster-dark border border-soot/10 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold text-soot">
               <Info size={14} className="text-moss" />
               <span>{t('prov.loy.liveProposalSummaryPreview')}</span>

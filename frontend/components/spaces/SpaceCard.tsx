@@ -60,7 +60,7 @@ export default function SpaceCard({ space, distance, onSelect }: SpaceCardProps)
 
   return (
     <div
-      className="bg-white rounded-[28px] p-2.5 shadow-xs hover:shadow-float hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-zinc-200/70 flex flex-col justify-between active:scale-[0.99] w-full"
+      className="bg-white rounded-[1.5rem] p-2.5 shadow-xs hover:shadow-float hover:-translate-y-1.5 transition-all duration-300 cursor-pointer group border border-soot/[0.08] flex flex-col justify-between active:scale-[0.99] w-full"
       onClick={() => onSelect(space)}
     >
       {/* Image Thumbnail */}
@@ -163,13 +163,13 @@ export default function SpaceCard({ space, distance, onSelect }: SpaceCardProps)
             {amenitiesList.slice(0, 3).map(a => (
               <span
                 key={typeof a === 'string' ? a : (a as any)?.name}
-                className="text-[11px] px-2.5 py-1 rounded-full bg-zinc-100 text-soot-light font-medium"
+                className="text-[11px] px-2.5 py-1 rounded-full bg-plaster-dark text-soot-light font-medium"
               >
                 {st.amenity(typeof a === 'string' ? a : (a as any)?.name)}
               </span>
             ))}
             {amenitiesList.length > 3 && (
-              <span className="text-[11px] px-2 py-1 rounded-full bg-zinc-100 text-moss font-medium">
+              <span className="text-[11px] px-2 py-1 rounded-full bg-plaster-dark text-moss font-medium">
                 +{amenitiesList.length - 3}
               </span>
             )}
@@ -183,14 +183,14 @@ export default function SpaceCard({ space, distance, onSelect }: SpaceCardProps)
         </div>
 
         {/* Crowding Indicator Progress Bar Matching Screenshot */}
-        <div className="space-y-1.5 pt-3 border-t border-zinc-200/70">
+        <div className="space-y-1.5 pt-3 border-t border-soot/[0.08]">
           <div className="flex items-center justify-between text-xs">
             <span className="text-moss font-normal">{t('space.capacity')}</span>
             <span className={`font-semibold text-xs ${crowding.textColor}`}>
               {t(('crowding.' + crowding.level) as never)}
             </span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-zinc-200 overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-soot/[0.1] overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-500 ${crowding.barColor}`}
               style={{

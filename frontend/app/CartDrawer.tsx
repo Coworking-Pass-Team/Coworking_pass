@@ -140,7 +140,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       />
 
       {/* Slide-over Panel */}
-      <div className="relative z-10 w-full max-w-md h-full bg-plaster-surface border-s border-soot/12 shadow-2xl flex flex-col justify-between animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
+      <div className="relative z-10 w-full max-w-md h-full bg-plaster border-s border-soot/[0.08] shadow-float flex flex-col justify-between animate-in slide-in-from-right rtl:slide-in-from-left duration-200">
 
         {/* Header */}
         <div className="p-6 bg-plaster-dark/30 border-b border-soot/10 flex items-center justify-between shrink-0">
@@ -161,7 +161,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
             )}
 
             <div>
-              <h2 className="text-xl font-normal text-soot font-serif-display">
+              <h2 className="font-semibold text-xl text-soot">
                 {step === 'cart' ? t('cart.title') : t('cart.reviewTitle')}
               </h2>
               <p className="text-xs text-moss">
@@ -223,7 +223,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 {cart.map((item) => (
                   <div
                     key={item.id}
-                    className="bg-white rounded-2xl border border-soot/10 p-4 shadow-2xs space-y-3 relative group"
+                    className="bg-white rounded-2xl border border-soot/[0.08] p-4 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3 relative group"
                   >
                     {/* Space Info Header */}
                     <div className="flex items-start justify-between gap-3">
@@ -239,7 +239,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                             <MapPin size={11} className="shrink-0" />
                             <span className="truncate">{st.bookingCity(item)}</span>
                             <span className="mx-1">•</span>
-                            <span className="font-semibold uppercase text-[10px] text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                            <span className="font-semibold text-[11px] text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                               {t(`bf.planName.${item.plan}` as never)}
                             </span>
                           </div>
@@ -357,7 +357,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               {cart.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="bg-white rounded-2xl border border-soot/12 p-4 shadow-2xs space-y-3"
+                  className="bg-white rounded-2xl border border-soot/[0.08] p-4 shadow-[0_1px_2px_rgba(19,43,71,0.04)] space-y-3"
                 >
                   <div className="flex items-center justify-between border-b border-soot/8 pb-2.5">
                     <div className="flex items-center gap-2">
@@ -368,7 +368,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                         {st.bookingName(item)}
                       </h4>
                     </div>
-                    <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-moss/10 text-moss">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-moss/10 text-moss">
                       {item.plan === 'daily' ? t((item.durationDays || 1) === 1 ? 'cart.dailyDaysCap' : 'cart.dailyDaysCapMany', { count: item.durationDays || 1 }) : t(('booking.planPass.' + item.plan) as never)}
                     </span>
                   </div>
@@ -435,7 +435,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
             {/* Loyalty Points Redemption Widget */}
             {totalAmount > 0 && currentUser && availablePoints >= 100 && maxRedeemablePoints >= 100 && (
-              <div className="bg-gradient-to-r from-amber-500/10 to-amber-600/10 border border-amber-500/30 rounded-2xl p-4 space-y-2">
+              <div className="bg-brand-gold-soft border border-brand-gold/30 rounded-2xl p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Award size={18} className="text-amber-700" />
@@ -542,7 +542,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 </div>
               )}
               <div className="flex justify-between text-sm pt-2 border-t border-soot/10 font-bold items-center">
-                <span className="text-soot font-serif-display text-base">
+                <span className="font-semibold text-soot text-base">
                   {totalAmount === 0 && hasActiveSubscription ? t('cart.passCoverage') : t('cart.totalAmount')}
                 </span>
                 {finalTotalAmount === 0 ? (
@@ -553,7 +553,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                       : walletDeduction > 0 ? translateMessage('Paid with Wallet') : t('cart.zeroToPayPlan')}
                   </span>
                 ) : (
-                  <span className="text-soot font-serif-display text-lg text-emerald-900">
+                  <span className="font-semibold text-soot text-lg text-emerald-900">
                     {t('common.sar')} {finalTotalAmount.toLocaleString()}
                   </span>
                 )}
@@ -592,7 +592,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 <button
                   type="button"
                   onClick={handleFinalCheckout}
-                  className="flex-1 btn-primary justify-center py-3 text-sm shadow-md cursor-pointer bg-emerald-900 hover:bg-emerald-950 text-white"
+                  className="flex-1 btn-primary justify-center py-3 text-sm shadow-md cursor-pointer bg-soot hover:bg-soot-light text-white"
                 >
                   <CreditCard size={16} />
                   <span>

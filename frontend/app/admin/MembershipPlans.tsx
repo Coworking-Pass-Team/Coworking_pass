@@ -26,8 +26,10 @@ import {
   MembershipPlan 
 } from '@/services/api';
 import Modal from '@/components/ui/Modal';
+import PriceTag from '@/components/ui/PriceTag';
+import { PortalHero, SegmentTabs, Toolbar, heroGhostBtn, heroPrimaryBtn, portalPageClass, toolbarInputClass } from '@/components/ui/PortalKit';
 
-export default function MembershipPlansAdmin() {
+export default function MembershipPlansAdmin({ embedded = false }: { embedded?: boolean } = {}) {
   const { t, translateMessage, formatDate } = useI18n();
   const { showToast } = useApp();
   const [plans, setPlans] = useState<MembershipPlan[]>([]);
@@ -178,85 +180,61 @@ export default function MembershipPlansAdmin() {
   });
 
   return (
-    <div className="space-y-6">
-      {/* Header and Action Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-[1.25rem] p-6 sm:p-7 border border-soot/[0.08] shadow-[0_1px_2px_rgba(19,43,71,0.04)]">
-        <div>
-          <div className="flex items-center gap-2 text-moss text-xs font-semibold mb-1">
-            <CreditCard size={14} className="text-emerald-700" />
-            <span>{t('admin.mp.productCatalog')}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl text-soot font-semibold">
-            {t('admin.mp.membershipPlans')}
-          </h2>
-          <p className="text-xs sm:text-sm text-moss mt-1">
-            {t('admin.mp.configureB2cIndividualPassesAnd')}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={fetchPlans}
-            className="p-2.5 rounded-xl border border-soot/12 text-moss hover:text-soot hover:bg-soot/5 transition-colors cursor-pointer"
-            title={t('admin.mp.refreshPlansList')}
-          >
-            <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsCreateModalOpen(true)}
-            className="btn-primary py-2.5 px-4 text-xs sm:text-sm flex items-center gap-2 shadow-xs cursor-pointer"
-          >
-            <Plus size={16} />
-            <span>{t('admin.mp.createPlan')}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#F8FAFC] p-3 rounded-2xl border border-soot/8">
-        <div className="flex items-center gap-1.5 w-full sm:w-auto">
-          {(['ALL', 'B2C', 'B2B'] as const).map(t => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setFilterType(t)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                filterType === t
-                  ? 'bg-soot text-plaster shadow-xs'
-                  : 'text-moss hover:text-soot hover:bg-soot/5'
-              }`}
-            >
-              {t === 'ALL' ? translateMessage('All Audiences') : t === 'B2C' ? translateMessage('B2C (Individual)') : translateMessage('B2B (Corporate)')}
+    <div className={embedded ? 'space-y-6' : portalPageClass}>
+      <PortalHero
+        variant={embedded ? 'panel' : 'hero'}
+        icon={CreditCard}
+        eyebrow={t('admin.mp.productCatalog')}
+        title={t('admin.mp.membershipPlans')}
+        subtitle={t('admin.mp.configureB2cIndividualPassesAnd')}
+        actions={
+          <>
+            <button type="button" onClick={fetchPlans} className={heroGhostBtn} title={t('admin.mp.refreshPlansList')} aria-label={t('admin.mp.refreshPlansList')}>
+              <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
             </button>
-          ))}
-        </div>
+            <button type="button" onClick={() => setIsCreateModalOpen(true)} className={heroPrimaryBtn}>
+              <Plus size={16} />
+              <span>{t('admin.mp.createPlan')}</span>
+            </button>
+          </>
+        }
+        stats={[
+          { key: 'all', icon: Tag, label: translateMessage('All Audiences'), value: plans.length, onClick: () => setFilterType('ALL'), active: filterType === 'ALL' },
+          { key: 'b2c', icon: Users, label: translateMessage('B2C (Individual)'), value: plans.filter(p => p.type !== 'B2B').length, onClick: () => setFilterType('B2C'), active: filterType === 'B2C' },
+          { key: 'b2b', icon: Building2, label: translateMessage('B2B (Corporate)'), value: plans.filter(p => p.type === 'B2B').length, onClick: () => setFilterType('B2B'), active: filterType === 'B2B' },
+          { key: 'top', icon: Sparkles, label: t('portal.mp.topPrice'), value: <PriceTag amount={plans.reduce((m, p) => Math.max(m, Number(p.price) || 0), 0)} />, accent: 'gold' },
+        ]}
+      />
 
-        <div className="relative w-full sm:w-64">
-          <div className="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none text-moss">
-            <Search size={14} />
-          </div>
+      <Toolbar className="md:justify-between">
+        <SegmentTabs
+          className="border-0 shadow-none p-0 bg-transparent"
+          ariaLabel={t('admin.mp.membershipPlans')}
+          items={(['ALL', 'B2C', 'B2B'] as const).map(k => ({ id: k, label: k === 'ALL' ? translateMessage('All Audiences') : k === 'B2C' ? translateMessage('B2C (Individual)') : translateMessage('B2B (Corporate)') }))}
+          value={filterType}
+          onChange={setFilterType}
+        />
+        <div className="relative w-full md:w-72">
+          <Search size={14} className="absolute start-3.5 top-1/2 -translate-y-1/2 text-moss pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('admin.mp.searchPlans')}
-            className="w-full ps-9 pe-3 py-1.5 text-xs rounded-xl bg-white border border-soot/12 text-soot placeholder:text-moss/60 focus:outline-none focus:ring-2 focus:ring-eucalyptus"
+            className={toolbarInputClass}
           />
         </div>
-      </div>
+      </Toolbar>
 
       {/* Plans Grid */}
       {loading && plans.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-3xl border border-soot/8">
+        <div className="text-center py-16 bg-white rounded-[1.25rem] border border-soot/[0.08]">
           <RefreshCw size={24} className="animate-spin text-moss mx-auto mb-2" />
           <p className="text-xs text-moss font-medium">{t('admin.mp.loadingMembershipPlans')}</p>
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="text-center py-16 bg-white rounded-3xl border border-soot/8">
-          <Tag size={28} className="text-moss/50 mx-auto mb-2" />
+        <div className="text-center py-16 bg-white rounded-[1.25rem] border border-dashed border-soot/15">
+          <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-eucalyptus-dark"><Tag size={24} aria-hidden="true" /></span>
           <h3 className="text-base font-semibold text-soot">{t('admin.mp.noMembershipPlansFound')}</h3>
           <p className="text-xs text-moss mt-1">{translateMessage('Try adjusting your search query or click "Create Plan" above.')}</p>
         </div>
@@ -265,74 +243,53 @@ export default function MembershipPlansAdmin() {
           {filteredPlans.map(plan => {
             const isB2B = plan.type === 'B2B';
             return (
-              <div 
+              <article
                 key={plan.id}
-                className="bg-white rounded-3xl p-6 border border-soot/10 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group relative"
+                className="group flex flex-col overflow-hidden rounded-[1.5rem] border border-soot/[0.08] bg-white shadow-[0_1px_2px_rgba(19,43,71,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-ambient"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                      isB2B 
-                        ? 'bg-soot text-plaster' 
-                        : 'bg-eucalyptus/20 text-soot border border-eucalyptus/30'
-                    }`}>
+                <div className={`relative overflow-hidden p-5 text-white ${isB2B ? 'ui-hero-gradient' : 'bg-gradient-to-br from-eucalyptus to-eucalyptus-dark'}`}>
+                  <span aria-hidden="true" className="pointer-events-none absolute -top-14 -end-14 h-36 w-36 rounded-full border border-white/15" />
+                  <div className="relative flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
                       {isB2B ? <Building2 size={12} /> : <Users size={12} />}
                       <span>{translateMessage(plan.type)} {translateMessage(isB2B ? 'Corporate' : 'Individual')}</span>
                     </span>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenEdit(plan)}
-                        className="p-1.5 rounded-lg text-moss hover:text-soot hover:bg-soot/5 transition-colors cursor-pointer"
-                        title={t('admin.mp.editPlanPut')}
-                      >
+                    <div className="flex items-center gap-1">
+                      <button type="button" onClick={() => handleOpenEdit(plan)} className="rounded-lg p-1.5 text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" title={t('admin.mp.editPlanPut')} aria-label={t('admin.mp.editPlanPut')}>
                         <Edit3 size={14} />
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeletePlan(plan)}
-                        className="p-1.5 rounded-lg text-moss hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                        title={t('admin.mp.deletePlan')}
-                      >
+                      <button type="button" onClick={() => handleDeletePlan(plan)} className="rounded-lg p-1.5 text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" title={t('admin.mp.deletePlan')} aria-label={t('admin.mp.deletePlan')}>
                         <Trash2 size={14} />
                       </button>
                     </div>
                   </div>
-
-                  <h3 className="text-xl text-soot group-hover:text-emerald-900 transition-colors font-semibold">
-                    {translateMessage(plan.planName)}
-                  </h3>
-
-                  <div className="mt-4 mb-5 pb-4 border-b border-soot/8">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl text-soot font-semibold">
-                        {t('common.sar')} {plan.price.toLocaleString()}
-                      </span>
-                      <span className="text-xs text-moss">{t('admin.mp.plan')}</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 text-xs text-moss">
-                    <div className="flex items-center justify-between">
-                      <span>{t('admin.mp.totalVisitsAllowed')}</span>
-                      <span className="font-semibold text-soot">{translateMessage(`${plan.totalVisitsAllowed} visits`)}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>{t('admin.mp.networkAccess')}</span>
-                      <span className="font-semibold text-emerald-800">{t('admin.mp.allPartnerSpaces')}</span>
-                    </div>
+                  <h3 className="relative mt-4 text-lg font-semibold leading-snug">{translateMessage(plan.planName)}</h3>
+                  <div className="relative mt-2 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-semibold"><PriceTag amount={Number(plan.price) || 0} /></span>
+                    <span className="text-xs text-white/70">{t('admin.mp.plan')}</span>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-soot/6 flex items-center justify-between text-[11px] text-moss">
-                  <span className="flex items-center gap-1 text-emerald-700 font-medium">
-                    <CheckCircle2 size={13} />
-                    {t('admin.mp.activeInApi')}
-                  </span>
-                  <span className="font-mono text-[10px] text-moss/70">ID: {plan.id.slice(0, 8)}</span>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <dl className="space-y-2.5 text-xs text-moss">
+                    <div className="flex items-center justify-between gap-3">
+                      <dt>{t('admin.mp.totalVisitsAllowed')}</dt>
+                      <dd className="font-semibold text-soot">{translateMessage(`${plan.totalVisitsAllowed} visits`)}</dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <dt>{t('admin.mp.networkAccess')}</dt>
+                      <dd className="font-semibold text-eucalyptus-dark">{t('admin.mp.allPartnerSpaces')}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-5 flex items-center justify-between border-t border-soot/[0.06] pt-3 text-[11px] text-moss">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 font-semibold text-eucalyptus-dark">
+                      <CheckCircle2 size={12} />
+                      {t('admin.mp.activeInApi')}
+                    </span>
+                    <span className="font-mono text-moss/70" dir="ltr">#{plan.id.slice(0, 8)}</span>
+                  </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
