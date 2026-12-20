@@ -6,28 +6,28 @@ Deck.slots.act3 = function (B) {
       {
         headline: "رحلة العميل في 4 خطوات",
         accent: "تجربة سريعة وواضحة من البحث حتى الدخول بـ QR",
-        lead: "صُمّمت واجهة العميل لتقليل خطوات الحجز وإزالة أي غموض في السعة أو السعر أو آلية الدخول للمساحة.",
+        lead: "صُمّمت واجهة العميل لتختصر الحجز في أربع خطوات متتالية، وتعرض في كل خطوة السعة والسعر وطريقة الدخول بوضوح، حتى لا يحتاج العميل للتواصل مع المساحة قبل وصوله.",
         points: [
-          ["1 · اكتشاف ومقارنة فورية", "تصفية المساحات حسب المدينة ونوع المساحة (مكاتب، قاعات، مسارح) مع مؤشر السعة اللحظي."],
-          ["2 · اختيار القسم والجلسة", "تحديد الغرفة المطلوبة والمدة أو جلسة الساعتين بدقة مع عرض السعر النهائي الشامل."],
-          ["3 · الدفع والدخول عبر QR", "تأكيد فوري عبر المحفظة أو الباقة مع إصدار تذكرة QR رقمية وكسب نقاط الولاء تلقائياً."]
+          ["1 · البحث والمقارنة", "يصفّي العميل المساحات حسب المدينة ونوع المساحة (مكتب مشترك، مكتب خاص، قاعة، مسرح)، ويرى مؤشر السعة المتاحة لكل مساحة لحظياً."],
+          ["2 · اختيار القسم والجلسة", "يحدد الغرفة أو القسم المطلوب والمدة أو جلسة الساعتين، وتعرض المنصة السعر النهائي الشامل قبل الانتقال للدفع دون أي رسوم مفاجئة."],
+          ["3 · الدفع ثم الدخول برمز QR", "يؤكد الحجز فوراً من المحفظة أو من رصيد الباقة، فتصدر تذكرة QR رقمية يمسحها الشريك عند الوصول، ويكسب العميل نقاط ولاء تلقائياً."]
         ],
         form: 6,
-        en: "Walk through the 4-step customer journey: filter by city and space type with live capacity bars, choose the exact section and time slot, pay via wallet or pass, and check in seamlessly via QR code while earning loyalty points.",
-        ar: "تختصر تجربة العميل الرحلة في 4 خطوات: البحث والتصفية بالمدينة ونوع المساحة مع رؤية السعة اللحظية، اختيار القسم والوقت المناسب، الدفع بالمحفظة أو الباقة، ثم الدخول مباشرة برمز QR مع كسب نقاط الولاء."
+        en: "Here is the customer journey in four steps, shown on the strip below the model: search, compare, book, and enter with QR. The customer filters by city and space type and sees live capacity for each venue. Next they pick the exact room or section and the duration or two-hour session, and the final all-inclusive price appears before checkout. Payment comes from the wallet or the pass balance, a digital QR ticket is issued immediately, the partner scans it on arrival, and loyalty points are added automatically.",
+        ar: "هذه رحلة العميل في أربع خطوات كما في الشريط أسفل المجسّم: البحث، المقارنة، الحجز، ثم الدخول بـ QR. يصفّي العميل المساحات حسب المدينة ونوع المساحة ويرى السعة المتاحة لحظياً. ثم يختار الغرفة أو القسم والمدة أو جلسة الساعتين، ويظهر له السعر النهائي الشامل قبل الدفع. يدفع من المحفظة أو رصيد الباقة، فتصدر تذكرة QR فوراً يمسحها الشريك عند الوصول، وتُضاف نقاط الولاء تلقائياً."
       },
       {
         headline: "رحلة الشريك والعمليات",
         accent: "بوابة متكاملة لإدارة الفروع والزوار والتسويات",
-        lead: "تمنح المنصة أصحاب مساحات العمل تحكّماً كاملاً بمساحاتهم مع ضمان الموثوقية عبر اعتماد السجل التجاري.",
+        lead: "في المقابل يحصل صاحب المساحة على بوابة تشغيل كاملة يتحكم فيها بفروعه وأسعاره وزواره، وتبدأ رحلته بالتوثيق بالسجل التجاري لضمان جودة الشبكة وثقة العملاء.",
         points: [
-          ["1 · تسجيل وتوثيق السجل التجاري (CR)", "انضمام الشريك برقم سجل تجاري سعودي واعتماده من الإدارة لضمان جودة الشبكة."],
-          ["2 · نشر الأقسام والأسعار وساعات العمل", "إضافة المكاتب والقاعات وتحديد سعتها وأسعارها باللغتين العربية والإنجليزية بسهولة."],
-          ["3 · مسح QR وتقارير الإشغال والتسوية", "التحقق من وصول الزوار بمسح QR، متابعة نسب الإشغال والإيراد، واستلام التسوية الشهرية."]
+          ["1 · التسجيل والتوثيق بالسجل التجاري (CR)", "ينضم الشريك برقم سجل تجاري سعودي، وتراجعه إدارة المنصة وتعتمده قبل ظهور مساحاته للعملاء، فلا تُعرض إلا مساحات موثّقة."],
+          ["2 · نشر الأقسام والأسعار وساعات العمل", "يضيف المكاتب والقاعات ويحدد سعة كل قسم وسعره وساعات عمله باللغتين العربية والإنجليزية، ويعدّلها في أي وقت فتظهر للعملاء فوراً."],
+          ["3 · مسح QR والتقارير والتسوية", "يتحقق من وصول الزائر بمسح رمز QR، ويتابع نسب الإشغال والإيراد لكل قسم، ثم يستلم تسوية شهرية منظّمة بعد خصم عمولة المنصة."]
         ],
         form: 7,
-        en: "Switch to the partner workflow: onboard with a verified Saudi Commercial Registration (CR), publish bilingual sections, hours, and rates, validate arrivals via QR check-in, and monitor occupancy and monthly payouts.",
-        ar: "تبدأ رحلة الشريك بتوثيق السجل التجاري السعودي (CR)، ثم إضافة المساحات والأقسام وأسعارها وساعات عملها، يليها استقبال الزوار بمسح رمز QR ومتابعة تقارير الإشغال والإيرادات والتسويات الشهرية."
+        en: "Now the same flow from the partner's side. The operator signs up with a Saudi Commercial Registration number, and the platform admin reviews and approves it before any space is listed, so only verified venues appear. The partner then publishes sections with capacity, price and working hours in Arabic and English, and every change is visible to customers immediately. On site, the partner scans the visitor's QR code to confirm arrival, follows occupancy and revenue per section, and receives a monthly settlement after the platform commission.",
+        ar: "وننتقل إلى رحلة الشريك. ينضم صاحب المساحة برقم سجل تجاري سعودي، وتراجعه إدارة المنصة وتعتمده قبل عرض أي مساحة، فلا يظهر للعملاء إلا الموثّق. ثم ينشر الأقسام بسعتها وأسعارها وساعات عملها بالعربية والإنجليزية، وأي تعديل يظهر فوراً. وعند وصول الزائر يمسح رمز QR لتأكيد الحضور، ويتابع الإشغال والإيراد لكل قسم، ويستلم تسوية شهرية بعد خصم عمولة المنصة."
       }
     ]
   ],
@@ -37,28 +37,28 @@ Deck.slots.act3 = function (B) {
       {
         headline: "واجهة الويب والهوية البصرية",
         accent: "تصميم مستوحى بالكامل من ألوان شعار مُتَّكَأ",
-        lead: "بُنيت واجهة المنصة بهوية بصرية موحّدة تجمع بين الاحترافية والوضوح في العرض والتصفّح السريع.",
+        lead: "بُنيت واجهة المنصة على هوية بصرية واحدة مأخوذة من الشعار نفسه، لتجمع بين الاحترافية والوضوح، وتجعل الوصول إلى أي مساحة ممكناً من الصفحة الرئيسية مباشرة.",
         points: [
-          ["توحيد الألوان مع الشعار", "الكحلي العميق للثقة والعناوين، التركوازي لأزرار الحجز والبحث، والذهبي لشارات التميّز والولاء."],
-          ["ثنائية اللغة بالكامل (AR / EN)", "دعم أصيل لاتجاه RTL بخط Tajawal للعربية وGeist للإنجليزية مع تبديل فوري بين اللغتين."],
-          ["بحث فوري من الواجهة الرئيسية", "كبسولة بحث ذكية فوق الصورة الرئيسية لاختيار المدينة ونوع المساحة ونمط الحجز بضغطة واحدة."]
+          ["ألوان مأخوذة من الشعار", "الكحلي العميق للعناوين وعناصر الثقة، والتركوازي لأزرار البحث والحجز، والذهبي بقدر محدود لشارات التميّز ونقاط الولاء فقط."],
+          ["ثنائية اللغة بالكامل (AR / EN)", "دعم أصيل لاتجاه RTL بخط Tajawal للعربية وخط Geist للإنجليزية، مع تبديل فوري بين اللغتين دون إعادة تحميل الصفحة."],
+          ["بحث فوري من الصفحة الرئيسية", "كبسولة بحث فوق الصورة الرئيسية يختار منها الزائر المدينة ونوع المساحة ونمط الحجز، ثم ينتقل مباشرة إلى النتائج المطابقة."]
         ],
         form: 1,
-        en: "Showcase the newly rebranded Muttaka web and mobile interface: exact Navy, Teal, and Gold palette derived from the brand logo, native bilingual Arabic RTL / English typography, and an instant hero search capsule.",
-        ar: "تعتمد واجهة مُتَّكَأ الجديدة بالكامل على ألوان الشعار (الكحلي والتركوازي والذهبي) مع دعم كامل للعربية (RTL بخط Tajawal) والإنجليزية، وكبسولة بحث فورية في الصفحة الرئيسية تسهل الوصول لأي مساحة."
+        en: "On the left is the live web interface next to the mobile view. The whole visual identity is sampled from the logo: deep navy for headings and trust elements, teal for search and booking actions, and gold used sparingly for premium badges and loyalty points. The interface is fully bilingual, with native right-to-left Arabic in Tajawal and English in Geist, switching instantly. A search capsule over the hero image lets a visitor choose city, space type and booking mode and jump straight to matching results.",
+        ar: "على اليسار واجهة الويب الحية بجانب نسخة الجوال. الهوية البصرية كلها مأخوذة من الشعار: الكحلي للعناوين وعناصر الثقة، والتركوازي لأزرار البحث والحجز، والذهبي بقدر محدود لشارات التميز ونقاط الولاء. والواجهة ثنائية اللغة بالكامل: العربية باتجاه RTL وخط Tajawal، والإنجليزية بخط Geist، مع تبديل فوري. وكبسولة البحث فوق الصورة الرئيسية تتيح اختيار المدينة ونوع المساحة ونمط الحجز والانتقال مباشرة للنتائج."
       },
       {
         headline: "شاشات التطبيق على الجوال",
         accent: "تجربة متجاوبة تغطي جميع مسارات المستخدم",
-        lead: "جميع صفحات المنصة مصممة بعناية لتعمل بسلاسة تامة على شاشات الجوال بنفس كفاءة نسخة سطح المكتب.",
+        lead: "كل صفحات المنصة مصممة لتعمل على الجوال بالكفاءة نفسها على سطح المكتب، وهذه أربع شاشات تغطي رحلة العميل كاملة من الاكتشاف حتى طلب الدعم.",
         points: [
-          ["الرئيسية وتصفّح المساحات", "بطاقات واضحة تعرض الصور، المسافة، المرافق، السعر، ومؤشر السعة المتاحة لحظياً."],
-          ["الباقات والمحفظة الرقمية", "مقارنة شفافة لباقات الأفراد والشركات مع إدارة الرصيد والمعاملات بخطوات واضحة."],
-          ["الدعم الفني وطلبات الاسترداد", "مكتب دعم مدمج يتيح رفع التذاكر وطلبات الاسترداد ومتابعة حالتها مباشرة من الجوال."]
+          ["الرئيسية وتصفّح المساحات", "بطاقات واضحة تعرض صور المساحة والموقع والمرافق والسعر، مع مؤشر يوضح السعة المتاحة لحظياً قبل الدخول إلى صفحة الحجز."],
+          ["الباقات والمحفظة الرقمية", "مقارنة شفافة بين باقات الأفراد والشركات، مع إدارة رصيد المحفظة ومتابعة كل معاملة شحن أو خصم أو استرداد بخطوات واضحة."],
+          ["الدعم الفني وطلبات الاسترداد", "مكتب دعم مدمج يتيح للعميل رفع تذكرة أو طلب استرداد ومتابعة حالته من الجوال مباشرة، دون الحاجة للاتصال أو استخدام الكمبيوتر."]
         ],
         form: 1,
-        en: "Highlight the responsive mobile suite across all four core customer views: Home discovery, Spaces catalog with live capacity, transparent Pricing passes, and the built-in Support & Refund desk.",
-        ar: "تغطي شاشات الجوال رحلة المستخدم بسلاسة كاملة: الصفحة الرئيسية، تصفّح المساحات ومؤشرات السعة، مقارنة الباقات والأسعار، ومكتب الدعم وطلبات الاسترداد دون الحاجة للكمبيوتر."
+        en: "These four mobile screens cover the full customer journey. Home and Spaces show clear cards with photos, location, amenities, price and a live capacity indicator. Pricing compares individual and company plans transparently, and the wallet tracks every top-up, charge and refund. The built-in support desk lets the customer open a ticket or a refund request and follow its status from the phone, with no call and no computer needed.",
+        ar: "تغطي هذه الشاشات الأربع رحلة العميل كاملة على الجوال. الرئيسية والمساحات تعرض بطاقات واضحة بالصور والموقع والمرافق والسعر ومؤشر السعة اللحظي. وصفحة الباقات تقارن بشفافية بين باقات الأفراد والشركات، والمحفظة تعرض كل عملية شحن وخصم واسترداد. ومكتب الدعم المدمج يتيح رفع تذكرة أو طلب استرداد ومتابعته من الجوال دون اتصال أو كمبيوتر."
       }
     ]
   ]

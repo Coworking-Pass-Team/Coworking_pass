@@ -2,11 +2,11 @@
 #sequence{position:absolute;inset:0;pointer-events:none;z-index:2}
 
 /* Narrative column on the right (RTL) with rich presenter-readable copy */
-.sequence{position:absolute;right:92px;width:820px;top:576px;direction:rtl;text-align:right}
+.sequence{position:absolute;right:92px;width:820px;top:604px;direction:rtl;text-align:right}
 .chapter{display:flex;align-items:center;gap:14px;color:var(--moss);font:700 20px var(--sans);margin-bottom:18px}
 .chapter::before{content:'';width:42px;height:3px;border-radius:3px;background:var(--accent)}
 .chapter b{font:700 17px Geist,var(--sans);letter-spacing:.12em;color:var(--accent)}
-.sequence h1{font:800 68px/1.14 var(--sans);color:var(--ink);margin:0 0 10px;text-wrap:balance;letter-spacing:0}
+.sequence h1{font:800 64px/1.14 var(--sans);color:var(--ink);margin:0 0 10px;text-wrap:balance;letter-spacing:0}
 .sequence h1[dir=ltr]{font-family:Geist,var(--sans);font-weight:700;letter-spacing:-.04em;text-align:right}
 .sequence em{display:block;font:700 34px/1.32 var(--sans);font-style:normal;color:var(--accent);text-wrap:balance}
 .sequence em[dir=ltr]{font-family:Geist,var(--sans);font-weight:600;letter-spacing:-.025em;text-align:right}
@@ -104,3 +104,26 @@
 .step-node b{font:800 16px Geist,var(--sans);color:var(--accent)}
 .step-node span{font:700 19px var(--sans);color:var(--ink);white-space:nowrap}
 .step-arrow{font:700 18px var(--sans);color:var(--eucalyptus)}
+
+/* SWOT analysis 2x2 grid (Page 4.3) */
+.swot-card{width:860px;direction:rtl;display:grid;gap:18px}
+.swot-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding:0 4px 12px}
+.swot-head h3{margin:0;font:800 28px var(--sans);color:var(--ink)}
+.swot-head span{font:600 16px var(--sans);color:var(--moss)}
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}
+.swot-q{background:var(--surface);border:1px solid var(--edge);border-top:5px solid var(--accent);border-radius:18px;padding:20px 24px 22px;box-shadow:0 2px 6px rgba(19,43,71,.05),0 22px 44px -30px rgba(19,43,71,.32)}
+.swot-q header{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #E6EEF3}
+.swot-letter{font:700 52px/1 Geist,var(--sans);letter-spacing:-.04em;color:var(--accent);width:44px;text-align:center}
+.swot-name h4{margin:0;font:800 26px/1.2 var(--sans);color:var(--ink)}
+.swot-name small{display:block;font:600 14px Geist,var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);direction:ltr;text-align:right}
+.swot-q ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.swot-q li{position:relative;padding-right:20px;font:500 19px/1.45 var(--sans);color:var(--ink-soft);text-wrap:pretty}
+.swot-q li::before{content:'';position:absolute;right:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:currentColor;opacity:.35}
+.swot-s{border-top-color:var(--accent)}
+.swot-s .swot-letter{color:var(--accent)}
+.swot-w{border-top-color:var(--navy)}
+.swot-w .swot-letter{color:var(--navy)}
+.swot-o{border-top-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),#fff 46%)}
+.swot-o .swot-letter{color:var(--gold-dark)}
+.swot-t{border-top-color:var(--ink);background:var(--plaster)}
+.swot-t .swot-letter{color:var(--ink)}

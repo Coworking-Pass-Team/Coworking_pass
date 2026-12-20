@@ -1,11 +1,11 @@
 # Muttaka · Coworking Pass
 
-Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 14 clicks total:
+Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 15 clicks total:
 
 1. **اسم المشروع** — مُتَّكَأ · Muttaka
 2. **المشكلة** — Vendor Lock-in & unused off-peak capacity
 3. **الحل** — Universal Pass, direct bookings & B2B2C ecosystem
-4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model
+4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model, SWOT analysis
 5. **تجربة المستخدم** — Customer 4-step QR journey & Partner operations
 6. **التصاميم** — Live Arabic/English web & 4 mobile screens
 7. **رابط المنصة** — Scannable QR & live URL (`https://coworking-pass-sa.vercel.app`)
@@ -56,3 +56,11 @@ node presentation/tools/verify.js
 ```
 
 The tools launch a temporary headless browser and open the same local file the audience sees. If the browser is in a different location, set `BROWSER_EXE` to its full executable path. The check visits every beat in reverse, checks its notes and layout, exercises the controls, and opens the presenter window. See [CLAUDE.md](CLAUDE.md) for authoring and [docs/sources.md](docs/sources.md) for claim tracking.
+
+## Regenerate the poster
+
+The poster ships as `muttaka-poster-1080x1920.pdf` (one 1080 × 1920 px page with vector text, for printing and sharing) and `muttaka-poster-1080x1920.png` (1080 × 1920 pixels). Both are rendered from the layout source `poster/poster.html`, which uses the same fonts, logos and screen captures as the deck. After editing the source, render both files again from the repository root. The tool fails if the content overflows the frame.
+
+```powershell
+node presentation/tools/make-poster.js
+```
