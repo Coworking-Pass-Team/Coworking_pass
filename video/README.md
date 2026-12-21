@@ -5,7 +5,7 @@ Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voic
 | Film | Page | Length | What it shows |
 | --- | --- | --- | --- |
 | Ad | `ad.html` | about 54 s | The Universal Pass idea, told with the defense deck's 3D scenes: the problem on both sides, one key for every space, the four-step journey and the live platform's QR code. |
-| Tour | `tour.html` | about 40 s | How the Universal Pass works on the real site, captured locally: the plans, the payment window, the spaces the pass opens, a space page, the entry ticket and the QR code. |
+| Tour | `tour.html` | about 39 s | How the Universal Pass works on the real site, captured locally: the plans, the payment window, the spaces the pass opens, a space page, the entry ticket and the QR code. |
 
 Each page is a single paused GSAP timeline (`js/film.js`); every frame is a pure function of the film time. Open a page with `?play` to watch it in the browser or `?t=12.5` to hold one frame. The ad loads the deck from `../presentation` and drives it through `Deck.film()`, so it changes when the deck's scenes change.
 

@@ -2,44 +2,44 @@
 window.FilmVoice = {
   "intro": {
     "file": "voice/tour/intro.mp3",
-    "lead": 0.22,
-    "speech": 3.993,
-    "length": 4.81
+    "lead": 0.213,
+    "speech": 3.89,
+    "length": 4.71
   },
   "pricing": {
     "file": "voice/tour/pricing.mp3",
     "lead": 0.205,
-    "speech": 4.794,
-    "length": 5.61
+    "speech": 4.561,
+    "length": 5.39
   },
   "checkout": {
     "file": "voice/tour/checkout.mp3",
-    "lead": 0.211,
-    "speech": 2.891,
-    "length": 3.7
+    "lead": 0.223,
+    "speech": 2.783,
+    "length": 3.61
   },
   "spaces": {
     "file": "voice/tour/spaces.mp3",
-    "lead": 0.223,
-    "speech": 4.77,
-    "length": 5.59
+    "lead": 0.221,
+    "speech": 4.405,
+    "length": 5.23
   },
   "space": {
     "file": "voice/tour/space.mp3",
-    "lead": 0.211,
-    "speech": 5.315,
-    "length": 6.13
+    "lead": 0.214,
+    "speech": 4.933,
+    "length": 5.75
   },
   "ticket": {
     "file": "voice/tour/ticket.mp3",
-    "lead": 0.208,
-    "speech": 2.8,
-    "length": 3.62
+    "lead": 0.218,
+    "speech": 3.336,
+    "length": 4.16
   },
   "outro": {
     "file": "voice/tour/outro.mp3",
-    "lead": 0.218,
-    "speech": 4.496,
-    "length": 5.33
+    "lead": 0.221,
+    "speech": 4.263,
+    "length": 5.1
   }
 };

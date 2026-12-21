@@ -137,8 +137,8 @@ window.DeckContent = {
           scene: 'film',
           headline: "جولة في المنصة",
           accent: "كيف تعمل العضوية الشاملة: اشتراك، حجز، ودخول بالرمز",
-          ar: "قبل أن ندعوكم لتجربة المنصة بأنفسكم، نعرض جولة قصيرة مدتها 40 ثانية في الموقع الفعلي تلخّص فكرتنا الأساسية: العضوية الشاملة. يختار العميل باقته ويدفع من محفظته، ثم تنفتح له مساحات الشبكة في مدن المملكة، فيحجز مقعده بالباقة ويدخل بمسح رمز التذكرة. (اضغط التالي لتشغيل المقطع، ثم التالي مرة أخرى بعد انتهائه للانتقال إلى رمز المنصة.)",
-          en: "Before we invite you to try the platform yourselves, here is a 40-second tour of the live site that sums up our core idea, the Universal Pass. A member picks a plan and pays from their wallet; the network's spaces across the Kingdom open up; they book a seat with the pass and get in by scanning their ticket's code. (Press Next to play the film, then Next again once it ends to move on to the platform's QR code.)"
+          ar: "قبل أن ندعوكم لتجربة المنصة بأنفسكم، نعرض جولة قصيرة مدتها 39 ثانية في الموقع الفعلي تلخّص فكرتنا الأساسية: العضوية الشاملة. يختار العميل باقته ويدفع من محفظته، ثم تنفتح له مساحات الشبكة في مدن المملكة، فيحجز مقعده بالباقة ويدخل بمسح رمز التذكرة. (اضغط التالي لتشغيل المقطع، ثم التالي مرة أخرى بعد انتهائه للانتقال إلى رمز المنصة.)",
+          en: "Before we invite you to try the platform yourselves, here is a 39-second tour of the live site that sums up our core idea, the Universal Pass. A member picks a plan and pays from their wallet; the network's spaces across the Kingdom open up; they book a seat with the pass and get in by scanning their ticket's code. (Press Next to play the film, then Next again once it ends to move on to the platform's QR code.)"
         }
       ]
     },

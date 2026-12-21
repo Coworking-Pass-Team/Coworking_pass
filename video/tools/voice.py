@@ -94,13 +94,17 @@ def recorded_line(line, folder, out):
 
 def split_take(take, lines, work):
     """Cut a recording of all the lines into one file per line, at the pauses that best fit the lines' lengths."""
-    log = subprocess.run([FFMPEG, "-hide_banner", "-i", str(take), "-af", "silencedetect=noise=-40dB:d=0.35", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
-    total = re.search(r"Duration: (\d+):(\d+):([\d.]+)", log)
-    total = int(total[1]) * 3600 + int(total[2]) * 60 + float(total[3])
-    pauses = [(float(end) - float(length) / 2, float(length))
-              for end, length in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) if float(end) < total - 0.05]
     need = len(lines) - 1
+    # Pauses of at least .35 s part the lines of most takes; a brisk take falls back to shorter ones
+    for shortest in (0.35, 0.25, 0.15):
+        log = subprocess.run([FFMPEG, "-hide_banner", "-i", str(take), "-af", f"silencedetect=noise=-40dB:d={shortest}", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        total = re.search(r"Duration: (\d+):(\d+):([\d.]+)", log)
+        total = int(total[1]) * 3600 + int(total[2]) * 60 + float(total[3])
+        pauses = [(float(end) - float(length) / 2, float(length))
+                  for end, length in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) if float(end) < total - 0.05]
+        if len(pauses) >= need:
+            break
     if len(pauses) < need:
         sys.exit(f"{take} has {len(pauses)} pauses but {len(lines)} lines: leave a clear pause between lines")
     pauses = sorted(sorted(pauses, key=lambda p: -p[1])[:3 * need + 3])
