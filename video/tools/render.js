@@ -111,11 +111,11 @@ function ffmpeg(args, input) {
     encoder.stdin.end(); await encoder.done;
     console.log('Saved ' + path.relative(process.cwd(), silent) + ` (${(last - first) / info.fps} s)`);
 
-    // Voiced copy: the same picture with each narration line placed at its cue, no music
+    // Voiced copy: the same picture with each narration line and sound effect placed at its cue, no music
     if (!info.cues.length || from > 0) return;
     const voiced = path.join(OUT, `muttaka-${film}-voiced.mp4`);
     const inputs = info.cues.flatMap(c => ['-i', path.join(VIDEO, c.file)]);
-    const delays = info.cues.map((c, i) => `[${i + 1}:a]aresample=48000,adelay=${Math.round(c.at * 1000)}:all=1[v${i}]`).join(';');
+    const delays = info.cues.map((c, i) => `[${i + 1}:a]aresample=48000,volume=${c.gain ?? 1},adelay=${Math.round(c.at * 1000)}:all=1[v${i}]`).join(';');
     const mix = info.cues.map((c, i) => `[v${i}]`).join('') + `amix=inputs=${info.cues.length}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad[a]`;
     await ffmpeg(['-i', silent, ...inputs, '-filter_complex', delays + ';' + mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
       '-shortest', '-movflags', '+faststart', voiced]).done;

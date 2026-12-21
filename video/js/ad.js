@@ -44,6 +44,8 @@
         if (i < shots.length - 1) Film.conceal(box, s.end - (shots[i + 1].cut ? .75 : .5));
       }
       if (s.line) cues.push({file: s.line.file, at: +(s.speakAt - s.line.lead).toFixed(3)});
+      // A soft whoosh as the camera sets off for the next scene (noise only, no music)
+      if (i) cues.push({file: 'sfx/whoosh.mp3', at: +Math.max(0, s.start - .35).toFixed(3), gain: .22});
     });
     // Fade in from plaster, and out to plaster at the end
     const veil = Film.layer.querySelector('.veil');

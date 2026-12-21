@@ -1,11 +1,11 @@
 # Muttaka films
 
-Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy (Saudi Arabic narration, no music). All on-screen text is Arabic.
+Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad and light sound effects made from noise (a whoosh on scene changes, a tap on presses), with no music. All on-screen text is Arabic.
 
 | Film | Page | Length | What it shows |
 | --- | --- | --- | --- |
-| Ad | `ad.html` | about 58 s | The Universal Pass idea, told with the defense deck's 3D scenes: the problem on both sides, one key for every space, the four-step journey and the live platform's QR code. |
-| Tour | `tour.html` | about 80 s | The real site, captured locally: home, spaces, a space page, plans, then the member, company, partner and admin dashboards, the mobile view and the QR code. |
+| Ad | `ad.html` | about 54 s | The Universal Pass idea, told with the defense deck's 3D scenes: the problem on both sides, one key for every space, the four-step journey and the live platform's QR code. |
+| Tour | `tour.html` | about 41 s | How the Universal Pass works on the real site, captured locally: the plans, the payment window, the spaces the pass opens, a space page, the entry ticket and the QR code. |
 
 Each page is a single paused GSAP timeline (`js/film.js`); every frame is a pure function of the film time. Open a page with `?play` to watch it in the browser or `?t=12.5` to hold one frame. The ad loads the deck from `../presentation` and drives it through `Deck.film()`, so it changes when the deck's scenes change.
 
@@ -22,13 +22,15 @@ The renderer needs Edge or Chrome (`BROWSER_EXE` to point elsewhere) and an ffmp
 
 ## Change the narration
 
-Edit `script/ad.json` or `script/tour.json`, then speak it again. Scene lengths follow the narration, so the films re-time themselves.
+The scripts are `script/ad.json` and `script/tour.json`. Each line's `eleven` text is what was spoken: Eleven v3 or v4 with the voice Saad (`zmswyGw5Rf9gPo4VJjfA`), audio tags such as `[excited]` or `[whispers]` in brackets. Scene lengths follow the narration, so the films re-time themselves.
+
+Generate the lines on elevenlabs.io (one file per line, named after its id, such as `kingdom.mp3`) and bring them in from their folder:
 
 ```powershell
-python video/tools/voice.py ad
+python video/tools/voice.py ad --from=path/to/ad-lines
 ```
 
-The voice is `ar-SA-HamedNeural` from Microsoft's online read-aloud service, so the narration text is sent to that service. It needs `pip install edge-tts imageio-ffmpeg`.
+With an ElevenLabs API key in `ELEVENLABS_API_KEY`, `--engine=eleven` generates them directly. Without either, the tool falls back to Microsoft's free `ar-SA-HamedNeural`, speaking each line's `parts` with their own pitch and rate. Either online service receives the narration text. `python video/tools/sfx.py` remakes the sound effects.
 
 ## Capture the site again
 

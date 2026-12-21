@@ -133,6 +133,22 @@ const plans = {
     await shoot(page, 'u-bookings');
     await context.close();
   },
+  // The Universal Pass purchase: the plans as a signed-in member sees them, then the payment window of the monthly plan
+  async checkout(browser) {
+    const {page, context} = await session(browser);
+    await signIn(page, 'individual');
+    await pricing(page);
+    await shoot(page, 'u-pricing', {full: false});
+    const opened = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll('button')].filter(b => b.offsetWidth > 0 && b.className.includes('py-3.5') && b.className.includes('w-full'));
+      const monthly = cards.find(b => /شهري|الشهرية/.test(b.closest('div[class*="rounded"]')?.parentElement?.textContent || '')) || cards[1];
+      monthly?.click(); return cards.map(b => b.textContent.trim());
+    });
+    console.log('plan buttons:', opened.join(' | '));
+    await page.waitForTimeout(1500);
+    await shoot(page, 'u-checkout', {full: false});
+    await context.close();
+  },
   async hr(browser) {
     const {page, context} = await session(browser);
     await signIn(page, 'hr');

@@ -1,14 +1,15 @@
 {
+  "_note": "Light Saudi dialect. Each line is spoken in parts; pitch and rate move per part so the voice rises on questions and slows on the key words. pause: seconds of silence after the part. eleven: the same line for ElevenLabs Eleven v3 (voice Saad), with its audio tags in brackets.",
   "voice": "ar-SA-HamedNeural",
-  "rate": "+0%",
+  "eleven_voice": "zmswyGw5Rf9gPo4VJjfA",
   "lines": [
-    {"id": "kingdom", "say": "مكتبُك جاهز… في أيِّ مدينةٍ بالمملكة."},
-    {"id": "lock", "say": "لكنّ كلَّ مساحةٍ تعني عقداً طويلاً، واشتراكاً جديداً."},
-    {"id": "office", "say": "ومكاتبُ مجهّزة تبقى فارغة، لأنها لا تظهر لمن يبحث عنها."},
-    {"id": "key", "say": "مع مُتَّكَأ: مفتاحٌ واحد، لكلِّ المساحاتِ الشريكة."},
-    {"id": "platform", "say": "منصةٌ واحدة للعملاء والشركاء، تتزامن لحظةً بلحظة."},
-    {"id": "phone", "say": "ابحث، قارن، احجز… وادخل بمسح الرمز."},
-    {"id": "qr", "say": "المنصة تعمل الآن. امسح الرمز، وجرّبها."},
-    {"id": "finale", "say": "مُتَّكَأ… مكتبُك في أيِّ مكان."}
+    {"id": "kingdom", "parts": [{"say": "تبي مكتب؟", "pitch": "+12Hz", "rate": "+4%", "pause": 0.3}, {"say": "في أي مدينة بالمملكة؟", "pitch": "+6Hz", "rate": "-4%"}], "eleven": "[curious] تبي مكتب؟ [short pause] في أي مدينة بالمملكة؟"},
+    {"id": "lock", "parts": [{"say": "المشكلة؟", "pitch": "+10Hz", "rate": "-6%", "pause": 0.3}, {"say": "كل مساحة لها عقد،", "pitch": "+2Hz", "rate": "+6%", "pause": 0.12}, {"say": "واشتراك، وحسبة لحالها!", "pitch": "-2Hz", "rate": "+8%"}], "eleven": "[sighs] المشكلة؟ كل مساحة لها عقد، واشتراك، وحسبة لحالها!"},
+    {"id": "office", "parts": [{"say": "وبالمقابل؟", "pitch": "+8Hz", "rate": "-4%", "pause": 0.25}, {"say": "مكاتب جاهزة، قاعدة فاضية،", "pitch": "+0Hz", "rate": "+2%", "pause": 0.15}, {"say": "محد يدري عنها.", "pitch": "-6Hz", "rate": "-8%"}], "eleven": "وبالمقابل؟ مكاتب جاهزة، قاعدة فاضية... [whispers] محد يدري عنها."},
+    {"id": "key", "parts": [{"say": "هنا يجي مُتَّكَأ:", "pitch": "+8Hz", "rate": "-2%", "pause": 0.3}, {"say": "مفتاح واحد،", "pitch": "+4Hz", "rate": "-10%", "pause": 0.15}, {"say": "يفتح لك كل المساحات.", "pitch": "-2Hz", "rate": "+2%"}], "eleven": "[excited] هنا يجي مُتَّكَأ! [short pause] مفتاح واحد... يفتح لك كل المساحات."},
+    {"id": "platform", "parts": [{"say": "منصة وحدة تجمع العميل والشريك،", "pitch": "+2Hz", "rate": "+6%", "pause": 0.2}, {"say": "وكل شي يتحدّث لحظة بلحظة.", "pitch": "-3Hz", "rate": "+2%"}], "eleven": "[confident] منصة وحدة تجمع العميل والشريك، وكل شي يتحدّث لحظة بلحظة."},
+    {"id": "phone", "parts": [{"say": "تدوّر،", "pitch": "+6Hz", "rate": "+4%", "pause": 0.12}, {"say": "تقارن،", "pitch": "+8Hz", "rate": "+4%", "pause": 0.12}, {"say": "تحجز،", "pitch": "+10Hz", "rate": "+4%", "pause": 0.25}, {"say": "وتدخل بمسحة رمز!", "pitch": "+2Hz", "rate": "-4%"}], "eleven": "[energetic] تدوّر، تقارن، تحجز... [short pause] وتدخل بمسحة رمز!"},
+    {"id": "qr", "parts": [{"say": "والمنصة شغالة من الحين!", "pitch": "+8Hz", "rate": "+2%", "pause": 0.25}, {"say": "امسح الرمز، وجرّب بنفسك.", "pitch": "+0Hz", "rate": "-2%"}], "eleven": "[excited] والمنصة شغالة من الحين! [warmly] امسح الرمز، وجرّب بنفسك."},
+    {"id": "finale", "parts": [{"say": "مُتَّكَأ،", "pitch": "+4Hz", "rate": "-12%", "pause": 0.35}, {"say": "مكتبك في أي مكان.", "pitch": "-4Hz", "rate": "-6%"}], "eleven": "[warmly] مُتَّكَأ... [short pause] مكتبك في أي مكان."}
   ]
 }

@@ -1,26 +1,51 @@
-"""Speak a film's narration with a Saudi Arabic neural voice and record each line's length.
+"""Speak a film's narration with an Arabic neural voice and record each line's length.
 
-usage: python video/tools/voice.py ad|tour
+usage: python video/tools/voice.py ad|tour [--engine=edge|eleven] [--from=DIR] [--voice=NAME] [--sample=DIR]
 Reads video/script/<film>.json and writes video/voice/<film>/<id>.mp3 plus video/voice/<film>.js, which the film page
-loads to time its scenes. The voice comes from Microsoft's online read-aloud service: the narration text is sent to it.
-Needs the edge-tts and imageio-ffmpeg packages (pip install edge-tts imageio-ffmpeg).
+loads to time its scenes.
+
+Three sources for the narration:
+- --engine=eleven: ElevenLabs Eleven v3 speaks each line's "eleven" text (audio tags in brackets) with the script's
+  eleven_voice. The account's API key is read from the ELEVENLABS_API_KEY environment variable.
+- --from=DIR: takes recordings made elsewhere (the ElevenLabs site, or a real voice), one file per line named after
+  the line's id (kingdom.mp3, lock.wav, ...), trims their silence and evens their loudness.
+- default (edge): Microsoft's read-aloud voices speak each line in parts, each with its own pitch and rate, joined
+  with the script's pauses and warmed with light equalisation, compression and a short room.
+Either online service receives the narration text. --sample=DIR writes only the first three lines, joined into
+DIR/<film>-<voice>.mp3, to compare voices. Needs imageio-ffmpeg, plus edge-tts for the default source.
 """
 import asyncio
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-import edge_tts
+import urllib.error
+import urllib.request
+
 import imageio_ffmpeg
 
 VIDEO = Path(__file__).resolve().parent.parent
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+ELEVEN_API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_192"
+# Recorded or ElevenLabs lines only need even loudness; the read-aloud voices also get warmth and a small room
+LEVEL = "highpass=f=60,loudnorm=I=-17:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.89"
+# Warmth around 180 Hz, presence around 3 kHz, softer sibilants, gentle levelling and a small room
+POLISH = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.4:g=1.5,deesser=i=0.35,"
+          "acompressor=threshold=-21dB:ratio=2.4:attack=6:release=140:makeup=2,aecho=0.9:0.55:23|41:0.10|0.06,alimiter=limit=0.89")
+TRIM = ("silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.02,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.04,areverse")
+
+
+def ffmpeg(*args):
+    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
 
 
 def speech_span(path):
-    """Seconds from the first to the last audible moment, ignoring the service's padding."""
+    """Seconds from the first to the last audible moment, ignoring padding."""
     out = subprocess.run([FFMPEG, "-hide_banner", "-i", str(path), "-af", "silencedetect=noise=-45dB:d=0.08", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     total = re.search(r"Duration: (\d+):(\d+):([\d.]+)", out)
@@ -32,21 +57,94 @@ def speech_span(path):
     return round(lead, 3), round(tail, 3), round(total, 3)
 
 
-async def main(film):
+def finish(raw, out):
+    """Trim a whole recorded line, even its loudness and give it the same lead-in and tail as the spoken parts."""
+    ffmpeg("-i", str(raw), "-af", f"aresample=48000,{TRIM},{LEVEL},adelay=200:all=1,apad=pad_dur=0.6,asetpts=N/SR/TB",
+           "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2", str(out))
+
+
+def eleven_line(line, voice, out, work):
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        sys.exit("Set ELEVENLABS_API_KEY to the ElevenLabs account's API key first.")
+    body = json.dumps({"text": line["eleven"], "model_id": "eleven_v3", "language_code": "ar",
+                       "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode("utf-8")
+    request = urllib.request.Request(ELEVEN_API.format(voice=voice), data=body, method="POST",
+                                     headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    raw = work / f"{line['id']}-eleven.mp3"
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            raw.write_bytes(response.read())
+    except urllib.error.HTTPError as error:
+        sys.exit(f"ElevenLabs refused line {line['id']}: {error.code} {error.read().decode('utf-8', 'replace')[:300]}")
+    finish(raw, out)
+
+
+def recorded_line(line, folder, out):
+    found = sorted(Path(folder).glob(f"{line['id']}.*"))
+    if not found:
+        sys.exit(f"No recording for line {line['id']} in {folder} (expected {line['id']}.mp3, .wav or .m4a)")
+    finish(found[0], out)
+
+
+async def speak_line(line, voice, out, work):
+    import edge_tts
+    parts = line.get("parts") or [{"say": line["say"]}]
+    inputs, chains = [], []
+    for n, part in enumerate(parts):
+        raw = work / f"{line['id']}-{n}.mp3"
+        await edge_tts.Communicate(part["say"], voice, rate=part.get("rate", "+0%"), pitch=part.get("pitch", "+0Hz")).save(str(raw))
+        inputs += ["-i", str(raw)]
+        chains.append(f"[{n}:a]aresample=48000,{TRIM},apad=pad_dur={part.get('pause', 0)}[p{n}]")
+    joined = "".join(f"[p{n}]" for n in range(len(parts)))
+    graph = ";".join(chains) + f";{joined}concat=n={len(parts)}:v=0:a=1,{POLISH},adelay=200:all=1,apad=pad_dur=0.6[out]"
+    ffmpeg(*inputs, "-filter_complex", graph, "-map", "[out]", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2", str(out))
+
+
+async def make_line(line, options, voice, out, work):
+    if options.get("from"):
+        recorded_line(line, options["from"], out)
+    elif options.get("engine") == "eleven":
+        eleven_line(line, voice, out, work)
+    else:
+        await speak_line(line, voice, out, work)
+
+
+async def main(film, options):
     script = json.loads((VIDEO / "script" / f"{film}.json").read_text(encoding="utf-8"))
-    folder = VIDEO / "voice" / film
-    folder.mkdir(parents=True, exist_ok=True)
-    lines = {}
-    for line in script["lines"]:
-        path = folder / f"{line['id']}.mp3"
-        await edge_tts.Communicate(line["say"], script["voice"], rate=script.get("rate", "+0%")).save(str(path))
-        lead, tail, total = speech_span(path)
-        lines[line["id"]] = {"file": f"voice/{film}/{line['id']}.mp3", "lead": lead, "speech": round(tail - lead, 3), "length": total}
-        print(f"{line['id']:>10}  speech {tail - lead:5.2f}s  (file {total:5.2f}s)")
+    eleven = options.get("engine") == "eleven"
+    voice = options.get("voice") or (script["eleven_voice"] if eleven else script["voice"])
+    source = f"recordings in {options['from']}" if options.get("from") else voice
+    sample = options.get("sample")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        if sample:
+            files = []
+            for line in script["lines"][:3]:
+                out = work / f"{line['id']}.mp3"
+                await make_line(line, options, voice, out, work)
+                files += ["-i", str(out)]
+            Path(sample).mkdir(parents=True, exist_ok=True)
+            target = Path(sample) / f"{film}-{'recorded' if options.get('from') else voice}.mp3"
+            ffmpeg(*files, "-filter_complex", f"concat=n={len(files) // 2}:v=0:a=1", "-c:a", "libmp3lame", "-q:a", "2", str(target))
+            print("sample", target)
+            return
+        folder = VIDEO / "voice" / film
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.glob("*.mp3"):
+            old.unlink()
+        lines = {}
+        for line in script["lines"]:
+            path = folder / f"{line['id']}.mp3"
+            await make_line(line, options, voice, path, work)
+            lead, tail, total = speech_span(path)
+            lines[line["id"]] = {"file": f"voice/{film}/{line['id']}.mp3", "lead": lead, "speech": round(tail - lead, 3), "length": total}
+            print(f"{line['id']:>10}  speech {tail - lead:5.2f}s  (file {total:5.2f}s)")
     (VIDEO / "voice" / f"{film}.js").write_text(
-        f"/* Generated by tools/voice.py from script/{film}.json: when each narration line is audible inside its file */\n"
+        f"/* Generated by tools/voice.py from script/{film}.json ({source}): when each narration line is audible inside its file */\n"
         f"window.FilmVoice = {json.dumps(lines, ensure_ascii=False, indent=2)};\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1]))
+    options = dict(a[2:].split("=", 1) for a in sys.argv[2:] if a.startswith("--") and "=" in a)
+    asyncio.run(main(sys.argv[1], options))

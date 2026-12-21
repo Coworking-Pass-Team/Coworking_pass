@@ -1,5 +1,5 @@
-/* The site tour: real captures of the Arabic site (tools/capture-site.mjs) in a browser window and phones, one page per
-   narration line. Scene lengths come from voice/tour.js, so the silent and voiced films share every frame. */
+/* The Universal Pass tour: real captures of the Arabic site (tools/capture-site.mjs) in a browser window, one page per
+   narration line: the plans, the payment window, the spaces the pass opens, a space, the entry ticket and the QR code. Scene lengths come from voice/tour.js, so the silent and voiced films share every frame. */
 (function () {
   'use strict';
   const voice = window.FilmVoice, tl = Film.timeline, layer = Film.layer;
@@ -9,21 +9,17 @@
 
   // Browser pages: capture, address label, scroll range in pixels as shown in the 1236-pixel-wide window, caption
   const pages = [
-    {id: 'home', shot: 'home', label: 'الرئيسية', scroll: [0, 2250], caption: {kicker: 'الصفحة الرئيسية', title: 'ابحث عن مساحتك *من البداية*', sub: 'اختر المدينة ونوع المساحة وطريقة الحجز'}},
-    {id: 'spaces', shot: 'spaces', label: 'المساحات', scroll: [0, 1450], caption: {kicker: 'تصفّح المساحات', title: 'مكاتب وقاعات *ومسارح*', sub: 'في مدن المملكة، مرتّبة حسب الأقرب إليك'}},
-    {id: 'space', shot: 'space', label: 'ذا هب الرياض', scroll: [0, 380], caption: {kicker: 'صفحة المساحة', title: 'الصور والأقسام *والأسعار*', sub: 'احجز بالساعة أو باليوم أو بالشهر'}},
-    {id: 'pricing', shot: 'pricing', label: 'الباقات', scroll: [0, 760], caption: {kicker: 'العضوية الشاملة', title: 'باقة واحدة *لكل الوجهات*', sub: 'يومية وشهرية وسنوية، للأفراد والشركات'}},
-    {id: 'member', shot: 'u-dashboard', then: 'u-ticket', label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'لوحة العميل', title: 'حجوزاتك *وتذكرة الدخول*', sub: 'محفظة رقمية ونقاط ولاء ورمز لكل حجز'}},
-    {id: 'company', shot: 'c-dashboard', label: 'بوابة الشركة', scroll: [0, 880], caption: {kicker: 'حسابات الشركات', title: 'فريق واحد *ومحفظة مشتركة*', sub: 'توزيع الأرصدة وحجوزات الفريق من مكان واحد'}},
-    {id: 'partner', shot: 'p-dashboard', label: 'بوابة الشريك', scroll: [0, 330], caption: {kicker: 'بوابة الشريك', title: 'مساحاتك *وإيراداتك*', sub: 'الإشغال والحجوزات وتسجيل الدخول بالرمز'}},
-    {id: 'admin', shot: 'a-dashboard', label: 'الإدارة العامة', scroll: [0, 300], caption: {kicker: 'لوحة الإدارة', title: 'المنصة كاملة *بين يديك*', sub: 'المستخدمون والمدفوعات والتقارير'}}
+    {id: 'pricing', shot: 'u-pricing', label: 'العضوية الشاملة', scroll: [0, 0], caption: {kicker: 'العضوية الشاملة', title: 'باقة واحدة *لكل الوجهات*', sub: 'يومية وشهرية وسنوية'}},
+    {id: 'checkout', shot: 'u-checkout', label: 'العضوية الشاملة', overlay: true, scroll: [0, 0], caption: {kicker: 'الاشتراك', title: 'اشترك *بضغطة*', sub: 'وادفع من محفظتك الرقمية مباشرة'}},
+    {id: 'spaces', shot: 'spaces', label: 'المساحات', scroll: [0, 1450], caption: {kicker: 'بعد الاشتراك', title: 'كل المساحات *صارت لك*', sub: 'الرياض · جدة · الدمام'}},
+    {id: 'space', shot: 'space', label: 'ذا هب الرياض', scroll: [0, 380], caption: {kicker: 'صفحة المساحة', title: 'اختر المكان… *واحجز بالباقة*', sub: 'بدون عقود ولا مفاوضات'}},
+    {id: 'ticket', shot: 'u-dashboard', then: 'u-ticket', thenAt: 1.3, label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'تذكرة الدخول', title: 'امسح الرمز… *وأنت داخل*', sub: 'رمز دخول لكل حجز'}}
   ];
-
   /* ---------- Build ---------- */
   const brands = document.querySelectorAll('.brand, .brand-rule');
   const mark = el('div', 'mark', layer);
   image('../presentation/assets/logos/muttaka-lockup.png', mark);
-  const title = Film.words('جولة في منصة *مُتَّكَأ*', el('h1', '', mark));
+  const title = Film.words('اشتراك واحد… *كل المساحات*', el('h1', '', mark));
 
   const browser = el('div', 'browser', layer);
   const bar = el('div', 'bar', browser, '<i></i><i></i><i></i>');
@@ -34,12 +30,6 @@
     p.box = el('div', 'shot', view); image(`captures/${p.shot}.jpg`, p.box);
     if (p.then) { p.next = el('div', 'shot', view); image(`captures/${p.then}.jpg`, p.next); }
     p.tag = el('span', '', where); p.tag.textContent = p.label;
-  });
-
-  const phones = ['m-home', 'm-space', 'm-pricing'].map((shot, i) => {
-    const phone = el('div', 'phone', layer); image(`captures/${shot}.jpg`, el('div', 'glass', phone));
-    Object.assign(phone.style, {left: [96, 474, 852][i] + 'px', top: [262, 214, 262][i] + 'px'});
-    return phone;
   });
 
   const card = el('div', 'qrcard', layer);
@@ -57,7 +47,7 @@
     t = end; return s;
   };
 
-  gsap.set([browser, card, ...phones, ...brands], {autoAlpha: 0});
+  gsap.set([browser, card, ...brands], {autoAlpha: 0});
   gsap.set([...pages.map(p => p.box), ...pages.filter(p => p.next).map(p => p.next), ...pages.map(p => p.tag)], {autoAlpha: 0});
 
   // Intro: the lockup and the title, then the lockup moves up into the header
@@ -72,33 +62,39 @@
   pages.forEach((p, i) => {
     const s = scene(p.id);
     if (i === 0) tl.fromTo(browser, {autoAlpha: 0, y: 140, rotationX: 16, scale: .93, transformPerspective: 1800}, {autoAlpha: 1, y: 0, rotationX: 0, scale: 1, duration: 1.1, ease: 'power3.out'}, s.start - .25);
-    // The new page rises in while the one before fades, as a navigation would
-    tl.fromTo(p.box, {autoAlpha: 0, y: 26}, {autoAlpha: 1, duration: .55, ease: 'power2.out'}, s.start);
-    tl.fromTo(p.tag, {autoAlpha: 0, y: 8}, {autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out'}, s.start + .1);
-    if (i) { tl.to(pages[i - 1].tag, {autoAlpha: 0, y: -8, duration: .3, ease: 'power2.in'}, s.start); tl.to([pages[i - 1].box, pages[i - 1].next].filter(Boolean), {autoAlpha: 0, duration: .45, ease: 'power1.in'}, s.start + .1); }
+    const prev = pages[i - 1];
+    // Sound: a tap where the viewer would press (subscribe, show ticket), a soft whoosh where a page changes
+    if (p.overlay) cues.push({file: 'sfx/tap.mp3', at: +(s.start + .05).toFixed(3), gain: .35});
+    else cues.push({file: 'sfx/whoosh.mp3', at: +Math.max(0, s.start - .3).toFixed(3), gain: .2});
+    if (p.next) cues.push({file: 'sfx/tap.mp3', at: +(s.speak + (p.thenAt ?? 3.1) - .1).toFixed(3), gain: .35});
+    if (p.overlay) {
+      // A window opening over the same page: it settles in from slightly larger, and the page under it stays
+      tl.fromTo(p.box, {autoAlpha: 0, scale: 1.03}, {autoAlpha: 1, scale: 1, duration: .6, ease: 'power2.out'}, s.start + .2);
+      tl.set(prev.box, {autoAlpha: 0}, s.start + .85);
+    } else {
+      // The new page rises in while the one before fades, as a navigation would
+      tl.fromTo(p.box, {autoAlpha: 0, y: 26}, {autoAlpha: 1, duration: .55, ease: 'power2.out'}, s.start);
+      if (prev) tl.to([prev.box, prev.next].filter(Boolean), {autoAlpha: 0, duration: .45, ease: 'power1.in'}, s.start + .1);
+    }
+    if (!prev || prev.label !== p.label) {
+      tl.fromTo(p.tag, {autoAlpha: 0, y: 8}, {autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out'}, s.start + .1);
+      if (prev) tl.to(prev.tag, {autoAlpha: 0, y: -8, duration: .3, ease: 'power2.in'}, s.start);
+    } else p.tag = prev.tag;
     const [from, to] = p.scroll.map(v => -v);
-    tl.fromTo(p.box, {y: from + 26}, {y: from, duration: .55, ease: 'power2.out', immediateRender: false}, s.start);
+    if (!p.overlay) tl.fromTo(p.box, {y: from + 26}, {y: from, duration: .55, ease: 'power2.out', immediateRender: false}, s.start);
     if (to !== from) tl.to(p.box, {y: to, duration: s.end - s.start - 1.9, ease: 'sine.inOut'}, s.start + 1.0);
-    if (p.next) tl.fromTo(p.next, {autoAlpha: 0, scale: 1.015}, {autoAlpha: 1, scale: 1, duration: .6, ease: 'power2.out'}, s.speak + 3.1);
+    if (p.next) tl.fromTo(p.next, {autoAlpha: 0, scale: 1.015}, {autoAlpha: 1, scale: 1, duration: .6, ease: 'power2.out'}, s.speak + (p.thenAt ?? 3.1));
     const box = Film.caption(p.caption, 'narrow');
     Film.reveal(box, s.speak - .2);
     Film.conceal(box, s.end - .5);
   });
 
-  // Phones
-  const mobile = scene('mobile', .9, .6);
-  tl.to(browser, {autoAlpha: 0, y: 90, scale: .94, duration: .6, ease: 'power2.in'}, mobile.start - .1);
-  tl.fromTo(phones, {autoAlpha: 0, y: 220, rotationY: -18, transformPerspective: 1600}, {autoAlpha: 1, y: 0, rotationY: 0, duration: 1.0, stagger: .14, ease: 'power3.out'}, mobile.start + .35);
-  tl.to(phones, {y: -14, duration: mobile.end - mobile.start - 1.6, ease: 'sine.inOut', stagger: .1}, mobile.start + 1.4);
-  const phoneCaption = Film.caption({kicker: 'على الجوال', title: 'التجربة نفسها *في جيبك*', sub: 'تصميم متجاوب لكل الشاشات'}, 'narrow');
-  Film.reveal(phoneCaption, mobile.speak - .2);
-  Film.conceal(phoneCaption, mobile.end - .5);
-
   // Outro: the platform's QR code
   const outro = scene('outro', .9, 1.6);
-  tl.to(phones, {autoAlpha: 0, y: 120, duration: .55, stagger: .06, ease: 'power2.in'}, outro.start - .2);
+  cues.push({file: 'sfx/whoosh.mp3', at: +(outro.start - .2).toFixed(3), gain: .2});
+  tl.to(browser, {autoAlpha: 0, y: 90, scale: .94, duration: .6, ease: 'power2.in'}, outro.start - .1);
   tl.fromTo(card, {autoAlpha: 0, y: 80, scale: .94}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
-  const last = Film.caption({kicker: 'مُتَّكَأ', title: 'امسح الرمز *وجرّبها الآن*', sub: 'منصة مساحات العمل المرنة في المملكة'}, 'narrow');
+  const last = Film.caption({kicker: 'مُتَّكَأ', title: 'اشتراك واحد… *مكتبك في أي مكان*', sub: 'امسح الرمز وجرّبها الآن'}, 'narrow');
   Film.reveal(last, outro.speak - .1);
 
   const duration = t;
