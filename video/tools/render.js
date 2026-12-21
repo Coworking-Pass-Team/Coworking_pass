@@ -1,7 +1,8 @@
-// Renders a film page frame by frame into MP4 files: a silent copy and, when the page has narration cues, a voiced copy.
+// Renders a film page frame by frame into an MP4: the voiced film when the page has narration cues, otherwise a silent one.
 //   node video/tools/render.js ad|tour [--from=SECONDS] [--to=SECONDS] [--frames=DIR]
 // Needs Edge or Chrome (or BROWSER_EXE) and ffmpeg with libx264 (FFMPEG, or ffmpeg on PATH).
-// Writes video/out/muttaka-<film>-silent.mp4 and video/out/muttaka-<film>-voiced.mp4 at 1920 × 1080, 30 frames per second.
+// Writes video/out/muttaka-<film>-voiced.mp4 at 1920 × 1080, 30 frames per second. The silent picture it is built on,
+// muttaka-<film>-silent.mp4, is removed afterwards unless --keep-silent is given.
 const {spawn, spawnSync} = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -11,7 +12,7 @@ const {pathToFileURL} = require('node:url');
 const VIDEO = path.resolve(__dirname, '..');
 const film = process.argv[2];
 const option = name => process.argv.find(a => a.startsWith('--' + name + '='))?.split('=')[1];
-// --edition=NAME opens <film>.html?NAME and names the files muttaka-<film>-NAME-silent.mp4 and -voiced.mp4
+// --edition=NAME opens <film>.html?NAME and names the file muttaka-<film>-NAME-voiced.mp4
 const edition = option('edition'), name = edition ? `${film}-${edition}` : film;
 if (!['ad', 'tour'].includes(film)) { console.error('usage: node video/tools/render.js ad|tour'); process.exit(1); }
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
@@ -123,6 +124,7 @@ function ffmpeg(args, input) {
     await ffmpeg(['-i', silent, ...inputs, '-filter_complex', delays + ';' + mix, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
       '-shortest', '-movflags', '+faststart', voiced]).done;
     console.log('Saved ' + path.relative(process.cwd(), voiced));
+    if (!process.argv.includes('--keep-silent')) fs.unlinkSync(silent);
   } finally {
     await page.close();
   }

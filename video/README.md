@@ -1,6 +1,6 @@
 # Muttaka films
 
-Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad and short sound effects with no music: a whoosh on scene changes, a pop as captions appear, a tap on presses, a card sliding out, a lock opening and a camera shutter on the QR code. All on-screen text is Arabic.
+Two 1920 × 1080 films at 30 frames per second, voiced: Saudi-dialect narration by the ElevenLabs voice Saad and short sound effects with no music: a whoosh on scene changes, a pop as captions appear, a tap on presses, a card sliding out, a lock opening and a camera shutter on the QR code. All on-screen text is Arabic.
 
 | Film | Page | Length | What it shows |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The defense deck (`presentation`) plays the deck edition of the tour on click 12
 
 ## Make the films
 
-Run from the repository root. The exports go to `video/out/` (git-ignored) as `muttaka-ad-silent.mp4`, `muttaka-ad-voiced.mp4`, `muttaka-tour-silent.mp4` and `muttaka-tour-voiced.mp4`.
+Run from the repository root. The exports go to `video/out/` (git-ignored) as `muttaka-ad-voiced.mp4` and `muttaka-tour-voiced.mp4`. Add `--keep-silent` to keep the silent picture each is built on (`muttaka-<film>-silent.mp4`).
 
 ```powershell
 node video/tools/render.js ad
