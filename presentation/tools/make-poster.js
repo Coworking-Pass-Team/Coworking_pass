@@ -3,7 +3,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-require('./browser')(async ({call,evaluate,until,delay,root})=>{
+require('./browser')({width:1080,height:1920},async ({call,evaluate,until,delay,root})=>{
   const scale=Number(process.env.SCALE||1);
   await call('Emulation.setDeviceMetricsOverride',{width:1080,height:1920,deviceScaleFactor:scale,mobile:false});
   await call('Page.navigate',{url:pathToFileURL(path.join(root,'poster/poster.html')).href});

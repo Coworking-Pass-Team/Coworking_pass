@@ -184,7 +184,7 @@ Deck.start(function (S) {
 
   /* ---------- 8 · The table turns edge-on and comes round as a phone: the customer journey ---------- */
   const S0 = on(W7[0], W7[1], W7[2] + .35), from0 = (x, y, z) => [S0[0] + x, S0[1] + y, S0[2] + z];
-  const view8 = {p: from0(-3.1, .9, 18.6), t: from0(.15, -.3, 0), fov: 30, shift: LEFT, lift: -.03};
+  const view8 = {p: from0(-3.1, .9, 18.6), t: from0(.15, -.3, 0), fov: 30, shift: LEFT, lift: -.1};
   {
     const t = last();
     Copy.leave(tl, copy[7], t);
@@ -196,14 +196,13 @@ Deck.start(function (S) {
     to(phone.state, t + .8, 1.5, {show: 1});
     to(grade, t, .5, {veil: 0}); to(grade, t + 1.9, .8, {veil: 1});
     fly(t, 3.4, [{at: .5, p: from0(-1.4, .5, 14.8), t: from0(0, .1, 0), fov: 31, roll: -.02, shift: .1}, {at: 1, ...view8, roll: 0}], 'sine.inOut');
-    Copy.strip(copy[8], K.customerSteps);
     Copy.enter(tl, copy[8], t + 1.95);
     stop(8, t + 3.85);
   }
 
   /* ---------- 9 · The phone steps aside, a laptop opens: the partner journey ---------- */
   const L0 = from0(.4, -3.1, .7), fromL = (x, y, z) => [L0[0] + x, L0[1] + y, L0[2] + z];
-  const view9 = {p: fromL(-4.21, 7.27, 20.78), t: fromL(-.95, 1.55, -.3), fov: 30, shift: LEFT, lift: -.03};
+  const view9 = {p: fromL(-4.21, 7.27, 20.78), t: fromL(-.95, 1.55, -.3), fov: 30, shift: LEFT, lift: -.1};
   {
     const t = last();
     Copy.leave(tl, copy[8], t);
@@ -213,7 +212,6 @@ Deck.start(function (S) {
     to(laptop.state, t + .2, 1.3, {rise: 1}); to(laptop.state, t + 1.15, 1.5, {open: 1}, 'power2.inOut');
     to(grade, t, .5, {veil: 0}); to(grade, t + 2.1, .8, {veil: 1});
     fly(t, 3.8, [{at: .45, p: fromL(-6.5, 3.2, 12.5), t: fromL(-1.2, 1.4, 0), fov: 31, roll: .02, shift: .12}, {at: 1, ...view9, roll: 0}], 'sine.inOut');
-    Copy.strip(copy[9], K.partnerSteps);
     Copy.enter(tl, copy[9], t + 2.2);
     stop(9, t + 4.15);
   }
@@ -242,7 +240,7 @@ Deck.start(function (S) {
 
   /* ---------- 11 · The phone comes forward and becomes four screens ---------- */
   const P0 = fromB(0, 0, 2.4), fromP = (x, y, z) => [P0[0] + x, P0[1] + y, P0[2] + z];
-  const view11 = {p: fromP(-1.0, 1.4, 21.4), t: fromP(.05, -.7, -.6), fov: 30, shift: LEFT, lift: -.03};
+  const view11 = {p: fromP(-1.0, 1.4, 21.4), t: fromP(.05, -.7, -.6), fov: 30, shift: LEFT, lift: -.1};
   {
     const t = last();
     Copy.leave(tl, copy[10], t);

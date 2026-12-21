@@ -1,8 +1,8 @@
-"""Build the self-contained brand, screenshot and font assets for this deck.
+"""Build the self-contained brand, screenshot and font assets shared by the deck and the poster.
 
-Run from the repository root:  python presentation_copy/tools/prepare-assets.py
-Requires Pillow. Reads from screens/, frontend/ and presentation_copy/assets/logos,
-and writes only inside presentation_copy/assets.
+Run from the repository root:  python presentation/tools/prepare-assets.py
+Requires Pillow. Reads from screens/, frontend/ and presentation/assets/logos,
+and writes only inside presentation/assets. Then run tools/prepare-textures.py for the 3D scenes.
 """
 import shutil
 from pathlib import Path

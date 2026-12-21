@@ -1,7 +1,7 @@
 """Pack the real product captures into js/textures.js as data URIs.
 
 WebGL refuses image files loaded from a file:// page, so the 3D scenes read them from this script instead.
-Run from the repository root:  python presentation-3d/tools/prepare-textures.py   (requires Pillow)
+Run from the repository root:  python presentation/tools/prepare-textures.py   (requires Pillow)
 """
 import base64
 import io
@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 DECK = Path(__file__).resolve().parent.parent
-SRC = DECK.parent / "presentation" / "assets"
+SRC = DECK / "assets"   # built by tools/prepare-assets.py
 
 # name: (source file, target width, jpeg quality)
 JOBS = {

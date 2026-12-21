@@ -1,4 +1,4 @@
-/* Fonts mirror the Muttaka web app: Tajawal for Arabic, Geist for Latin technical terms */
+/* Fonts and tokens mirror the Muttaka web app and the original deck */
 @font-face{font-family:Tajawal;font-weight:400;src:url('../assets/fonts/tajawal-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Tajawal;font-weight:500;src:url('../assets/fonts/tajawal-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Tajawal;font-weight:700;src:url('../assets/fonts/tajawal-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
@@ -6,7 +6,6 @@
 @font-face{font-family:Geist;font-weight:100 900;src:url('../assets/fonts/geist-latin.woff2') format('woff2')}
 @font-face{font-family:Jet;src:url('../assets/fonts/jetbrains-mono.woff2') format('woff2')}
 
-/* Exact Muttaka Logo Brand Palette: Deep Navy (#132B47 / #18456E), Teal (#18867D / #0D6D69), Gold (#F2B03F) */
 :root{
   color-scheme:light;
   --plaster:#F6F8FA;--plaster-dark:#E6EEF3;--surface:#FFFFFF;
@@ -17,53 +16,68 @@
   --shadow-float:0 2px 6px rgba(19,43,71,.06),0 30px 60px -28px rgba(19,43,71,.30);
 }
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#E5EDF3;color:var(--ink);font:18px/1.5 var(--sans)}
+body{margin:0;overflow:hidden;background:#E9F0F5;color:var(--ink);font:18px/1.5 var(--sans)}
 button{color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:.55em 1.1em;cursor:pointer;font:500 16px var(--sans)}
 button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}
 [hidden]{display:none!important}
 
-#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;
-  background:radial-gradient(ellipse 56% 64% at 28% 55%,#FFFFFF 0,#FAFCFE 42%,transparent 74%),linear-gradient(180deg,#F9FBFD,#F2F6FA)}
-#stage::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 24% 60%,rgba(24,134,125,.10),transparent 40%),radial-gradient(circle at 90% 90%,rgba(242,176,63,.09),transparent 32%)}
-#world,.grain{position:absolute;inset:0;width:100%;height:100%}
-.grain{background:repeating-linear-gradient(113deg,transparent 0 3px,rgba(19,43,71,.014) 4px,transparent 5px);pointer-events:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;isolation:isolate;background:#F9FBFD}
+#world{position:absolute;inset:0;width:100%;height:100%}
+#stage>img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#sequence{position:absolute;inset:0;pointer-events:none;z-index:2}
 
-/* Header logos: Muttaka flies into top-right from Slide 1+, Wadi Makkah top-left */
-.brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block;will-change:transform,opacity}
+/* Header: Muttaka top-right from the first click, Wadi Makkah top-left */
+.brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block}
 .brand img{display:block;height:100%;width:auto}
 #brand-muttaka{right:64px;height:70px;transform-origin:center}
 #brand-wadi{left:60px;height:80px;top:29px}
-.brand-rule{position:absolute;top:134px;left:64px;right:64px;height:1px;z-index:2;pointer-events:none;
+.brand-rule{position:absolute;top:134px;left:64px;right:64px;height:1px;z-index:2;pointer-events:none;transform-origin:right;
   background:linear-gradient(90deg,transparent,rgba(19,43,71,.10) 18%,rgba(19,43,71,.10) 82%,transparent)}
+#page{position:absolute;left:64px;bottom:42px;z-index:3;font:600 18px Geist,var(--sans);letter-spacing:.14em;color:var(--moss)}
+#line{position:absolute;bottom:0;right:0;width:100%;height:4px;background:linear-gradient(270deg,var(--accent),var(--gold));transform-origin:right;z-index:3;transition:transform .5s}
 
-/* Slide 0: Crisp solid 3D extruded Muttaka hero logo (no particle dots) */
-#hero-logo-3d{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-340px 0 0 -320px;z-index:3;pointer-events:none;
-  display:grid;place-items:center;perspective:1350px;will-change:transform,opacity}
-.hero-logo-pivot{position:relative;width:580px;height:572px;transform-style:preserve-3d;
-  animation:heroLogoSpin 9s ease-in-out infinite}
-.hero-logo-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
-  backface-visibility:hidden;user-select:none}
-.hero-logo-layer.front{transform:translateZ(1px);filter:drop-shadow(0 2px 3px rgba(19,43,71,.12))}
-.hero-logo-shadow{position:absolute;left:50%;bottom:-34px;width:460px;height:54px;margin-left:-230px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(19,43,71,.22) 0%,rgba(19,43,71,.09) 46%,transparent 74%);
-  filter:blur(8px);animation:heroLogoShadow 9s ease-in-out infinite}
-@keyframes heroLogoSpin{
-  0%,100%{transform:rotateY(-15deg) rotateX(7deg) translateY(0px)}
-  50%{transform:rotateY(15deg) rotateX(-4deg) translateY(-14px)}
-}
-@keyframes heroLogoShadow{
-  0%,100%{transform:scaleX(1) scaleY(1);opacity:.92}
-  50%{transform:scaleX(.88) scaleY(.86);opacity:.66}
-}
+/* Narrative column on the right */
+.sequence{position:absolute;right:92px;width:820px;top:604px;direction:rtl;text-align:right;visibility:hidden}
+.sequence>*{position:relative}
+.chapter{display:flex;align-items:center;gap:14px;color:var(--moss);font:700 20px var(--sans);margin-bottom:18px}
+.chapter i{width:42px;height:3px;border-radius:3px;background:var(--accent);transform-origin:right}
+.chapter b{font:700 17px Geist,var(--sans);letter-spacing:.12em;color:var(--accent)}
+.sequence h1{font:800 64px/1.14 var(--sans);color:var(--ink);margin:0 0 10px;text-wrap:balance;perspective:900px}
+.sequence h1 span{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+.accent{position:relative;width:fit-content;max-width:100%;--w:100}
+.sequence em{display:block;font:700 34px/1.32 var(--sans);font-style:normal;color:var(--accent);text-wrap:balance;clip-path:inset(-12% -2% -12% calc(102% - var(--w)*1.04%))}
+.accent::after{content:'';position:absolute;top:2%;bottom:0;right:calc(var(--w)*1% - 88px);width:92px;pointer-events:none;opacity:var(--edge-light,0);
+  background:linear-gradient(270deg,rgba(242,176,63,0),rgba(242,176,63,.20) 60%,rgba(242,176,63,.55) 95%,#F2B03F 95.5%);border-radius:2px}
+/* The slide's one enumeration: numbered steps in a white band under the headline, with arrows when they run in order */
+.steps{position:relative;overflow:hidden;margin:30px 0 0;padding:12px;background:rgba(255,255,255,.95);border:1px solid var(--edge);border-radius:24px;
+  box-shadow:0 18px 38px -22px rgba(19,43,71,.42);transform-origin:100% 0;backface-visibility:hidden;--sweep:100}
+/* Grid columns grow evenly until each label fits on one line, so only the longest labels wrap */
+.steps ol{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:10px;list-style:none;margin:0;padding:0}
+.steps li{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:13px 18px 14px;
+  border-radius:16px;background:var(--plaster);border:1px solid transparent;transition:background-color .4s,border-color .4s}
+.steps li b{font:800 17px/1 Geist,var(--sans);letter-spacing:.08em;color:var(--accent)}
+.steps li span{font:700 26px/1.32 var(--sans);color:var(--ink);text-wrap:balance}
+.steps li::after{content:'';position:absolute;right:0;left:0;bottom:0;height:4px;background:var(--gold);transform-origin:right;transform:scaleX(var(--p,0))}
+.steps li.on{background:var(--accent-soft);border-color:#B4DFDA}
+.steps.flow{width:fit-content;max-width:100%}
+.steps.flow ol{display:flex;align-items:center;gap:8px}
+.steps.flow li{flex:none}
+.steps.flow li span{white-space:nowrap}
+.steps svg{flex:none;width:24px;height:16px;fill:none;stroke:var(--eucalyptus);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* One light sweep across the band as it lands */
+.steps::after{content:'';position:absolute;top:-20%;bottom:-20%;width:22%;right:calc(var(--sweep)*1.3% - 30%);pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-14deg)}
 
-.eyebrow,small,output,#loader{font:500 16px var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;padding:0;list-style:none;perspective:1200px}
+.chips li{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;font:700 30px/1.25 var(--sans);color:var(--ink);background:rgba(255,255,255,.96);border:1px solid var(--edge);border-radius:999px;padding:14px 28px 12px;box-shadow:0 14px 30px -18px rgba(19,43,71,.32)}
+.chips li::before{content:'';flex:none;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.chips li:nth-child(2)::before{background:var(--gold)}
+.chips li:nth-child(3)::before{background:var(--navy)}
+.submeta{margin:28px 0 0;font:700 22px/1.5 var(--sans);color:var(--accent-dark);display:inline-flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #C2E5E0;border-radius:999px;padding:8px 20px}
+
+.eyebrow,small,output{font:500 16px var(--sans)}
 .eyebrow{color:var(--accent);display:flex;align-items:center;gap:14px}
 h2{font:700 34px var(--sans);margin:6px 0 18px}
-p{font-size:25px;color:var(--mute)}
-#page{position:absolute;left:64px;bottom:42px;z-index:3;font:600 18px Geist,var(--sans);letter-spacing:.14em;color:var(--moss)}
-#line{position:absolute;bottom:0;right:0;width:100%;height:4px;background:linear-gradient(270deg,var(--accent),var(--gold));transform-origin:right;z-index:3}
-
 dialog{direction:rtl;color:var(--ink);background:var(--surface);border:1px solid var(--edge);border-radius:24px;width:min(760px,96vw);max-height:93vh;padding:clamp(16px,4vw,40px);box-shadow:var(--shadow-float)}
 dialog::backdrop{background:rgba(19,43,71,.45);backdrop-filter:blur(4px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -80,8 +94,11 @@ kbd,.meta{font:12px var(--mono);color:var(--accent);direction:ltr;text-align:rig
 
 #curtain,#flash,#loader{position:fixed;inset:0;pointer-events:none}
 #curtain,#flash{background:black;opacity:0;transition:opacity .14s}
-#flash{background:var(--plaster)}
-#loader{display:grid;place-items:center;background:var(--plaster);color:var(--accent);direction:rtl}
+#flash{background:#F9FBFD}
+#loader{display:grid;place-content:center;justify-items:center;gap:26px;background:#F9FBFD;color:var(--accent);direction:rtl;font:500 18px var(--sans);transition:opacity .7s,visibility .7s;--load:0}
+#loader img{height:118px}
+#loader::after{content:'';width:260px;height:4px;border-radius:4px;background:linear-gradient(270deg,var(--accent),var(--gold)) right/calc(var(--load)*100%) 100% no-repeat,var(--plaster-dark);transition:background-size .3s}
+#loader.done{opacity:0;visibility:hidden}
 output{position:fixed;left:16px;bottom:16px;direction:rtl;background:var(--surface);border:1px solid var(--edge);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow-float)}
 #digits{bottom:66px}
 .idle,.idle *{cursor:none!important}

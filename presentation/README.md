@@ -1,25 +1,31 @@
-# Muttaka · Coworking Pass
+# Muttaka · Coworking Pass — defense presentation
 
-Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. Page 0 opens on the drifting Saudi Arabia map. Click once to introduce Muttaka. The deck has 9 pages (Opening + 8 focused sections) and 14 clicks total:
+Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. The show runs from disk with no internet connection and no server. It has 9 pages and 14 clicks, and every click is a camera move through one continuous WebGL world. Each slide shows its headline, one accent line and a single numbered band of steps; the spoken detail lives in the speaker script.
 
-1. **اسم المشروع** — مُتَّكَأ · Muttaka
-2. **المشكلة** — Vendor Lock-in & unused off-peak capacity
-3. **الحل** — Universal Pass, direct bookings & B2B2C ecosystem
-4. **دراسة السوق** — Saudi flexible-work market, comparison & revenue model
-5. **تجربة المستخدم** — Customer 4-step QR journey & Partner operations
-6. **التصاميم** — Live Arabic/English web & 4 mobile screens
-7. **رابط المنصة** — Scannable QR & live URL (`https://coworking-pass-sa.vercel.app`)
-8. **الفريق** — Engineering team & Q&A
+| Click | Page | What moves |
+| --- | --- | --- |
+| 0 | البداية | The 3D Muttaka emblem stands on a white plinth under its own lamp. |
+| 1 | اسم المشروع | The camera flies through the emblem's door onto a map of the Kingdom built from 2,105 hexagonal tiles; pins and arcs link Riyadh, Jeddah, Makkah and Dammam. |
+| 2 | المشكلة | One office building chained to a padlock, a contract scroll unrolling beside it. |
+| 3 | المشكلة | Through the keyhole into a real coworking photo with depth; the clock runs and the lights go out on empty desks. |
+| 4 | الحل | Back out through the keyhole: a golden key cut in the emblem's shape and the Universal Pass card. |
+| 5 | الحل | The card lays down as a platform: partners, Muttaka and people, with chairs and coins travelling both ways. |
+| 6 | دراسة السوق | Dusk over the map; Kingdom Centre, Al Faisaliah, the Jeddah tower, the Makkah clock tower and Ithra rise from the tiles while demand columns grow. |
+| 7 | دراسة السوق | The tiles fly up into a wall that holds the operating-model comparison and the three revenue streams. |
+| 8 | تجربة المستخدم | The table turns into a phone running the real app: search, compare, book and QR entry, each step lit in the band under the headline as the phone acts it out. |
+| 9 | تجربة المستخدم | A laptop opens on the partner dashboard: CR verification, listings, QR scan of the phone's ticket and monthly settlement. |
+| 10 | التصاميم | A dive into the screen comes out through the real home page, which separates into its layers beside the brand colours and the mobile view. |
+| 11 | التصاميم | Four real mobile screens in an arc; each steps forward as its step lights in the band. |
+| 12 | رابط المنصة | The screens break into 716 cubes, one per dark module, that build the platform's real QR code, flat and square to the room so it scans from the seats. |
+| 13 | الفريق | The cubes turn gold and pour into the name مُتَّكَأ; its marks drop in and the lamp swings back on. |
 
 ## Speaker script
 
-[SPEAKER_SCRIPT.md](SPEAKER_SCRIPT.md) holds the full spoken narrative in Arabic and English, one section per click, with suggested timing for a 17-minute defense. The slides carry only the condensed key points. When you change a beat's copy, update its section in the script and its `ar`/`en` notes in `js/scenes-act*.js`.
+[SPEAKER_SCRIPT.md](SPEAKER_SCRIPT.md) holds the full spoken narrative in Arabic and English, one section per click, with suggested timing for a 17-minute defense. It keeps every detail that the slides leave out, for questions. When you change a slide's copy, update its section in the script and its `ar`/`en` notes in `js/content.js`.
 
 ## Rehearse
 
-Press **D** and tap both clicker buttons. Read each key name and its action in the lower right. Press D again to hide the tester. Press **F** for full screen. To reduce the particle count from 30,000 to 10,000, append `?lite` to the file address before the hash. The browser remembers the current click in the address, so Home returns you to the beginning after a refresh.
-
-Press **P** in the audience window. If the browser asks about pop-ups, allow the presenter window. With Windows displays set to **Extend**, move the console to your own monitor and leave the audience window on the projector. Now follows the audience timeline. Next shows the upcoming stop, or the last stop at the end. Notes include English and Arabic. The timer starts when you leave the opening. Reset timer starts it again. Refreshing the audience window starts a new timer session. The console buttons work with touch. Keep keyboard focus on the audience window for the full set of shortcuts.
+Press **D** and tap both clicker buttons; each key name and its action appear in the lower right. Press **F** for full screen. Press **P** for the presenter console and allow the pop-up if asked. With Windows displays set to **Extend**, keep the console on your monitor and the show on the projector. The console mirrors the current click, the next click, blackout and white screen from still previews, so it costs the GPU nothing. The timer starts when you leave the opening.
 
 | Action | Key or button |
 | --- | --- |
@@ -32,27 +38,32 @@ Press **P** in the audience window. If the browser asks about pop-ups, allow the
 | Overview | G or O |
 | Go to a page | Type its number, then Enter |
 | First or last click | Home or End |
+| Replay the current click's motion | R |
 | Help | H or ? |
 | Test clicker keys | D |
 | Progress line | L |
 | Close an overlay | Esc |
 
-Next or Back restores a black or white screen and keeps your place. During a transition, another click finishes that transition and acts from the new stop. Select a thumbnail in the overview to jump there. The opening has no page number or progress line.
+A click during a transition finishes it quickly and goes on from the new stop. Going back plays the motion in reverse. Jumps from the overview or by page number cut straight to the stop. The address remembers the current click, so a refresh returns to it; Home goes back to the beginning.
 
-## Refresh the overview images
+## Quality and fallbacks
 
-The supplied JPEGs are ready to use. After editing the show, run these commands from the repository root on Windows with Node.js and Edge or Chrome installed.
+The show starts at full quality (1080p, soft shadows, ambient occlusion, bloom) and steps down by itself if frames run long. Append `?medium` or `?lite` to the file address to start lower. On a machine without WebGL 2, or one that only has a software renderer, the show runs the same timeline, copy and controls over pre-rendered stills of each click that cross-fade with the playhead; append `?stills` to rehearse that mode, or `?gl` to force 3D on a software renderer. On the development laptop (Intel Arc integrated graphics) the full tier holds about 60 frames per second through every click and transition.
+
+## Refresh the previews and check the controls
+
+After editing the show, run these from the repository root on Windows with Node.js and Edge or Chrome installed:
 
 ```powershell
 node presentation/tools/make-thumbnails.js
 node presentation/tools/verify.js
 ```
 
-The tools launch a temporary headless browser and open the same local file the audience sees. If the browser is in a different location, set `BROWSER_EXE` to its full executable path. The check visits every beat in reverse, checks its notes and layout, exercises the controls, and opens the presenter window. See [CLAUDE.md](CLAUDE.md) for authoring and [docs/sources.md](docs/sources.md) for claim tracking.
+The first renders, into `assets/thumbs` only, a preview of every click with its copy (overview and presenter) and a still of its 3D layer (fallback). The second opens the same local file the audience sees and checks the structure, the copy layout of every click, the keyboard both ways through the whole show, the overview, help, key tester, the saved click, the presenter's mirroring of blackout and the upcoming click, the stills fallback, the lite tier, and that nothing was loaded from the network. Set `BROWSER_EXE` if the browser is installed elsewhere. See [CLAUDE.md](CLAUDE.md) for authoring, [docs/sources.md](docs/sources.md) for claim tracking and [vendor/SOURCES.md](vendor/SOURCES.md) for the bundled libraries.
 
 ## Regenerate the poster
 
-The poster ships as `muttaka-poster-1080x1920.pdf` (one 1080 × 1920 px page with vector text, for printing and sharing) and `muttaka-poster-1080x1920.png` (1080 × 1920 pixels). Both are rendered from the layout source `poster/poster.html`, which uses the same fonts, logos and screen captures as the deck. After editing the source, render both files again from the repository root. The tool fails if the content overflows the frame.
+The poster ships as `muttaka-poster-1080x1920.pdf` (one 1080 × 1920 px page with vector text, for printing and sharing) and `muttaka-poster-1080x1920.png` (1080 × 1920 pixels). Both are rendered from the layout source `poster/poster.html`, which uses the same fonts, logos and screen captures as the show. After editing the source, render both files again from the repository root. The tool fails if the content overflows the frame.
 
 ```powershell
 node presentation/tools/make-poster.js

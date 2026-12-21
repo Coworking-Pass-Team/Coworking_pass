@@ -1,11 +1,21 @@
 # Maintaining the Muttaka defense
 
-Open index.html directly from disk. Keep all runtime assets in this folder and use classic scripts. The screen is a scaled 1920 × 1080 RTL stage matching the Muttaka web brand (warm plaster, soot ink, emerald accent, Tajawal + Geist typography, Muttaka top-right and Wadi Makkah top-left header logos). The quiet opening is page 0. Edit the four js/scenes-act files for the scene copy and speaker notes. Each beat supplies a headline, emphasis, caption (string or chip array), English notes and Arabic notes. js/forms.js defines the particle targets, js/media.js maps real Muttaka website captures to left-column beats, and js/visuals.js draws the booking, audit and chart details.
+Open index.html directly from disk: classic scripts only (no modules, fetch or workers), every asset inside this folder. WebGL cannot read image files from a file:// page, so product captures reach the scenes as data URIs in js/textures.js; regenerate it with tools/prepare-textures.py. The copy is a scaled 1920 × 1080 RTL DOM layer over one WebGL canvas, with the Muttaka brand: plaster, navy ink, teal accent, gold, Tajawal and Geist, Muttaka top-right and Wadi Makkah top-left.
 
-## Add a click
+## Where things live
 
-Use js/deck.js to assemble the paused GSAP timeline. Set starting values with gsap.set before adding timeline operations. Call B.scene(title), then add reversible animations with B.timeline.to or B.timeline.set. B.t() returns the current end time. Call B.beat(name, notes) after the animation to establish the stop. Include English and Arabic notes separated by a blank line. At the end of a scene, animate its elements out on the way to the next beat.
+- js/content.js: page titles, slide copy (headline, accent line and short step labels) and bilingual speaker notes, plus the wording drawn inside the scenes. Slides carry no paragraph and no per-step detail; SPEAKER_SCRIPT.md keeps those for the speaker. Change wording here and in SPEAKER_SCRIPT.md together.
+- js/shapes.js: traced outlines of the emblem and wordmark, the platform QR modules and the Kingdom outline.
+- js/stage.js: renderer, lighting, shadows, finishing pass, quality tiers and the stills fallback. js/kit.js: materials, geometry, drawn textures, props and easing.
+- js/sets/*.js: one 3D set per scene. Deck.set(name, build) returns {group, state, update(frame)}. update must be a pure function of its state, frame.clock and Deck.since(beat), so scrubbing, reverse and jumps draw the same picture.
+- js/score.js: the single paused GSAP timeline. Per click it moves the copy (Copy.enter/leave), tweens set states, places sets with show(name, from) and hide(name, at), flies the camera with fly(at, duration, keys) and ends with stop(beat, at).
+- js/show.js: playhead, controls, overview, presenter messages, loader warm-up. js/copy.js: the copy panels and their numbered step band.
+- assets/: fonts, logos and screen captures, shared with the poster and rebuilt by tools/prepare-assets.py. poster/poster.html is the poster's layout, rendered by tools/make-poster.js.
 
-Load scene scripts after js/engine.js and before js/deck.js. Register a named builder in Deck.slots and call B.slot(name) where it belongs in the sequence. Deck.extras.push(builder) appends a builder after the main sequence. Deck.watch(object, draw) redraws when the object's initial numeric properties change. Keep the drawing a function of current values so reverse and instant jumps work. Deck.split returns character spans. Deck.typer and Deck.decode return a state with progress from 0 to 1. Deck.counter returns a state with an animatable value.
+## Rules
 
-Keep the opening quiet. Record the evidence for each new platform claim in docs/sources.md. Regenerate the thumbnails after changing beats and check the operator controls from file URLs. Write newly rendered thumbnails only inside assets/thumbs. Test keyboard navigation in both directions and check that the presenter mirrors blackout and upcoming beats. Follow the repository deployment instructions.
+Keep the opening quiet. Animate Arabic per word, line or step, never per letter, with no letter spacing. Give each slide one enumeration, the numbered band under the headline; when the scene already lists the items, as the comparison board on click 7 does, the slide shows its headline and accent line only. Keep subjects in the left area (x 60–960), clear of the copy column. Faces of panels sit at least .004 in front of their bodies so distant, scaled shots do not z-fight. New platform claims need evidence in docs/sources.md first.
+
+## After a change
+
+Regenerate the previews and stills with node presentation/tools/make-thumbnails.js (it writes only inside assets/thumbs), then run node presentation/tools/verify.js from file URLs: it covers keyboard navigation both ways, the presenter's mirroring of blackout and upcoming clicks, the stills fallback and the lite tier. Look at the rest pose and mid-transition of every click you touched before committing, and check that the QR on click 12 still reads. After editing the poster, render it again with node presentation/tools/make-poster.js. Follow the repository deployment instructions.

@@ -1,6 +1,6 @@
 # نص المتحدث · مُتَّكَأ (Coworking Pass)
 
-هذا الملف هو النص الكامل الذي يُلقى شفهياً. الشرائح تعرض النقاط المختصرة فقط، والشرح المفصل هنا.
+هذا الملف هو النص الكامل الذي يُلقى شفهياً. الشرائح تعرض العنوان والخطوات المختصرة فقط، والشرح المفصل هنا.
 
 - **النقرة** هي رقم التوقف كما يظهر في النظرة العامة (مفتاح G) وفي نافذة المقدّم (مفتاح P).
 - **قل** هو النص المقترح للإلقاء، و**تفاصيل للرجوع إليها** تحفظ كل الشرح الذي كان على الشريحة للأسئلة والتوسّع.
@@ -23,7 +23,7 @@
 
 **قل:** السلام عليكم ورحمة الله، وأهلاً بكم.
 
-*(اضغط للتقدم: ينتقل الشعار إلى الزاوية العلوية اليمنى ويبدأ العرض.)*
+*(اضغط للتقدم: تدخل الكاميرا من باب الشعار، ويثبت الشعار في الزاوية العلوية اليمنى ويبدأ العرض.)*
 
 **English:** Welcome, everyone. *(Press Next to begin.)*
 
@@ -189,7 +189,7 @@ Muttaka is an aggregator: it does not own spaces, it connects them. The comparis
 
 ### قل
 
-هذه رحلة العميل في أربع خطوات متسلسلة تطابق الشريط أسفل المجسّم: أولاً البحث حسب المدينة ونوع المساحة. ثانياً المقارنة بين المساحات والأقسام والمرافق ومؤشر السعة اللحظي. ثالثاً الحجز والدفع الفوري من المحفظة أو رصيد الباقة بالسعر النهائي الشامل. ورابعاً الدخول بتذكرة QR الرقمية عند الوصول مع كسب نقاط الولاء تلقائياً.
+هذه رحلة العميل في أربع خطوات متسلسلة تطابق الشريط تحت العنوان: أولاً البحث حسب المدينة ونوع المساحة. ثانياً المقارنة بين المساحات والأقسام والمرافق ومؤشر السعة اللحظي. ثالثاً الحجز والدفع الفوري من المحفظة أو رصيد الباقة بالسعر النهائي الشامل. ورابعاً الدخول بتذكرة QR الرقمية عند الوصول مع كسب نقاط الولاء تلقائياً.
 
 ### تفاصيل للرجوع إليها
 
@@ -202,7 +202,7 @@ Muttaka is an aggregator: it does not own spaces, it connects them. The comparis
 
 ### English
 
-Here is the customer journey in four clear steps, matching the strip below the model: search, compare, book, and enter with QR. First, the customer searches by city and space type. Second, they compare venues, sections, amenities, prices and live capacity. Third, they pick the exact room and duration or two-hour session with an all-inclusive price and pay instantly from the wallet or pass balance. Fourth, a digital QR ticket is issued immediately for entry, and loyalty points are awarded automatically.
+Here is the customer journey in four clear steps, matching the strip under the headline: search, compare, book, and enter with QR. First, the customer searches by city and space type. Second, they compare venues, sections, amenities, prices and live capacity. Third, they pick the exact room and duration or two-hour session with an all-inclusive price and pay instantly from the wallet or pass balance. Fourth, a digital QR ticket is issued immediately for entry, and loyalty points are awarded automatically.
 
 ---
 
@@ -270,7 +270,7 @@ On the left is the live web interface alongside the mobile view. Our visual iden
 
 ### English
 
-These four mobile screens match the four stages shown on the left. First, Home provides instant search and quick discovery. Second, Spaces displays clear cards with photos, amenities, price and live capacity. Third, Pricing and Wallet compare individual and corporate plans transparently and track every transaction. Fourth, Support lets the customer open a ticket or refund request and follow its status right from their phone.
+These four mobile screens match the four steps under the headline. First, Home provides instant search and quick discovery. Second, Spaces displays clear cards with photos, amenities, price and live capacity. Third, Pricing and Wallet compare individual and corporate plans transparently and track every transaction. Fourth, Support lets the customer open a ticket or refund request and follow its status right from their phone.
 
 ---
 
