@@ -13,7 +13,8 @@ window.DeckThumbs = [
   "assets/thumbs/beat-010.jpg",
   "assets/thumbs/beat-011.jpg",
   "assets/thumbs/beat-012.jpg",
-  "assets/thumbs/beat-013.jpg"
+  "assets/thumbs/beat-013.jpg",
+  "assets/thumbs/beat-014.jpg"
 ];
 window.DeckStills = [
   "assets/thumbs/still-000.jpg",
@@ -29,5 +30,6 @@ window.DeckStills = [
   "assets/thumbs/still-010.jpg",
   "assets/thumbs/still-011.jpg",
   "assets/thumbs/still-012.jpg",
-  "assets/thumbs/still-013.jpg"
+  "assets/thumbs/still-013.jpg",
+  "assets/thumbs/still-014.jpg"
 ];

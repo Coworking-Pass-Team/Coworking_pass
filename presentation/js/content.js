@@ -8,7 +8,7 @@ window.DeckContent = {
     ar: 'افتتاحية هادئة بشعار مُتَّكَأ ثلاثي الأبعاد في منتصف الشاشة. عند الضغط للتقدم تدخل الكاميرا من باب الشعار، ويثبت الشعار في الزاوية العلوية اليمنى وتبدأ رحلة العرض.',
     en: 'Quiet opening featuring the 3D Muttaka emblem centered on stage. Pressing Next flies the camera through the emblem, docks the brand mark in the top-right header and begins the presentation.'
   },
-  chapters: ['', 'اسم المشروع', 'المشكلة', 'الحل', 'دراسة السوق', 'تجربة المستخدم', 'التصاميم', 'رابط المنصة', 'الفريق'],
+  chapters: ['', 'اسم المشروع', 'المشكلة', 'الحل', 'دراسة السوق', 'تجربة المستخدم', 'التصاميم', 'جولة في المنصة', 'رابط المنصة', 'الفريق'],
   pages: [
     {
       title: "اسم المشروع · مُتَّكَأ",
@@ -127,6 +127,18 @@ window.DeckContent = {
           flow: true,
           ar: "تغطي هذه الشاشات الأربع مسار العميل على الجوال بوضوح: أولاً الصفحة الرئيسية للبحث السريع. ثانياً تصفّح المساحات ببطاقات واضحة ومؤشر سعة لحظي. ثالثاً الباقات والمحفظة الرقمية للمقارنة الشفافة ومتابعة الرصيد والمعاملات. ورابعاً الدعم الفني المدمج لرفع التذاكر وطلبات الاسترداد ومتابعتها من الجوال مباشرة.",
           en: "These four mobile screens match the four steps under the headline. First, Home provides instant search and quick discovery. Second, Spaces displays clear cards with photos, amenities, price and live capacity. Third, Pricing and Wallet compare individual and corporate plans transparently and track every transaction. Fourth, Support lets the customer open a ticket or refund request and follow its status right from their phone."
+        }
+      ]
+    },
+    {
+      title: "جولة في المنصة",
+      beats: [
+        {
+          scene: 'film',
+          headline: "جولة في المنصة",
+          accent: "كيف تعمل العضوية الشاملة: اشتراك، حجز، ودخول بالرمز",
+          ar: "قبل أن ندعوكم لتجربة المنصة بأنفسكم، نعرض جولة قصيرة مدتها 41 ثانية في الموقع الفعلي تلخّص فكرتنا الأساسية: العضوية الشاملة. يختار العميل باقته ويدفع من محفظته، ثم تنفتح له مساحات الشبكة في مدن المملكة، فيحجز مقعده بالباقة ويدخل بمسح رمز التذكرة. (اضغط التالي لتشغيل المقطع، ثم التالي مرة أخرى بعد انتهائه للانتقال إلى رمز المنصة.)",
+          en: "Before we invite you to try the platform yourselves, here is a 41-second tour of the live site that sums up our core idea, the Universal Pass. A member picks a plan and pays from their wallet; the network's spaces across the Kingdom open up; they book a seat with the pass and get in by scanning their ticket's code. (Press Next to play the film, then Next again once it ends to move on to the platform's QR code.)"
         }
       ]
     },

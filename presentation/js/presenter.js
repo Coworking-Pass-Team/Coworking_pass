@@ -21,6 +21,8 @@
     if (!window.opener || e.source !== window.opener || e.data?.type !== 'deck-state') return;
     state = e.data;
     $('counter').textContent = 'النقرة ' + (state.current + 1) + ' / ' + state.total; $('title').textContent = state.title;
+    // The tour film's state, so the speaker knows what the next press will do
+    if (state.clip) $('title').textContent += ' · ' + {ready: 'التالي يشغّل المقطع', playing: 'المقطع يعمل · K للإيقاف', paused: 'المقطع متوقف · K للمتابعة', ended: 'انتهى المقطع'}[state.clip];
     if (state.notes !== lastNotes) {
       lastNotes = state.notes;
       $('notes').replaceChildren(...state.notes.split(/\n\s*\n/).map(s => { const p = document.createElement('p'), ar = /[\u0600-\u06ff]/.test(s); p.lang = ar ? 'ar' : 'en'; p.dir = ar ? 'rtl' : 'ltr'; p.textContent = s; return p; }));
@@ -32,8 +34,8 @@
     clocks();
   });
   document.querySelectorAll('button').forEach(b => b.onclick = () => control(b.dataset.action));
-  const map = {PageDown: 'next', ArrowRight: 'next', ArrowDown: 'next', n: 'next', Enter: 'next', ' ': 'next', PageUp: 'back', ArrowLeft: 'back', ArrowUp: 'back', Backspace: 'back', b: 'black', '.': 'black'};
-  const codeMap = {KeyN: 'next', KeyB: 'black'};
+  const map = {PageDown: 'next', ArrowRight: 'next', ArrowDown: 'next', n: 'next', Enter: 'next', ' ': 'next', PageUp: 'back', ArrowLeft: 'back', ArrowUp: 'back', Backspace: 'back', b: 'black', '.': 'black', k: 'pause'};
+  const codeMap = {KeyN: 'next', KeyB: 'black', KeyK: 'pause'};
   addEventListener('keydown', e => {
     if (e.target.tagName === 'BUTTON' && ['Enter', ' '].includes(e.key)) return;
     const action = map[e.key] || codeMap[e.code];

@@ -9,6 +9,8 @@ Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voic
 
 Each page is a single paused GSAP timeline (`js/film.js`); every frame is a pure function of the film time. Open a page with `?play` to watch it in the browser or `?t=12.5` to hold one frame. The ad loads the deck from `../presentation` and drives it through `Deck.film()`, so it changes when the deck's scenes change.
 
+The defense deck plays the voiced tour on click 12 from a smaller copy, `presentation/media/tour.mp4`, with `presentation/media/tour-poster.jpg` as its cover; remake both after re-exporting the tour (see `presentation/CLAUDE.md`).
+
 ## Make the films
 
 Run from the repository root. The exports go to `video/out/` (git-ignored) as `muttaka-ad-silent.mp4`, `muttaka-ad-voiced.mp4`, `muttaka-tour-silent.mp4` and `muttaka-tour-voiced.mp4`.
