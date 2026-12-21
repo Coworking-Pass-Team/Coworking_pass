@@ -119,7 +119,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.4385,
     longitude: 50.1172,
     images: [
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1774953037913-af0cf688491a?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['WiFi', 'Coffee', 'Printer', 'Meeting Rooms', 'Event Space']
   },
@@ -154,7 +154,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 21.5433,
     longitude: 39.1728,
     images: [
-      'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1516258432871-b924b9b34d03?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['High-Speed WiFi', 'Coffee', 'Printing', 'Sea View Lounge']
   },
@@ -171,7 +171,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.2818,
     longitude: 50.2084,
     images: [
-      'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Fast WiFi', 'Coffee', 'Podcasts Room', 'Lockers']
   },
@@ -205,8 +205,8 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.7015,
     longitude: 46.6812,
     images: [
-      'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1200&h=800&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1788663083611-4dc52700e669?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1724315069759-3bac28f679f6?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['4K Projector & Screens', 'Wireless Microphones', 'Surround Sound', 'Podium', 'Catering Area']
   },
@@ -223,7 +223,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 21.5582,
     longitude: 39.1620,
     images: [
-      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1795874057457-910be23277c1?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Interactive Smartboards', 'High-Speed Fiber WiFi', 'Whiteboards', 'Classroom Desks', 'Coffee Station']
   },
@@ -240,7 +240,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.7645,
     longitude: 46.6341,
     images: [
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1771911654347-b1b506fa40f3?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Tiered Auditorium Seating', '8K Laser Projection', 'Stage Lighting', 'Dolby Atmos Sound']
   },
@@ -257,7 +257,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 21.5833,
     longitude: 39.1167,
     images: [
-      'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1781788990982-7d635339675a?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Cinema-Grade Projection', 'VIP Box', 'Recording Equipment', 'Stage Lighting']
   },
@@ -291,7 +291,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.7330,
     longitude: 46.5740,
     images: [
-      'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1788663083611-4dc52700e669?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Traditional Majlis Seating', 'Modern Presentation Display', 'Arabic Hospitality Station']
   },
@@ -308,7 +308,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.4200,
     longitude: 50.0900,
     images: [
-      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1795874057457-910be23277c1?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Digital Whiteboards', 'Modular Desks', 'Fiber WiFi', 'Dual Projectors']
   },
@@ -342,7 +342,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.2750,
     longitude: 50.2100,
     images: [
-      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1724315069759-3bac28f679f6?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Tiered Lecture Seating', 'Dual Projectors', 'Recording Studio', 'Microphone System']
   },
@@ -359,7 +359,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.3050,
     longitude: 50.1450,
     images: [
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1771911654347-b1b506fa40f3?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Auditorium Seating', 'Live Streaming Deck', 'Simultaneous Translation', 'Stage Lighting']
   },
@@ -376,7 +376,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 21.4225,
     longitude: 39.8262,
     images: [
-      'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1781788990982-7d635339675a?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Grand Stage', 'Full Orchestra Pit', 'Acoustic Wall Paneling', 'VIP Lounges']
   },
@@ -393,7 +393,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.6900,
     longitude: 46.6800,
     images: [
-      'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['High-Speed WiFi', 'Coffee', 'Locker Access', 'Quiet Zone']
   },
@@ -429,8 +429,8 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 21.5433,
     longitude: 39.1728,
     images: [
-      'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=1200&h=800&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1774953037913-af0cf688491a?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['WiFi', 'Artisan Coffee', 'Photo Studio', 'Podcast Room', 'Event Space', 'Art Gallery']
   },
@@ -483,7 +483,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.6900,
     longitude: 46.6845,
     images: [
-      'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1788663083611-4dc52700e669?w=1200&h=800&fit=crop&auto=format',
       'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['4K Smart Display', 'Video Conferencing', 'High-Speed WiFi', 'Executive Seating', 'Coffee & Refreshments', 'Parking', 'Whiteboard']
@@ -501,8 +501,8 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.3050,
     longitude: 50.1450,
     images: [
-      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&h=800&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1795874057457-910be23277c1?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1766476210492-824c8a4b79b2?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['Digital Whiteboards', 'Modular Desks', 'Fiber WiFi', 'Dual Projectors', 'Power at Every Seat', 'Coffee Lounge', 'Breakout Booths']
   },
@@ -519,8 +519,8 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 26.4560,
     longitude: 50.1280,
     images: [
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&h=800&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&h=800&fit=crop&auto=format'
+      'https://images.unsplash.com/photo-1771911654347-b1b506fa40f3?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1781788990982-7d635339675a?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['4K Laser Projection', 'Line-Array Surround Audio', 'Live Stream Broadcast Suite', 'Stage Lighting', 'Translation Booths', 'VIP Backstage Suites', 'High-Speed WiFi']
   },
@@ -555,7 +555,7 @@ export const ALL_STANDARD_SPACES: StandardSpaceSeed[] = [
     latitude: 24.6900,
     longitude: 46.6845,
     images: [
-      'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?w=1200&h=800&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&h=800&fit=crop&auto=format',
       'https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=800&fit=crop&auto=format'
     ],
     amenities: ['High-Speed WiFi', 'Dedicated Lockers', 'Specialty Coffee', 'Phone Booths', 'Meeting Rooms', '24/7 Access', 'Printer']

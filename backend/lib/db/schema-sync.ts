@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { provisionSuperAdmin } from "@/lib/auth/super-admin";
+import { replaceRetiredStockPhotos } from "@/lib/db/stock-photos";
 import { errorMessage } from "@/lib/errors";
 
 let isSchemaEnsured = false;
@@ -64,6 +65,7 @@ async function runEnsureDatabaseSchema(force: boolean): Promise<{ success: boole
   try {
     if (!force && (await isSchemaUpToDate())) {
       executedStatements.push(...(await provisionSuperAdmin()));
+      executedStatements.push(...(await replaceRetiredStockPhotos()));
       isSchemaEnsured = true;
       return {
         success: true,

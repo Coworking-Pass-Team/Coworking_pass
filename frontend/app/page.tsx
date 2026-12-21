@@ -266,7 +266,7 @@ export default async function Page() {
                   <div>
                     <div className="relative h-48 rounded-2xl overflow-hidden mb-6 bg-soot/5 border border-eucalyptus/25">
                       <img
-                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80"
+                        src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&auto=format&fit=crop&q=80"
                         alt={translateServer(lang, 'landing.alt.plan')}
                         loading="lazy"
                         decoding="async"

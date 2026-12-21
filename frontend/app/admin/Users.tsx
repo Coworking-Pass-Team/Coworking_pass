@@ -257,7 +257,7 @@ export default function UsersAdmin() {
         password: 'password123',
         role,
         phone,
-        avatar: `https://images.unsplash.com/photo-${1534528741775 + Math.floor(Math.random() * 1000)}?w=100&h=100&fit=crop&auto=format`,
+        avatar: '',
         isBlocked: false,
         joinDate: new Date().toISOString().split('T')[0],
         ...(role === 'organization' ? { orgName, orgSize: parseInt(orgSize) || 10, industry } : {}),
