@@ -1,6 +1,6 @@
 # Muttaka films
 
-Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad and light sound effects made from noise (a whoosh on scene changes, a tap on presses), with no music. All on-screen text is Arabic.
+Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad, with no music; the tour adds a soft tap where the viewer would press. All on-screen text is Arabic.
 
 | Film | Page | Length | What it shows |
 | --- | --- | --- | --- |
@@ -24,13 +24,13 @@ The renderer needs Edge or Chrome (`BROWSER_EXE` to point elsewhere) and an ffmp
 
 The scripts are `script/ad.json` and `script/tour.json`. Each line's `eleven` text is what was spoken: Eleven v3 or v4 with the voice Saad (`zmswyGw5Rf9gPo4VJjfA`), audio tags such as `[excited]` or `[whispers]` in brackets. Scene lengths follow the narration, so the films re-time themselves.
 
-Generate the lines on elevenlabs.io (one file per line, named after its id, such as `kingdom.mp3`) and bring them in from their folder:
+On elevenlabs.io, paste a film's `eleven` lines in order with `[long pause]` between them, generate once, save the result over `voice/takes/<film>.mp3`, then split it into lines:
 
 ```powershell
-python video/tools/voice.py ad --from=path/to/ad-lines
+python video/tools/voice.py ad --take=video/voice/takes/ad.mp3
 ```
 
-With an ElevenLabs API key in `ELEVENLABS_API_KEY`, `--engine=eleven` generates them directly. Without either, the tool falls back to Microsoft's free `ar-SA-HamedNeural`, speaking each line's `parts` with their own pitch and rate. Either online service receives the narration text. `python video/tools/sfx.py` remakes the sound effects.
+A folder of one file per line, named after each id (such as `kingdom.mp3`), works too with `--from=FOLDER`. With an ElevenLabs API key in `ELEVENLABS_API_KEY`, `--engine=eleven` generates them directly. Without either, the tool falls back to Microsoft's free `ar-SA-HamedNeural`, speaking each line's `parts` with their own pitch and rate. Either online service receives the narration text. `python video/tools/sfx.py` remakes the tap.
 
 ## Capture the site again
 

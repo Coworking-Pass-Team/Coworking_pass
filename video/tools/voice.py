@@ -1,10 +1,12 @@
 """Speak a film's narration with an Arabic neural voice and record each line's length.
 
-usage: python video/tools/voice.py ad|tour [--engine=edge|eleven] [--from=DIR] [--voice=NAME] [--sample=DIR]
+usage: python video/tools/voice.py ad|tour [--take=FILE | --from=DIR | --engine=edge|eleven] [--voice=NAME] [--sample=DIR]
 Reads video/script/<film>.json and writes video/voice/<film>/<id>.mp3 plus video/voice/<film>.js, which the film page
 loads to time its scenes.
 
-Three sources for the narration:
+Four sources for the narration:
+- --take=FILE: one recording of every line in script order (the takes in voice/takes/), split at its pauses. Of
+  the pauses long enough to part two lines, it keeps the set that gives every line the most even speaking rate.
 - --engine=eleven: ElevenLabs Eleven v3 speaks each line's "eleven" text (audio tags in brackets) with the script's
   eleven_voice. The account's API key is read from the ELEVENLABS_API_KEY environment variable.
 - --from=DIR: takes recordings made elsewhere (the ElevenLabs site, or a real voice), one file per line named after
@@ -15,6 +17,7 @@ Either online service receives the narration text. --sample=DIR writes only the 
 DIR/<film>-<voice>.mp3, to compare voices. Needs imageio-ffmpeg, plus edge-tts for the default source.
 """
 import asyncio
+import itertools
 import json
 import os
 import re
@@ -87,6 +90,35 @@ def recorded_line(line, folder, out):
     finish(found[0], out)
 
 
+def split_take(take, lines, work):
+    """Cut a recording of all the lines into one file per line, at the pauses that best fit the lines' lengths."""
+    log = subprocess.run([FFMPEG, "-hide_banner", "-i", str(take), "-af", "silencedetect=noise=-40dB:d=0.35", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    total = re.search(r"Duration: (\d+):(\d+):([\d.]+)", log)
+    total = int(total[1]) * 3600 + int(total[2]) * 60 + float(total[3])
+    pauses = [(float(end) - float(length) / 2, float(length))
+              for end, length in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", log) if float(end) < total - 0.05]
+    need = len(lines) - 1
+    if len(pauses) < need:
+        sys.exit(f"{take} has {len(pauses)} pauses but {len(lines)} lines: leave a clear pause between lines")
+    pauses = sorted(sorted(pauses, key=lambda p: -p[1])[:3 * need + 3])
+    letters = [len(re.sub(r"\[[^\]]*\]|[^\u0600-\u06FF]", "", line.get("eleven") or line.get("say") or "")) or 1 for line in lines]
+    best = None
+    for chosen in itertools.combinations(pauses, need):
+        edges = [0] + [p[0] for p in chosen] + [total]
+        rates = [n / max(edges[k + 1] - edges[k], .1) for k, n in enumerate(letters)]
+        mean = sum(rates) / len(rates)
+        score = sum((r - mean) ** 2 for r in rates) / len(rates) - 4 * sum(p[1] for p in chosen)
+        if best is None or score < best[0]:
+            best = (score, edges)
+    pieces = {}
+    for k, line in enumerate(lines):
+        piece = work / f"{line['id']}-take.wav"
+        ffmpeg("-i", str(take), "-ss", f"{best[1][k]:.3f}", "-to", f"{best[1][k + 1]:.3f}", "-c:a", "pcm_s16le", str(piece))
+        pieces[line["id"]] = piece
+    return pieces
+
+
 async def speak_line(line, voice, out, work):
     import edge_tts
     parts = line.get("parts") or [{"say": line["say"]}]
@@ -102,7 +134,9 @@ async def speak_line(line, voice, out, work):
 
 
 async def make_line(line, options, voice, out, work):
-    if options.get("from"):
+    if options.get("pieces"):
+        finish(options["pieces"][line["id"]], out)
+    elif options.get("from"):
         recorded_line(line, options["from"], out)
     elif options.get("engine") == "eleven":
         eleven_line(line, voice, out, work)
@@ -114,10 +148,13 @@ async def main(film, options):
     script = json.loads((VIDEO / "script" / f"{film}.json").read_text(encoding="utf-8"))
     eleven = options.get("engine") == "eleven"
     voice = options.get("voice") or (script["eleven_voice"] if eleven else script["voice"])
-    source = f"recordings in {options['from']}" if options.get("from") else voice
+    source = (f"the take {Path(options['take']).name}" if options.get("take")
+              else f"recordings in {options['from']}" if options.get("from") else voice)
     sample = options.get("sample")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
+        if options.get("take"):
+            options["pieces"] = split_take(Path(options["take"]), script["lines"], work)
         if sample:
             files = []
             for line in script["lines"][:3]:
@@ -125,7 +162,7 @@ async def main(film, options):
                 await make_line(line, options, voice, out, work)
                 files += ["-i", str(out)]
             Path(sample).mkdir(parents=True, exist_ok=True)
-            target = Path(sample) / f"{film}-{'recorded' if options.get('from') else voice}.mp3"
+            target = Path(sample) / f"{film}-{'recorded' if options.get('from') or options.get('take') else voice}.mp3"
             ffmpeg(*files, "-filter_complex", f"concat=n={len(files) // 2}:v=0:a=1", "-c:a", "libmp3lame", "-q:a", "2", str(target))
             print("sample", target)
             return

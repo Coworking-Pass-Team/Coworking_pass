@@ -63,9 +63,8 @@
     const s = scene(p.id);
     if (i === 0) tl.fromTo(browser, {autoAlpha: 0, y: 140, rotationX: 16, scale: .93, transformPerspective: 1800}, {autoAlpha: 1, y: 0, rotationX: 0, scale: 1, duration: 1.1, ease: 'power3.out'}, s.start - .25);
     const prev = pages[i - 1];
-    // Sound: a tap where the viewer would press (subscribe, show ticket), a soft whoosh where a page changes
+    // Sound: a tap where the viewer would press (subscribe, show ticket)
     if (p.overlay) cues.push({file: 'sfx/tap.mp3', at: +(s.start + .05).toFixed(3), gain: .35});
-    else cues.push({file: 'sfx/whoosh.mp3', at: +Math.max(0, s.start - .3).toFixed(3), gain: .2});
     if (p.next) cues.push({file: 'sfx/tap.mp3', at: +(s.speak + (p.thenAt ?? 3.1) - .1).toFixed(3), gain: .35});
     if (p.overlay) {
       // A window opening over the same page: it settles in from slightly larger, and the page under it stays
@@ -91,7 +90,6 @@
 
   // Outro: the platform's QR code
   const outro = scene('outro', .9, 1.6);
-  cues.push({file: 'sfx/whoosh.mp3', at: +(outro.start - .2).toFixed(3), gain: .2});
   tl.to(browser, {autoAlpha: 0, y: 90, scale: .94, duration: .6, ease: 'power2.in'}, outro.start - .1);
   tl.fromTo(card, {autoAlpha: 0, y: 80, scale: .94}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
   const last = Film.caption({kicker: 'مُتَّكَأ', title: 'اشتراك واحد… *مكتبك في أي مكان*', sub: 'امسح الرمز وجرّبها الآن'}, 'narrow');
