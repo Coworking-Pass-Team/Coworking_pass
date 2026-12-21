@@ -53,7 +53,7 @@ require('./browser')({width: 1280, height: 720, query: 'cold'}, async ({call, ev
   const at = await evaluate('document.querySelector("#tour-film video").currentTime');
   await shift('ArrowRight'); await until(() => evaluate(`document.querySelector("#tour-film video").currentTime > ${at} + 4.5`), 'film skipped ahead'); assert.equal(await current(), film);
   await shift('ArrowLeft'); await until(() => evaluate(`Math.abs(document.querySelector("#tour-film video").currentTime - ${at}) < .2`), 'film skipped back'); assert.equal(await current(), film);
-  await until(() => evaluate('Number(getComputedStyle(document.querySelector("#tour-film .seek")).opacity) > .95 && /^0:0\\d \\/ 0:4\\d$/.test(document.querySelector("#tour-film .time").textContent)'), 'progress bar while paused');
+  await until(() => evaluate('Number(getComputedStyle(document.querySelector("#tour-film .seek")).opacity) > .95 && /^0:0\\d \\/ 0:[34]\\d$/.test(document.querySelector("#tour-film .time").textContent)'), 'progress bar while paused');
   await key('PageUp'); assert.equal(await current(), film);
   await until(() => evaluate('Deck.snapshot().clip === "ready" && document.querySelector("#tour-film video").currentTime === 0'), 'film rewound');
   await key('PageDown'); await until(() => evaluate('Deck.snapshot().clip === "playing"'), 'film playing again');

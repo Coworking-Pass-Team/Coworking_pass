@@ -17,7 +17,7 @@
     {id: 'checkout', shot: 'u-checkout', sounds: [['card', 1.6]], label: 'العضوية الشاملة', overlay: true, scroll: [0, 0], caption: {kicker: 'الاشتراك', title: 'اشترك *بضغطة*', sub: 'وادفع من محفظتك الرقمية مباشرة'}},
     {id: 'spaces', shot: 'spaces', label: 'المساحات', scroll: [0, 1450], caption: {kicker: 'بعد الاشتراك', title: 'كل المساحات *صارت لك*', sub: 'الرياض · جدة · الدمام'}},
     {id: 'space', shot: 'space', label: 'ذا هب الرياض', scroll: [0, 380], caption: {kicker: 'صفحة المساحة', title: 'اختر المكان… *واحجز بالباقة*', sub: 'بدون عقود ولا مفاوضات'}},
-    {id: 'ticket', shot: 'u-dashboard', sounds: [['shutter', 3.05], ['unlock', 4.0]], then: 'u-ticket', thenAt: .85, label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'تذكرة الدخول', title: 'امسح الرمز… *وأنت داخل*', sub: 'رمز دخول لكل حجز'}}
+    {id: 'ticket', shot: 'u-dashboard', sounds: [['shutter', 1.95], ['unlock', 2.95]], then: 'u-ticket', thenAt: .85, label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'تذكرة الدخول', title: 'امسح الرمز… *وأنت داخل*', sub: 'رمز دخول لكل حجز'}}
   ];
   /* ---------- Build ---------- */
   const brands = document.querySelectorAll('.brand, .brand-rule');

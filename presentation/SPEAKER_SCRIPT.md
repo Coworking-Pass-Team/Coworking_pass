@@ -13,7 +13,7 @@
 | 1–4 | 4 | الافتتاحية واسم المشروع والمشكلة من جانب العميل والشريك |
 | 5–8 | 6 | الحل ودراسة السوق ونموذج الإيراد |
 | 9–12 | 5 | رحلتا العميل والشريك ثم التصاميم |
-| 13 | 1 | جولة المنصة (مقطع مدته 41 ثانية) |
+| 13 | 1 | جولة المنصة (مقطع مدته 40 ثانية) |
 | 14–15 | 2 | رابط المنصة والفريق |
 
 ---
@@ -285,7 +285,7 @@ These four mobile screens match the four steps under the headline. First, Home p
 
 ### طريقة التشغيل
 
-- **اضغط التالي** (السهم أو زر جهاز التحكم) ليبدأ المقطع بالصوت. مدته 41 ثانية، فاترك الصوت للمقطع ولا تتحدث فوقه.
+- **اضغط التالي** (السهم أو زر جهاز التحكم) ليبدأ المقطع بالصوت. مدته 40 ثانية، فاترك الصوت للمقطع ولا تتحدث فوقه.
 - بعد انتهائه يثبت على آخر لقطة (رمز المنصة)، و**التالي مرة أخرى** ينتقل إلى شريحة رابط المنصة.
 - **K** يوقف المقطع مؤقتاً ويتابعه، و**السابق** يعيده إلى غلافه. الضغط على التالي أثناء التشغيل ينتقل إلى الشريحة التالية مباشرة.
 - نافذة المقدّم (P) تعرض حالة المقطع بجانب العنوان: «التالي يشغّل المقطع»، «المقطع يعمل»، «انتهى المقطع».
@@ -297,7 +297,7 @@ These four mobile screens match the four steps under the headline. First, Home p
 
 ### English
 
-Before we invite you to try the platform yourselves, here is a 41-second tour of the live site that sums up our core idea, the Universal Pass: pick a plan, pay from the wallet, the network's spaces open up, book a seat with the pass and get in by scanning the ticket's code. (Press Next to play it, and Next again once it ends.)
+Before we invite you to try the platform yourselves, here is a 40-second tour of the live site that sums up our core idea, the Universal Pass: pick a plan, pay from the wallet, the network's spaces open up, book a seat with the pass and get in by scanning the ticket's code. (Press Next to play it, and Next again once it ends.)
 
 ---
 
