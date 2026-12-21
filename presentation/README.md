@@ -1,6 +1,6 @@
 # Muttaka · Coworking Pass — defense presentation
 
-Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. The show runs from disk with no internet connection and no server. It has 9 pages and 14 clicks, and every click is a camera move through one continuous WebGL world. Each slide shows its headline, one accent line and a single numbered band of steps; the spoken detail lives in the speaker script.
+Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. The show runs from disk with no internet connection and no server. It has 10 pages and 15 clicks, and every click is a camera move through one continuous WebGL world. Each slide shows its headline, one accent line and a single numbered band of steps; the spoken detail lives in the speaker script.
 
 | Click | Page | What moves |
 | --- | --- | --- |
@@ -16,12 +16,13 @@ Keep this folder together. Double-click `index.html` in Microsoft Edge or Google
 | 9 | تجربة المستخدم | A laptop opens on the partner dashboard: CR verification, listings, QR scan of the phone's ticket and monthly settlement. |
 | 10 | التصاميم | A dive into the screen comes out through the real home page, which separates into its layers beside the brand colours and the mobile view. |
 | 11 | التصاميم | Four real mobile screens in an arc; each steps forward as its step lights in the band. |
-| 12 | رابط المنصة | The screens break into 716 cubes, one per dark module, that build the platform's real QR code, flat and square to the room so it scans from the seats. |
-| 13 | الفريق | The cubes turn gold and pour into the name مُتَّكَأ; its marks drop in and the lamp swings back on. |
+| 12 | جولة في المنصة | The text leaves and the tour film rises in a frame on its cover; the next press plays it with sound (see Rehearse). |
+| 13 | رابط المنصة | The screens break into 716 cubes, one per dark module, that build the platform's real QR code, flat and square to the room so it scans from the seats. |
+| 14 | الفريق | The cubes turn gold and pour into the name مُتَّكَأ; its marks drop in and the lamp swings back on. |
 
 ## Speaker script
 
-[SPEAKER_SCRIPT.md](SPEAKER_SCRIPT.md) holds the full spoken narrative in Arabic and English, one section per click, with suggested timing for a 17-minute defense. It keeps every detail that the slides leave out, for questions. When you change a slide's copy, update its section in the script and its `ar`/`en` notes in `js/content.js`.
+[SPEAKER_SCRIPT.md](SPEAKER_SCRIPT.md) holds the full spoken narrative in Arabic and English, one section per click, with suggested timing for an 18-minute defense. It keeps every detail that the slides leave out, for questions. When you change a slide's copy, update its section in the script and its `ar`/`en` notes in `js/content.js`.
 
 ## Rehearse
 
@@ -42,9 +43,13 @@ Press **D** and tap both clicker buttons; each key name and its action appear in
 | Help | H or ? |
 | Test clicker keys | D |
 | Progress line | L |
+| Tour film: play | Next, on click 12 |
+| Tour film: pause or resume | K |
+| Tour film: skip 5 seconds ahead or back | Shift + Right, Shift + Left, or click its progress bar |
+| Tour film: back to its cover | Back while it plays or after it ends |
 | Close an overlay | Esc |
 
-A click during a transition finishes it quickly and goes on from the new stop. Going back plays the motion in reverse. Jumps from the overview or by page number cut straight to the stop. The address remembers the current click, so a refresh returns to it; Home goes back to the beginning.
+On click 12 a press while the film plays, or after it ends, moves on to the QR slide; the presenter console shows the film's state and time next to the title. A click during a transition finishes it quickly and goes on from the new stop. Going back plays the motion in reverse. Jumps from the overview or by page number cut straight to the stop. The address remembers the current click, so a refresh returns to it; Home goes back to the beginning.
 
 ## Quality and fallbacks
 
@@ -59,7 +64,17 @@ node presentation/tools/make-thumbnails.js
 node presentation/tools/verify.js
 ```
 
-The first renders, into `assets/thumbs` only, a preview of every click with its copy (overview and presenter) and a still of its 3D layer (fallback). The second opens the same local file the audience sees and checks the structure, the copy layout of every click, the keyboard both ways through the whole show, the overview, help, key tester, the saved click, the presenter's mirroring of blackout and the upcoming click, the stills fallback, the lite tier, and that nothing was loaded from the network. Set `BROWSER_EXE` if the browser is installed elsewhere. See [CLAUDE.md](CLAUDE.md) for authoring, [docs/sources.md](docs/sources.md) for claim tracking and [vendor/SOURCES.md](vendor/SOURCES.md) for the bundled libraries.
+The first renders, into `assets/thumbs` only, a preview of every click with its copy (overview and presenter) and a still of its 3D layer (fallback). The second opens the same local file the audience sees and checks the structure, the copy layout of every click, the keyboard both ways through the whole show, the overview, help, key tester, the saved click, the presenter's mirroring of blackout and the upcoming click, the tour film's presses, the stills fallback, the lite tier, and that nothing was loaded from the network. Set `BROWSER_EXE` if the browser is installed elsewhere. See [CLAUDE.md](CLAUDE.md) for authoring, [docs/sources.md](docs/sources.md) for claim tracking and [vendor/SOURCES.md](vendor/SOURCES.md) for the bundled libraries.
+
+## Remake the film
+
+The film is the deck edition of the tour (no logo header, ending on the lockup instead of the QR code, since the deck shows both). Export it from the repository root, then copy it here smaller, with its cover:
+
+```powershell
+node video/tools/render.js tour --edition=deck
+```
+
+`media/tour.mp4` is `video/out/muttaka-tour-deck-voiced.mp4` re-encoded with libx264 at CRF 21 and AAC at 160 kbps; `media/tour-poster.jpg` is its frame at 2.4 seconds. Then refresh the previews and run the checks above.
 
 ## Regenerate the poster
 

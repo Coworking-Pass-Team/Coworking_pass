@@ -22,6 +22,39 @@ window.Deck = (function () {
   // Ends every open range of a set at the given time
   function hide(name, at) { for (const c of casts) if (c.name === name && c.to === Infinity && c.from < at) c.to = at; }
 
+  /* ---------- Film clicks ----------
+     A click can carry a video. It arrives showing the video's cover; the next press plays it with sound, a press while it
+     plays or after it ends goes on to the following click, back rewinds it to the cover and K pauses or resumes it.
+     Shift + → and Shift + ← skip 5 seconds, and its progress bar seeks where it is clicked.
+     Leaving the click rewinds it, and the 3D view is not drawn while the video covers it. */
+  const clipState = v => v.ended ? 'ended' : !v.paused ? 'playing' : v.currentTime > 0 ? 'paused' : 'ready';
+  const minutes = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const clipTime = v => minutes(v.currentTime) + ' / ' + minutes(v.duration || 0);
+  function clip(video) {
+    beats[beats.length - 1].clip = video;
+    const frame = video.parentElement, bar = frame.querySelector('.seek');
+    const mark = () => { frame.dataset.state = clipState(video); post(); };
+    ['play', 'pause', 'ended', 'seeked'].forEach(e => video.addEventListener(e, mark));
+    if (!bar) return;
+    const paint = () => { bar.querySelector('.fill').style.transform = 'scaleX(' + (video.duration ? video.currentTime / video.duration : 0) + ')'; bar.querySelector('.time').textContent = clipTime(video); };
+    ['timeupdate', 'seeked', 'loadedmetadata'].forEach(e => video.addEventListener(e, paint));
+    // A button, so the page's click-for-next leaves it alone
+    bar.addEventListener('click', e => { const r = bar.getBoundingClientRect(); skip(video, clamp((e.clientX - r.left) / r.width) * video.duration - video.currentTime); });
+  }
+  function skip(video, seconds) { if (video.duration) video.currentTime = clamp(video.currentTime + seconds, 0, video.duration - .05); }
+  function rewind(video) { if (!video) return; video.pause(); if (video.currentTime) video.currentTime = 0; }
+  // True when the press was spent on the current click's video
+  function press(name) {
+    const video = beats[current].clip;
+    if (!video || playhead !== target) return false;
+    const state = clipState(video);
+    if (name === 'next' && state === 'ready') { video.play().catch(() => {}); return true; }
+    if (name === 'back' && state !== 'ready') { rewind(video); return true; }
+    if (name === 'pause' && (state === 'playing' || state === 'paused')) { if (video.paused) video.play().catch(() => {}); else video.pause(); return true; }
+    if (name === 'ahead' || name === 'behind') { skip(video, name === 'ahead' ? 5 : -5); return true; }
+    return false;
+  }
+
   /* ---------- Camera flights ----------
      key: {at: 0…1, p: [x, y, z], t: [x, y, z], fov, roll, shift, lift, unit}. Missing fields keep the previous value.
      unit is the scale of the world around the subject, so a close-up on a small object keeps the same light and depth. */
@@ -112,7 +145,8 @@ window.Deck = (function () {
     clock += step;
     pointer.x += (pointer.ax - pointer.x) * Math.min(1, step * 2.4); pointer.y += (pointer.ay - pointer.y) * Math.min(1, step * 2.4);
     advance(step);
-    if (!blank) draw(step);
+    // A film click is drawn once on arrival (that also places its video), then the 3D view rests under it
+    if (!blank && !(beats[current].clip && playhead === target && timeline.time() === playhead)) draw(step);
     if (Stage.watch(dt)) document.documentElement.dataset.tier = Stage.tier;
     post();
   }
@@ -123,13 +157,13 @@ window.Deck = (function () {
     ['back', 'النقرة السابقة', '← ↑ PgUp Backspace · right click'],
     ['fullscreen', 'ملء الشاشة', 'F / F5'], ['black', 'شاشة سوداء', 'B / .'], ['white', 'شاشة بيضاء', 'W / ,'],
     ['presenter', 'نافذة المقدّم', 'P'], ['overview', 'نظرة عامة على النقرات', 'G / O'], ['jump', 'الانتقال إلى صفحة', 'Digits + Enter'],
-    ['first', 'النقرة الأولى', 'Home'], ['last', 'النقرة الأخيرة', 'End'], ['replay', 'إعادة حركة النقرة', 'R'], ['help', 'المساعدة', 'H / ?'],
+    ['pause', 'إيقاف المقطع مؤقتاً أو متابعته', 'K'], ['ahead', 'تقديم المقطع 5 ثوانٍ', 'Shift + →'], ['behind', 'إرجاع المقطع 5 ثوانٍ', 'Shift + ←'], ['first', 'النقرة الأولى', 'Home'], ['last', 'النقرة الأخيرة', 'End'], ['replay', 'إعادة حركة النقرة', 'R'], ['help', 'المساعدة', 'H / ?'],
     ['tester', 'اختبار المفاتيح', 'D'], ['progress', 'شريط التقدم', 'L'], ['close', 'إغلاق النافذة', 'Esc']
   ];
   const labels = Object.fromEntries(controls.map(([name, title]) => [name, title])); labels['page digit'] = 'رقم صفحة';
-  const bindings = {ArrowRight: 'next', ArrowDown: 'next', PageDown: 'next', ' ': 'next', n: 'next', Enter: 'next', ArrowLeft: 'back', ArrowUp: 'back', PageUp: 'back', Backspace: 'back', f: 'fullscreen', F5: 'fullscreen', b: 'black', '.': 'black', w: 'white', ',': 'white', p: 'presenter', g: 'overview', o: 'overview', Home: 'first', End: 'last', h: 'help', '?': 'help', d: 'tester', l: 'progress', r: 'replay', Escape: 'close'};
+  const bindings = {ArrowRight: 'next', ArrowDown: 'next', PageDown: 'next', ' ': 'next', n: 'next', Enter: 'next', ArrowLeft: 'back', ArrowUp: 'back', PageUp: 'back', Backspace: 'back', f: 'fullscreen', F5: 'fullscreen', b: 'black', '.': 'black', w: 'white', ',': 'white', p: 'presenter', g: 'overview', o: 'overview', Home: 'first', End: 'last', h: 'help', '?': 'help', d: 'tester', l: 'progress', r: 'replay', k: 'pause', Escape: 'close'};
   // Physical key codes keep shortcuts active even when an Arabic keyboard layout is selected
-  const codeBindings = {KeyN: 'next', KeyF: 'fullscreen', KeyB: 'black', KeyW: 'white', KeyP: 'presenter', KeyG: 'overview', KeyO: 'overview', KeyH: 'help', KeyD: 'tester', KeyL: 'progress', KeyR: 'replay'};
+  const codeBindings = {KeyN: 'next', KeyF: 'fullscreen', KeyB: 'black', KeyW: 'white', KeyP: 'presenter', KeyG: 'overview', KeyO: 'overview', KeyH: 'help', KeyD: 'tester', KeyL: 'progress', KeyR: 'replay', KeyK: 'pause'};
 
   function fit() { $('stage').style.transform = 'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; }
   function hud() {
@@ -141,7 +175,7 @@ window.Deck = (function () {
   }
   function snapshot() {
     return {type: 'deck-state', current, total: beats.length, title: pages[beats[current].page].title, name: beats[current].name, notes: beats[current].notes, started, blank, progress,
-      next: Math.min(current + 1, beats.length - 1), animating: playhead !== target};
+      next: Math.min(current + 1, beats.length - 1), animating: playhead !== target, clip: beats[current].clip ? clipState(beats[current].clip) : '', clipTime: beats[current].clip ? clipTime(beats[current].clip) : ''};
   }
   function post(force = false) {
     if (!ready || !presenter || presenter.closed) return;
@@ -151,6 +185,7 @@ window.Deck = (function () {
   function go(index, instant = false) {
     if (!ready || !Number.isInteger(index) || index < 0 || index >= beats.length) return;
     const previous = current, jump = Math.abs(index - previous) > 1;
+    if (index !== previous) rewind(beats[previous].clip);
     current = index; target = beats[index].time;
     if (!started && index > 0) started = Date.now();
     history.replaceState(null, '', '#' + index);
@@ -194,7 +229,9 @@ window.Deck = (function () {
     switch (name) {
       case 'next': case 'back':
         if (blank) { blank = ''; break; }
+        if (press(name)) break;
         go(clamp(current + (name === 'next' ? 1 : -1), 0, beats.length - 1)); return;
+      case 'pause': case 'ahead': case 'behind': press(name); break;
       case 'first': go(0); return;
       case 'last': go(beats.length - 1); return;
       case 'replay': replay(); return;
@@ -211,6 +248,10 @@ window.Deck = (function () {
   function key(e) {
     if (!ready || e.ctrlKey || e.altKey || e.metaKey) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, number = /^\d$/.test(k);
+    // Shift + arrows skip through the film on a film click, and keep their usual meaning everywhere else
+    if (e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft') && beats[current].clip && playhead === target && !document.querySelector('dialog[open]')) {
+      e.preventDefault(); action(k === 'ArrowRight' ? 'ahead' : 'behind'); return;
+    }
     const mapped = number ? 'page digit' : digits && k === 'Enter' ? 'jump' : bindings[k] || codeBindings[e.code];
     if (tester || mapped === 'tester') $('tester').textContent = JSON.stringify(e.key) + ' · ' + e.code + ' ← ' + (mapped ? labels[mapped] + ' (' + mapped + ')' : 'غير مرتبط');
     const modal = document.querySelector('dialog[open]');
@@ -238,7 +279,7 @@ window.Deck = (function () {
     addEventListener('message', e => {
       if (!ready || !e.data || !presenter || e.source !== presenter) return;
       if (e.data.type === 'hello') post(true);
-      if (e.data.type === 'control' && ['next', 'back', 'black', 'reset'].includes(e.data.action)) action(e.data.action);
+      if (e.data.type === 'control' && ['next', 'back', 'black', 'reset', 'pause', 'ahead', 'behind'].includes(e.data.action)) action(e.data.action);
     });
     $('world').addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
   }
@@ -257,7 +298,7 @@ window.Deck = (function () {
       if (sets[name].group) Stage.scene.add(sets[name].group);
       bar(.12 + .3 * (n + 1) / builders.length); await paint();
     }
-    compose({timeline, now, page, beat, beats, fly, show, hide, sets, since});
+    compose({timeline, now, page, beat, beats, fly, show, hide, sets, since, clip});
     await within(Promise.all(Array.from(document.images, img => img.decode())), 8000);
     listen(); ready = true; held = true;
     // Visit every stop and the middle of every transition once, so all shaders and textures are on the GPU before the first click

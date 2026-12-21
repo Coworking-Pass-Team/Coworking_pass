@@ -33,8 +33,8 @@ window.FilmVoice = {
   "ticket": {
     "file": "voice/tour/ticket.mp3",
     "lead": 0.208,
-    "speech": 4.085,
-    "length": 4.9
+    "speech": 3.84,
+    "length": 4.66
   },
   "outro": {
     "file": "voice/tour/outro.mp3",

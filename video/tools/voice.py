@@ -13,7 +13,8 @@ Four sources for the narration:
   the line's id (kingdom.mp3, lock.wav, ...), trims their silence and evens their loudness.
 - default (edge): Microsoft's read-aloud voices speak each line in parts, each with its own pitch and rate, joined
   with the script's pauses and warmed with light equalisation, compression and a short room.
-Either online service receives the narration text. --sample=DIR writes only the first three lines, joined into
+A line may list "drop": [[from, to], ...], spans in seconds of its finished file to cut out (a laugh or breath the
+take should not keep), joined with a short crossfade. Either online service receives the narration text. --sample=DIR writes only the first three lines, joined into
 DIR/<film>-<voice>.mp3, to compare voices. Needs imageio-ffmpeg, plus edge-tts for the default source.
 """
 import asyncio
@@ -21,6 +22,7 @@ import itertools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -133,9 +135,26 @@ async def speak_line(line, voice, out, work):
     ffmpeg(*inputs, "-filter_complex", graph, "-map", "[out]", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2", str(out))
 
 
+def drop_spans(path, spans, work):
+    """Cut the given spans (seconds) out of a finished line, crossfading each join over 20 ms."""
+    _, _, total = speech_span(path)
+    edges = [0.0] + [t for span in spans for t in span] + [total]
+    keep = list(zip(edges[::2], edges[1::2]))
+    parts = "".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=N/SR/TB[p{i}];" for i, (a, b) in enumerate(keep))
+    chain, last = parts, "p0"
+    for i in range(1, len(keep)):
+        chain += f"[{last}][p{i}]acrossfade=d=0.02:c1=tri:c2=tri[j{i}];"
+        last = f"j{i}"
+    cut = work / f"{path.stem}-cut.mp3"
+    ffmpeg("-i", str(path), "-filter_complex", chain.rstrip(";"), "-map", f"[{last}]", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2", str(cut))
+    shutil.move(str(cut), str(path))
+
+
 async def make_line(line, options, voice, out, work):
     if options.get("pieces"):
         finish(options["pieces"][line["id"]], out)
+        if line.get("drop"):
+            drop_spans(out, line["drop"], work)
     elif options.get("from"):
         recorded_line(line, options["from"], out)
     elif options.get("engine") == "eleven":
