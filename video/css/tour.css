@@ -1,0 +1,39 @@
+/* Site tour: a browser window and phones showing real captures of the site, beside the caption column */
+.backdrop{position:absolute;inset:0;background:radial-gradient(1400px 900px at 30% 55%,#FFFFFF 0%,#F3F7FA 55%,#E8F0F5 100%)}
+.backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(24,134,125,.05) 70%,rgba(242,176,63,.06) 100%)}
+
+.caption.narrow{right:96px;width:540px;top:575px}
+.caption.narrow h2{font-size:64px;line-height:1.18}
+.caption.narrow p{font-size:30px}
+
+/* Browser window */
+.browser{position:absolute;left:66px;top:178px;width:1236px;height:810px;border-radius:24px;background:#FFFFFF;overflow:hidden;
+  border:1px solid #D7E2EA;box-shadow:0 60px 90px -50px rgba(19,43,71,.45),0 18px 40px -24px rgba(19,43,71,.28);transform-origin:50% 100%}
+.browser .bar{position:absolute;inset:0 0 auto;height:54px;display:flex;align-items:center;gap:10px;padding:0 22px;background:#F2F6F9;border-bottom:1px solid #E1E9EF;direction:ltr}
+.browser .bar i{width:13px;height:13px;border-radius:50%;background:#D6E0E8}
+.browser .bar i:nth-child(1){background:#F28B82}.browser .bar i:nth-child(2){background:#F6C26B}.browser .bar i:nth-child(3){background:#7FCCAE}
+.browser .address{position:absolute;left:50%;top:11px;transform:translateX(-50%);height:32px;min-width:380px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #DCE6ED;
+  display:flex;align-items:center;justify-content:center;gap:10px;font:700 17px/1 var(--sans);color:var(--ink);direction:rtl}
+.browser .address svg{width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:2.4}
+.browser .address .page{position:relative;display:inline-block;min-width:120px;height:20px}
+.browser .address .page span{position:absolute;inset:0;white-space:nowrap;line-height:20px;text-align:right}
+.browser .view{position:absolute;inset:54px 0 0;overflow:hidden;background:#F9FBFD}
+.browser .view .shot{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.browser .view .shot img{display:block;width:100%}
+
+/* Phones */
+.phone{position:absolute;width:318px;height:666px;border-radius:52px;background:#132B47;padding:12px;box-shadow:0 50px 70px -40px rgba(19,43,71,.55),0 16px 30px -18px rgba(19,43,71,.35)}
+.phone::before{content:'';position:absolute;left:50%;top:22px;width:92px;height:24px;border-radius:14px;background:#0B1B2E;transform:translateX(-50%);z-index:2}
+.phone .glass{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#FFFFFF}
+.phone .glass img{display:block;width:100%}
+
+/* Intro and outro */
+.mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.mark img{display:block;height:190px;margin:0 auto}
+.mark h1{margin:44px 0 0;font:800 64px/1.2 var(--sans);color:var(--ink)}
+.mark h1 .accent{color:var(--accent)}
+.qrcard{position:absolute;left:250px;top:250px;width:520px;padding:40px 40px 34px;border-radius:34px;background:#FFFFFF;border:1px solid #DCE6ED;
+  box-shadow:0 60px 90px -50px rgba(19,43,71,.45);text-align:center}
+.qrcard .badge{display:inline-block;margin:0 0 26px;padding:10px 26px;border-radius:999px;background:var(--accent-soft);border:1px solid #9AD3CB;font:700 26px/1.3 var(--sans);color:var(--accent-dark)}
+.qrcard img.code{display:block;width:400px;height:400px;margin:0 auto}
+.qrcard img.lockup{display:block;height:64px;margin:28px auto 0}

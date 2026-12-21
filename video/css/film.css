@@ -1,0 +1,17 @@
+/* Film layer over the deck stage: captions in the right column, a plaster veil for cuts. Uses the deck's brand variables. */
+#sequence,#page,#line,#digits,#tester,#help,#overview{display:none!important}
+body.film #loader{display:none}
+#film{position:absolute;inset:0;z-index:4;pointer-events:none}
+
+.caption{position:absolute;right:104px;top:560px;width:780px;transform:translateY(-50%);direction:rtl;text-align:right}
+.caption .w{display:inline-block;backface-visibility:hidden}
+.caption .kicker{display:flex;align-items:center;gap:16px;margin:0 0 22px;font:700 26px/1.2 var(--sans);color:var(--accent)}
+.caption .kicker i{flex:none;width:52px;height:4px;border-radius:4px;background:var(--accent);transform-origin:right}
+.caption h2{margin:0;font:800 78px/1.16 var(--sans);color:var(--ink);text-wrap:balance}
+.caption h2 .accent{color:var(--accent)}
+.caption p{margin:22px 0 0;font:700 34px/1.42 var(--sans);color:var(--mute);text-wrap:balance}
+.caption p .accent{color:var(--accent-dark)}
+/* The closing caption sits a little lower, beside the gold name */
+.caption.end{top:600px}
+
+.veil{position:absolute;inset:0;background:#F9FBFD;z-index:5}

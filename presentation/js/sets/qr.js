@@ -14,7 +14,7 @@ Deck.set('qr', function () {
     Kit.pill(x, w / 2 - 380, top - 150, 760, 96, 48, '#E4F4F2', '#9AD3CB', 3); Kit.text(x, K.badge, w / 2, top - 100, {size: 44, weight: 700, color: '#0D6D69', align: 'center'});
     const bottom = top + (N + QUIET * 2) * MOD * sc;
     Kit.text(x, K.url, w / 2, bottom + 62, {size: 40, weight: 700, color: '#132B47', align: 'center', latin: true});
-    Kit.text(x, K.sub, w / 2, bottom + 122, {size: 28, weight: 500, color: '#4E677E', align: 'center', latin: true});
+    Kit.text(x, K.sub, w / 2, bottom + 122, {size: 28, weight: 500, color: '#4E677E', align: 'center', latin: !/[\u0600-\u06FF]/.test(K.sub)});
     x.fillStyle = '#F2B03F'; x.fillRect(w / 2 - 70, h - 34, 140, 8);
   });
   const card = new T.Group();

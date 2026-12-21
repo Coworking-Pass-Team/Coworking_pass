@@ -9,7 +9,7 @@ window.Deck = (function () {
   const pages = [], beats = [], flights = [], casts = [], builders = [], sets = Object.create(null), arrivals = [];
   let current = 0, playhead = 0, target = 0, clock = 0, last = 0, ready = false;
   let blank = '', presenter = null, started = 0, digits = '', digitTimer, cursorTimer, flashTimer;
-  let progress = false, tester = false, lastSent = '', held = false;
+  let progress = false, tester = false, lastSent = '', held = false, filming = false;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   /* ---------- Building blocks used by js/score.js ---------- */
@@ -65,7 +65,7 @@ window.Deck = (function () {
     for (let c = 0; c < values.length; c++) values[c] = h00 * a.v[c] + h10 * a.m[c] + h01 * b.v[c] + h11 * b.m[c];
     FIELDS.forEach((name, c) => { pose[name] = values[c]; });
     // Calm breathing orbit plus pointer parallax, silent while the camera travels
-    const rest = linear >= 1 ? 1 : Math.max(0, linear - .8) / .2 * f.sway, calm = rest * rest * (3 - 2 * rest) * (held ? 0 : f.sway);
+    const rest = linear >= 1 ? 1 : Math.max(0, linear - .8) / .2 * f.sway, calm = rest * rest * (3 - 2 * rest) * (held && !filming ? 0 : f.sway);
     const yaw = calm * (Math.sin(clock * .33) * .030 + pointer.x * .055), pitch = calm * (Math.sin(clock * .47 + 1.3) * .011 + pointer.y * .028);
     if (yaw || pitch) {
       const dx = pose.x - pose.tx, dy = pose.y - pose.ty, dz = pose.z - pose.tz, r = Math.hypot(dx, dy, dz);
@@ -276,11 +276,18 @@ window.Deck = (function () {
     get ready() { return ready; }, get playhead() { return playhead; }, get clock() { return clock; },
     // Tooling: freeze the show and draw one exact frame
     still(time, at = 0, beatClock) {
-      held = true; playhead = time; clock = at; pointer.x = pointer.y = 0;
+      held = true; filming = false; playhead = time; clock = at; pointer.x = pointer.y = 0;
       let i = 0; while (i < beats.length - 1 && beats[i + 1].time <= time + 1e-6) i++;
       arrivals.fill(null); arrivals[i] = clock - (beatClock ?? 0);
       Stage.cut(); draw(0); draw(1 / 60);
     },
-    hold(value) { held = value; }
+    hold(value) { held = value; },
+    // Tooling for films (../video): draw playhead `time` at show clock `at`, `dt` after the frame before, breathing as live
+    film(time, at, dt, arrived = {}, cut = false) {
+      held = filming = true; playhead = time; clock = at; pointer.x = pointer.y = 0;
+      arrivals.length = 0; Object.assign(arrivals, arrived);
+      if (cut) Stage.cut();
+      draw(dt);
+    }
   };
 })();

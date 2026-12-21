@@ -27,7 +27,7 @@ Deck.set('pass', function () {
     const chip = x.createLinearGradient(96, 380, 286, 520); chip.addColorStop(0, '#FFDC94'); chip.addColorStop(1, '#E39A22'); Kit.pill(x, 104, 392, 190, 146, 26, chip); x.strokeStyle = 'rgba(140,84,8,.55)'; x.lineWidth = 4;
     x.beginPath(); x.moveTo(104, 440); x.lineTo(172, 440); x.lineTo(172, 490); x.lineTo(104, 490); x.moveTo(294, 440); x.lineTo(226, 440); x.lineTo(226, 490); x.lineTo(294, 490); x.moveTo(199, 392); x.lineTo(199, 440); x.moveTo(199, 490); x.lineTo(199, 538); x.stroke();
     x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 9; x.lineCap = 'round'; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(330, 465, 30 + i * 26, -.72, .72); x.stroke(); }
-    Kit.text(x, 'Universal Pass', 100, 838, {size: 158, weight: 700, color: '#FFFFFF', align: 'left', latin: true});
+    const name = DeckContent.passName || 'Universal Pass'; Kit.text(x, name, 100, 838, {size: 158, weight: 700, color: '#FFFFFF', align: 'left', latin: !/[\u0600-\u06FF]/.test(name)});
     const line = x.createLinearGradient(104, 0, 900, 0); line.addColorStop(0, '#F2B03F'); line.addColorStop(1, 'rgba(242,176,63,0)'); x.fillStyle = line; x.fillRect(104, 946, 900, 10);
   });
   const card = new T.Group(), faceMaterial = new T.MeshPhysicalMaterial({map: art, roughness: .36, metalness: .12, clearcoat: 1, clearcoatRoughness: .07});

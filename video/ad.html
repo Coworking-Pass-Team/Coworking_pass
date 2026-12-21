@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُتَّكَأ · إعلان العضوية الشاملة</title>
+<link rel="stylesheet" href="../presentation/css/show.css"><link rel="stylesheet" href="css/film.css">
+<body class="film">
+<!-- The deck's own stage, so its scenes run unchanged; the film layer adds captions over it -->
+<main id="stage" aria-label="الإعلان">
+<canvas id="world"></canvas>
+<div class="brand" id="brand-muttaka"><img src="../presentation/assets/logos/muttaka-lockup.png" alt="شعار منصة مُتَّكَأ"></div>
+<div class="brand" id="brand-wadi"><img src="../presentation/assets/logos/wadi-makkah-mark.png" alt="شعار شركة وادي مكة للتقنية"></div>
+<div class="brand-rule" aria-hidden="true"></div>
+<div id="sequence"></div>
+<small id="page"></small><div id="line" hidden></div>
+<div id="film"></div>
+</main>
+<dialog id="help"><div id="keys"></div></dialog><dialog id="overview"><div id="cards"></div></dialog>
+<output id="digits" hidden></output><output id="tester" hidden></output>
+<div id="curtain"></div><div id="flash"></div><div id="loader"></div>
+<script src="../presentation/vendor/gsap.min.js"></script>
+<script src="../presentation/vendor/three.min.js"></script>
+<script src="../presentation/js/content.js"></script>
+<script>
+  // The film shows Arabic only: Arabic names for the labels the scenes draw
+  DeckContent.passName = 'العضوية الشاملة';
+  DeckContent.network = ['الشركاء', 'مُتَّكَأ', 'العملاء'];
+  DeckContent.qr.sub = 'تعمل من الجوال والحاسب دون تثبيت';
+</script>
+<script src="../presentation/js/shapes.js"></script>
+<script src="../presentation/js/textures.js"></script>
+<script src="../presentation/js/stage.js"></script>
+<script src="../presentation/js/kit.js"></script>
+<script src="../presentation/js/show.js"></script>
+<script src="../presentation/js/copy.js"></script>
+<script src="../presentation/js/sets/house.js"></script>
+<script src="../presentation/js/sets/kingdom.js"></script>
+<script src="../presentation/js/sets/lock.js"></script>
+<script src="../presentation/js/sets/office.js"></script>
+<script src="../presentation/js/sets/pass.js"></script>
+<script src="../presentation/js/sets/network.js"></script>
+<script src="../presentation/js/sets/market.js"></script>
+<script src="../presentation/js/sets/board.js"></script>
+<script src="../presentation/js/sets/phone.js"></script>
+<script src="../presentation/js/sets/laptop.js"></script>
+<script src="../presentation/js/sets/browser.js"></script>
+<script src="../presentation/js/sets/phones.js"></script>
+<script src="../presentation/js/sets/qr.js"></script>
+<script src="../presentation/js/sets/finale.js"></script>
+<script src="../presentation/js/sets/dust.js"></script>
+<script src="../presentation/js/score.js"></script>
+<script src="voice/ad.js"></script>
+<script src="js/film.js"></script>
+<script src="js/ad.js"></script>
+</body></html>
