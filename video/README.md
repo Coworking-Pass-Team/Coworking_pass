@@ -1,6 +1,6 @@
 # Muttaka films
 
-Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad, with no music; the tour adds a soft tap where the viewer would press. All on-screen text is Arabic.
+Two 1920 × 1080 films at 30 frames per second, each in a silent copy and a voiced copy: Saudi-dialect narration by the ElevenLabs voice Saad and short sound effects with no music: a whoosh on scene changes, a pop as captions appear, a tap on presses, a card sliding out, a lock opening and a camera shutter on the QR code. All on-screen text is Arabic.
 
 | Film | Page | Length | What it shows |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ On elevenlabs.io, paste a film's `eleven` lines in order with `[long pause]` bet
 python video/tools/voice.py ad --take=video/voice/takes/ad.mp3
 ```
 
-A folder of one file per line, named after each id (such as `kingdom.mp3`), works too with `--from=FOLDER`. With an ElevenLabs API key in `ELEVENLABS_API_KEY`, `--engine=eleven` generates them directly. Without either, the tool falls back to Microsoft's free `ar-SA-HamedNeural`, speaking each line's `parts` with their own pitch and rate. Either online service receives the narration text. `python video/tools/sfx.py` remakes the tap.
+A folder of one file per line, named after each id (such as `kingdom.mp3`), works too with `--from=FOLDER`. With an ElevenLabs API key in `ELEVENLABS_API_KEY`, `--engine=eleven` generates them directly. Without either, the tool falls back to Microsoft's free `ar-SA-HamedNeural`, speaking each line's `parts` with their own pitch and rate. Either online service receives the narration text. The effects other than the tap were generated with ElevenLabs Sound Effects; their originals are in `voice/takes/sfx`, and `python video/tools/sfx.py` trims them and evens their level into `sfx/`. `js/film.js` holds when each one hits and how loud it sits under the voice.
 
 ## Capture the site again
 

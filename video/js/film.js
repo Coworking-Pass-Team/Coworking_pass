@@ -7,7 +7,7 @@ window.Film = (function () {
   const params = new URLSearchParams(location.search);
   const timeline = gsap.timeline({paused: true, defaults: {lazy: false}});
   const layer = document.getElementById('film');
-  let duration = 0, cues = [], hook = null, ready = false, last = null;
+  let duration = 0, cues = [], shots = [], hook = null, ready = false, last = null;
 
   /* ---------- Captions: Arabic moves per word, never per letter ---------- */
   // One line of text as word spans; words wrapped in *stars* take the accent colour
@@ -55,6 +55,14 @@ window.Film = (function () {
   // A plaster veil over a cut between scenes that do not follow each other
   const veil = el('div', 'veil', layer);
   gsap.set(veil, {autoAlpha: 0});
+  // Sound effects (tools/sfx.py): when each file hits after it starts, and how loud it sits under the narration
+  const SOUNDS = {tap: [0, .35], whoosh: [.165, .3], pop: [.16, .22], card: [.29, .5], unlock: [.395, .4], shutter: [.075, .35]};
+  // A cue that makes the named sound hit at film time `at`
+  function sound(name, at) {
+    const [hit, gain] = SOUNDS[name];
+    return {file: `sfx/${name}.mp3`, at: +Math.max(0, at - hit).toFixed(3), gain};
+  }
+
   function dip(at, before = .42, after = .55) {
     timeline.fromTo(veil, {autoAlpha: 0}, {autoAlpha: 1, duration: before, ease: 'power1.in', immediateRender: false}, at - before);
     timeline.to(veil, {autoAlpha: 0, duration: after, ease: 'power1.out'}, at);
@@ -73,7 +81,7 @@ window.Film = (function () {
   }
 
   function define(film) {
-    duration = film.duration; cues = film.cues || []; hook = film.seek || null;
+    duration = film.duration; cues = film.cues || []; shots = film.shots || []; hook = film.seek || null;
     if (timeline.duration() < duration) timeline.set({}, {}, duration);
     document.documentElement.style.setProperty('--film-length', duration);
     seek(Number(params.get('t')) || 0);
@@ -85,6 +93,6 @@ window.Film = (function () {
     }
   }
 
-  return {FPS, timeline, layer, words, caption, reveal, conceal, dip, fadeOut, define, seek,
-    get duration() { return duration; }, get cues() { return cues; }, get ready() { return ready; }};
+  return {FPS, timeline, layer, words, caption, reveal, conceal, dip, fadeOut, define, seek, sound,
+    get duration() { return duration; }, get cues() { return cues; }, get shots() { return shots; }, get ready() { return ready; }};
 })();

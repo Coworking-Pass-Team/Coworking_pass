@@ -10,11 +10,11 @@
     {to: 1, line: 'kingdom', speak: 1.6, caption: {kicker: 'مُتَّكَأ', title: 'مكتبك جاهز… *في أي مدينة*', sub: 'الرياض · جدة · مكة المكرمة · الدمام'}},
     {to: 2, line: 'lock', speak: .9, caption: {kicker: 'المشكلة', title: 'كل مساحة *بعقد جديد*', sub: 'عقود طويلة واشتراك منفصل في كل موقع'}},
     {to: 3, line: 'office', speak: .5, show: 3.3, caption: {kicker: 'وعلى الجهة الأخرى', title: 'مكاتب جاهزة *تبقى فارغة*', sub: 'لأنها لا تظهر لمن يبحث عنها'}},
-    {to: 4, line: 'key', speak: 2.3, show: 3.9, caption: {kicker: 'الحل', title: 'مفتاح واحد *لكل المساحات*', sub: 'العضوية الشاملة من مُتَّكَأ'}},
+    {to: 4, line: 'key', speak: 2.3, show: 3.9, sounds: [['unlock', 'shot', 3.25], ['card', 'shot', 4.5]], caption: {kicker: 'الحل', title: 'مفتاح واحد *لكل المساحات*', sub: 'العضوية الشاملة من مُتَّكَأ'}},
     {to: 5, line: 'platform', speak: 1.2, show: 2.7, caption: {kicker: 'منصة واحدة', title: 'للعملاء *والشركاء*', sub: 'الحجوزات والسعة والمدفوعات تتزامن لحظة بلحظة'}},
     // The phone acts out its four steps faster than in the deck, in time with the spoken steps
-    {to: 8, from: 38.2, cut: true, line: 'phone', speak: 'arrive', pace: 2.8, hold: 5.4, caption: {kicker: 'أربع خطوات', title: 'ابحث، قارن، احجز… *وادخل بالرمز*'}},
-    {to: 12, cut: true, line: 'qr', speak: 2.0, caption: {kicker: 'المنصة تعمل الآن', title: 'امسح الرمز *وجرّبها*'}},
+    {to: 8, from: 38.2, cut: true, line: 'phone', sounds: [['shutter', 'line', 3.62]], speak: 'arrive', pace: 2.8, hold: 5.4, caption: {kicker: 'أربع خطوات', title: 'ابحث، قارن، احجز… *وادخل بالرمز*'}},
+    {to: 12, cut: true, line: 'qr', sounds: [['shutter', 'line', 2.9]], speak: 2.0, caption: {kicker: 'المنصة تعمل الآن', title: 'امسح الرمز *وجرّبها*'}},
     {to: 13, line: 'finale', speak: 2.6, tail: 2.1, caption: {kicker: 'مُتَّكَأ', title: 'مكتبك *في أي مكان*'}, cls: 'end'}
   ];
   const GAP = .45, FADE = 1.0;
@@ -40,10 +40,16 @@
       if (s.caption) {
         const box = Film.caption(s.caption, s.cls || '');
         // show: when the caption may appear, for shots whose camera passes through busy pictures first
-        Film.reveal(box, Math.max(s.start + .15, s.show != null ? s.start + s.show : s.speakAt - .25));
+        const shown = Math.max(s.start + .15, s.show != null ? s.start + s.show : s.speakAt - .25);
+        Film.reveal(box, shown);
+        cues.push(Film.sound('pop', shown + .05));
         if (i < shots.length - 1) Film.conceal(box, s.end - (shots[i + 1].cut ? .75 : .5));
       }
       if (s.line) cues.push({file: s.line.file, at: +(s.speakAt - s.line.lead).toFixed(3)});
+      // A whoosh as the camera sets off (on the cut itself for cut shots); sounds: [name, 'shot' or 'line', seconds],
+      // timed from the shot's start or from the start of its narration file, where the words were measured
+      if (i) cues.push(Film.sound('whoosh', s.cut ? s.start : s.start + .35));
+      (s.sounds || []).forEach(([name, from, t]) => cues.push(Film.sound(name, (from === 'line' ? s.speakAt - s.line.lead : s.start) + t)));
     });
     // Fade in from plaster, and out to plaster at the end
     const veil = Film.layer.querySelector('.veil');

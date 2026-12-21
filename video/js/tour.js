@@ -10,10 +10,10 @@
   // Browser pages: capture, address label, scroll range in pixels as shown in the 1236-pixel-wide window, caption
   const pages = [
     {id: 'pricing', shot: 'u-pricing', label: 'العضوية الشاملة', scroll: [0, 0], caption: {kicker: 'العضوية الشاملة', title: 'باقة واحدة *لكل الوجهات*', sub: 'يومية وشهرية وسنوية'}},
-    {id: 'checkout', shot: 'u-checkout', label: 'العضوية الشاملة', overlay: true, scroll: [0, 0], caption: {kicker: 'الاشتراك', title: 'اشترك *بضغطة*', sub: 'وادفع من محفظتك الرقمية مباشرة'}},
+    {id: 'checkout', shot: 'u-checkout', sounds: [['card', 1.6]], label: 'العضوية الشاملة', overlay: true, scroll: [0, 0], caption: {kicker: 'الاشتراك', title: 'اشترك *بضغطة*', sub: 'وادفع من محفظتك الرقمية مباشرة'}},
     {id: 'spaces', shot: 'spaces', label: 'المساحات', scroll: [0, 1450], caption: {kicker: 'بعد الاشتراك', title: 'كل المساحات *صارت لك*', sub: 'الرياض · جدة · الدمام'}},
     {id: 'space', shot: 'space', label: 'ذا هب الرياض', scroll: [0, 380], caption: {kicker: 'صفحة المساحة', title: 'اختر المكان… *واحجز بالباقة*', sub: 'بدون عقود ولا مفاوضات'}},
-    {id: 'ticket', shot: 'u-dashboard', then: 'u-ticket', thenAt: 1.3, label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'تذكرة الدخول', title: 'امسح الرمز… *وأنت داخل*', sub: 'رمز دخول لكل حجز'}}
+    {id: 'ticket', shot: 'u-dashboard', sounds: [['shutter', 3.05], ['unlock', 4.25]], then: 'u-ticket', thenAt: .85, label: 'لوحة العميل', scroll: [0, 0], caption: {kicker: 'تذكرة الدخول', title: 'امسح الرمز… *وأنت داخل*', sub: 'رمز دخول لكل حجز'}}
   ];
   /* ---------- Build ---------- */
   const brands = document.querySelectorAll('.brand, .brand-rule');
@@ -64,8 +64,11 @@
     if (i === 0) tl.fromTo(browser, {autoAlpha: 0, y: 140, rotationX: 16, scale: .93, transformPerspective: 1800}, {autoAlpha: 1, y: 0, rotationX: 0, scale: 1, duration: 1.1, ease: 'power3.out'}, s.start - .25);
     const prev = pages[i - 1];
     // Sound: a tap where the viewer would press (subscribe, show ticket)
-    if (p.overlay) cues.push({file: 'sfx/tap.mp3', at: +(s.start + .05).toFixed(3), gain: .35});
-    if (p.next) cues.push({file: 'sfx/tap.mp3', at: +(s.speak + (p.thenAt ?? 3.1) - .1).toFixed(3), gain: .35});
+    if (p.overlay) cues.push(Film.sound('tap', s.start + .05));
+    else cues.push(Film.sound('whoosh', i ? s.start + .15 : s.start - .05));
+    // sounds: [name, seconds into this page's narration file], where the words were measured
+    (p.sounds || []).forEach(([name, t]) => cues.push(Film.sound(name, s.speak - voice[p.id].lead + t)));
+    if (p.next) cues.push(Film.sound('tap', s.speak + (p.thenAt ?? 3.1) - .1));
     if (p.overlay) {
       // A window opening over the same page: it settles in from slightly larger, and the page under it stays
       tl.fromTo(p.box, {autoAlpha: 0, scale: 1.03}, {autoAlpha: 1, scale: 1, duration: .6, ease: 'power2.out'}, s.start + .2);
@@ -85,11 +88,13 @@
     if (p.next) tl.fromTo(p.next, {autoAlpha: 0, scale: 1.015}, {autoAlpha: 1, scale: 1, duration: .6, ease: 'power2.out'}, s.speak + (p.thenAt ?? 3.1));
     const box = Film.caption(p.caption, 'narrow');
     Film.reveal(box, s.speak - .2);
+    cues.push(Film.sound('pop', s.speak - .15));
     Film.conceal(box, s.end - .5);
   });
 
   // Outro: the platform's QR code
   const outro = scene('outro', .9, 1.6);
+  cues.push(Film.sound('whoosh', outro.start + .1), Film.sound('pop', outro.speak - .05));
   tl.to(browser, {autoAlpha: 0, y: 90, scale: .94, duration: .6, ease: 'power2.in'}, outro.start - .1);
   tl.fromTo(card, {autoAlpha: 0, y: 80, scale: .94}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
   const last = Film.caption({kicker: 'مُتَّكَأ', title: 'اشتراك واحد… *مكتبك في أي مكان*', sub: 'امسح الرمز وجرّبها الآن'}, 'narrow');

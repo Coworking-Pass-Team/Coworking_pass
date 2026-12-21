@@ -82,6 +82,7 @@ function ffmpeg(args, input) {
     const first = Math.round(from * info.fps), last = Math.ceil(to * info.fps);
     const frames = option('frames');
     console.log(`${film}: ${info.duration.toFixed(2)} s, ${info.cues.length} narration cues, quality ${info.tier}`);
+    if (process.env.FILM_SHOTS) console.log(JSON.stringify(await page.evaluate('Film.shots')));
     // --at=1.5,8 --frames=DIR: only these moments, as PNG stills for checking
     if (option('at')) {
       for (const t of option('at').split(',').map(Number)) {
