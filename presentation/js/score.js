@@ -2,7 +2,7 @@
    fly() moves the camera, to() animates a set's state, Copy.enter/leave handle the text column and stop() marks the click. */
 Deck.start(function (S) {
   'use strict';
-  const {timeline: tl, fly, show, hide, page, beat, sets, clip} = S, K = DeckContent, grade = Stage.grade;
+  const {timeline: tl, fly, show, hide, page, beat, sets} = S, K = DeckContent, grade = Stage.grade;
   const {house, kingdom, lock, office, pass, network, market, board, phone, laptop, browser, phones, qr, finale, dust} = sets;
   const to = (target, at, duration, vars, ease = 'none') => tl.to(target, {...vars, duration, ease}, at);
 
@@ -254,41 +254,27 @@ Deck.start(function (S) {
     stop(11, t + 3.95);
   }
 
-  /* ---------- 12 · The tour film rises over a plaster backdrop; the next press plays it (see clip in js/show.js) ---------- */
-  // Pages that reuse the scenes without the film (the ad in ../video) keep the click and its timing, with nothing over it
-  const film = document.getElementById('tour-film'), reel = film?.querySelector('video');
-  {
-    const t = last();
-    Copy.leave(tl, copy[11], t);
-    if (film) {
-      tl.fromTo(film, {autoAlpha: 0}, {autoAlpha: 1, duration: .7, ease: 'sine.inOut'}, t + .2);
-      tl.fromTo(reel, {y: 60, scale: .94}, {y: 0, scale: 1, duration: 1.1, ease: 'power3.out'}, t + .35);
-    }
-    stop(12, t + 1.7);
-    if (reel) clip(reel);
-  }
-
-  /* ---------- 13 · The film fades; the screens break into cubes that build the real QR code ---------- */
+  /* ---------- 12 · The screens break into cubes that build the real QR code ---------- */
   const Q0 = fromP(0, .3, -1.2), view12 = {p: [Q0[0], Q0[1], Q0[2] + 23.2], t: Q0, fov: 30, shift: LEFT, lift: -.03};
   {
     const t = last();
-    if (film) tl.to(film, {autoAlpha: 0, duration: .6, ease: 'sine.inOut'}, t);
+    Copy.leave(tl, copy[11], t);
     qr.group.position.set(...Q0);
     show('qr', t + .2);
     to(phones.state, t + .25, 1.0, {dissolve: 1}, 'power1.in'); hide('phones', t + 1.3);
     to(qr.state, t + .25, 2.75, {build: 1}); to(qr.state, t + .9, 1.5, {card: 1}); to(dust.state, t, 1.5, {amount: .2});
     to(grade, t, .5, {veil: 0}); to(grade, t + 2.2, .8, {veil: 1});
     fly(t, 3.9, [{at: .45, p: [Q0[0] - 4.5, Q0[1] + 1.6, Q0[2] + 17.5], t: [Q0[0], Q0[1], Q0[2]], fov: 32, roll: .04, shift: .1}, {at: 1, ...view12, roll: 0}], 'sine.inOut');
-    Copy.enter(tl, copy[13], t + 2.25);
-    stop(13, t + 4.25);
+    Copy.enter(tl, copy[12], t + 2.25);
+    stop(12, t + 4.25);
   }
 
-  /* ---------- 14 · The cubes turn gold and pour into the name; the lamp swings in ---------- */
+  /* ---------- 13 · The cubes turn gold and pour into the name; the lamp swings in ---------- */
   const F0 = [Q0[0], Q0[1] - 4.6, Q0[2] - 2.2], fromF = (x, y, z) => [F0[0] + x, F0[1] + y, F0[2] + z];
   const view13 = {p: fromF(-2.9, 2.6, 17.8), t: fromF(-.05, 2.1, 0), fov: 30, shift: LEFT, lift: -.03};
   {
     const t = last();
-    Copy.leave(tl, copy[13], t);
+    Copy.leave(tl, copy[12], t);
     finale.group.position.set(...F0);
     show('finale', t + .1);
     to(finale.state, t + .2, 1.1, {base: 1});
@@ -299,8 +285,8 @@ Deck.start(function (S) {
     to(dust.state, t + 1.5, 2, {amount: 1.1});
     to(grade, t, .5, {veil: 0}); to(grade, t + 1.2, 2.0, {glow: 1.1}); to(grade, t + 2.4, .8, {veil: 1});
     fly(t, 4.4, [{at: .4, p: fromF(1.5, 6.8, 19.5), t: fromF(0, 3.0, 0), fov: 32, roll: -.03, shift: .08}, {at: 1, ...view13, roll: 0}], 'sine.inOut');
-    Copy.enter(tl, copy[14], t + 2.6);
-    stop(14, t + 4.8);
+    Copy.enter(tl, copy[13], t + 2.6);
+    stop(13, t + 4.8);
   }
   show('dust', 0);
 });

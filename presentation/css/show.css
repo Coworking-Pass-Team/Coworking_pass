@@ -25,12 +25,6 @@ button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(-
 #world{position:absolute;inset:0;width:100%;height:100%}
 #stage>img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #sequence{position:absolute;inset:0;pointer-events:none;z-index:2}
-/* The tour film (click 12): a framed video over a plaster backdrop, under the brand header */
-#tour-film{position:absolute;inset:0;z-index:1;visibility:hidden;opacity:0;background:linear-gradient(160deg,var(--plaster) 0%,#E9F0F5 100%);pointer-events:none}
-#tour-film video{position:absolute;left:200px;top:160px;width:1520px;height:855px;border-radius:24px;background:var(--plaster);object-fit:cover;box-shadow:0 40px 80px -36px rgba(19,43,71,.45),0 0 0 1px rgba(19,43,71,.08)}
-#tour-film .cue{position:absolute;left:960px;top:820px;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:rgba(19,43,71,.78);box-shadow:0 18px 40px -16px rgba(19,43,71,.6);transition:opacity .35s,transform .35s}
-#tour-film .cue::after{content:"";position:absolute;left:50%;top:50%;margin:-22px 0 0 -12px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent #fff}
-#tour-film:not([data-state=ready]) .cue{opacity:0;transform:scale(.8)}
 
 /* Header: Muttaka top-right from the first click, Wadi Makkah top-left */
 .brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block}

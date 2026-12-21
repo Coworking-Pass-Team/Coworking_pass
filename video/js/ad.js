@@ -14,8 +14,8 @@
     {to: 5, line: 'platform', speak: 1.2, show: 2.7, caption: {kicker: 'منصة واحدة', title: 'للعملاء *والشركاء*', sub: 'الحجوزات والسعة والمدفوعات تتزامن لحظة بلحظة'}},
     // The phone acts out its four steps faster than in the deck, in time with the spoken steps
     {to: 8, from: 38.2, cut: true, line: 'phone', sounds: [['shutter', 'line', 3.62]], speak: 'arrive', pace: 2.8, hold: 5.4, caption: {kicker: 'أربع خطوات', title: 'ابحث، قارن، احجز… *وادخل بالرمز*'}},
-    {to: 13, cut: true, line: 'qr', sounds: [['shutter', 'line', 2.9]], speak: 2.0, caption: {kicker: 'المنصة تعمل الآن', title: 'امسح الرمز *وجرّبها*'}},
-    {to: 14, line: 'finale', speak: 2.6, tail: 2.1, caption: {kicker: 'مُتَّكَأ', title: 'مكتبك *في أي مكان*'}, cls: 'end'}
+    {to: 12, cut: true, line: 'qr', sounds: [['shutter', 'line', 2.9]], speak: 2.0, caption: {kicker: 'المنصة تعمل الآن', title: 'امسح الرمز *وجرّبها*'}},
+    {to: 13, line: 'finale', speak: 2.6, tail: 2.1, caption: {kicker: 'مُتَّكَأ', title: 'مكتبك *في أي مكان*'}, cls: 'end'}
   ];
   const GAP = .45, FADE = 1.0;
 

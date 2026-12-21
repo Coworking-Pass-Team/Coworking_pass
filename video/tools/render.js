@@ -11,6 +11,8 @@ const {pathToFileURL} = require('node:url');
 const VIDEO = path.resolve(__dirname, '..');
 const film = process.argv[2];
 const option = name => process.argv.find(a => a.startsWith('--' + name + '='))?.split('=')[1];
+// --edition=NAME opens <film>.html?NAME and names the files muttaka-<film>-NAME-silent.mp4 and -voiced.mp4
+const edition = option('edition'), name = edition ? `${film}-${edition}` : film;
 if (!['ad', 'tour'].includes(film)) { console.error('usage: node video/tools/render.js ad|tour'); process.exit(1); }
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const OUT = path.join(VIDEO, 'out');
@@ -70,7 +72,7 @@ function ffmpeg(args, input) {
 
 (async () => {
   fs.mkdirSync(OUT, {recursive: true});
-  const page = await open(pathToFileURL(path.join(VIDEO, film + '.html')).href, 1920, 1080);
+  const page = await open(pathToFileURL(path.join(VIDEO, film + '.html')).href + (edition ? '?' + edition : ''), 1920, 1080);
   try {
     for (let n = 0; !(await page.evaluate('!!window.Film?.ready').catch(() => false)); n++) {
       if (n > 1200) throw Error('The film page did not get ready.');
@@ -92,7 +94,7 @@ function ffmpeg(args, input) {
       }
       return;
     }
-    const silent = path.join(OUT, `muttaka-${film}-silent.mp4`);
+    const silent = path.join(OUT, `muttaka-${name}-silent.mp4`);
     const encoder = frames ? null : ffmpeg(['-f', 'image2pipe', '-framerate', String(info.fps), '-c:v', 'mjpeg', '-i', '-',
       '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
       '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
@@ -114,7 +116,7 @@ function ffmpeg(args, input) {
 
     // Voiced copy: the same picture with each narration line and sound effect placed at its cue, no music
     if (!info.cues.length || from > 0) return;
-    const voiced = path.join(OUT, `muttaka-${film}-voiced.mp4`);
+    const voiced = path.join(OUT, `muttaka-${name}-voiced.mp4`);
     const inputs = info.cues.flatMap(c => ['-i', path.join(VIDEO, c.file)]);
     const delays = info.cues.map((c, i) => `[${i + 1}:a]aresample=48000,volume=${c.gain ?? 1},adelay=${Math.round(c.at * 1000)}:all=1[v${i}]`).join(';');
     const mix = info.cues.map((c, i) => `[v${i}]`).join('') + `amix=inputs=${info.cues.length}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad[a]`;

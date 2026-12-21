@@ -3,6 +3,10 @@
 (function () {
   'use strict';
   const voice = window.FilmVoice, tl = Film.timeline, layer = Film.layer;
+  // ?deck: the edition the defense deck plays inside its own frame. The deck already shows the logos and the QR slide
+  // follows, so this edition has no logo header and ends on the lockup instead of the QR code, held rather than faded.
+  const DECK = new URLSearchParams(location.search).has('deck');
+  document.body.classList.toggle('deck', DECK);
   const GAP = .7, LEAD = .55;
   const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; parent.append(e); return e; };
   const image = (src, parent, cls) => { const i = el('img', cls || '', parent); i.src = src; i.alt = ''; return i; };
@@ -55,8 +59,10 @@
   tl.fromTo(mark.querySelector('img'), {autoAlpha: 0, y: 30, scale: .92}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out'}, .15);
   tl.fromTo(title.querySelectorAll('.w'), {autoAlpha: 0, y: 30, filter: 'blur(10px)'}, {autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .6, stagger: .09, ease: 'power3.out'}, .55);
   tl.to(mark, {autoAlpha: 0, y: -60, scale: .9, duration: .6, ease: 'power2.in'}, intro.end - .55);
-  tl.to(brands, {autoAlpha: 1, duration: .6, ease: 'power1.out'}, intro.end - .2);
-  tl.fromTo('.brand-rule', {scaleX: 0}, {scaleX: 1, duration: .9, ease: 'power2.out', immediateRender: false}, intro.end - .2);
+  if (!DECK) {
+    tl.to(brands, {autoAlpha: 1, duration: .6, ease: 'power1.out'}, intro.end - .2);
+    tl.fromTo('.brand-rule', {scaleX: 0}, {scaleX: 1, duration: .9, ease: 'power2.out', immediateRender: false}, intro.end - .2);
+  }
 
   // Browser pages
   pages.forEach((p, i) => {
@@ -96,14 +102,23 @@
   const outro = scene('outro', .9, 1.6);
   cues.push(Film.sound('whoosh', outro.start + .1), Film.sound('pop', outro.speak - .05));
   tl.to(browser, {autoAlpha: 0, y: 90, scale: .94, duration: .6, ease: 'power2.in'}, outro.start - .1);
-  tl.fromTo(card, {autoAlpha: 0, y: 80, scale: .94}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
-  const last = Film.caption({kicker: 'مُتَّكَأ', title: 'اشتراك واحد… *مكتبك في أي مكان*', sub: 'امسح الرمز وجرّبها الآن'}, 'narrow');
-  Film.reveal(last, outro.speak - .1);
+  if (DECK) {
+    // The lockup and the promise, centred, leading into the deck's own QR slide
+    const end = el('div', 'mark', layer), lockup = image('../presentation/assets/logos/muttaka-lockup.png', end);
+    const promise = Film.words('اشتراك واحد… *مكتبك في أي مكان*', el('h1', '', end));
+    gsap.set(end, {autoAlpha: 1});
+    tl.fromTo(lockup, {autoAlpha: 0, y: 30, scale: .92}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
+    tl.fromTo(promise.querySelectorAll('.w'), {autoAlpha: 0, y: 30, filter: 'blur(10px)'}, {autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .6, stagger: .09, ease: 'power3.out'}, outro.speak - .1);
+  } else {
+    tl.fromTo(card, {autoAlpha: 0, y: 80, scale: .94}, {autoAlpha: 1, y: 0, scale: 1, duration: 1.0, ease: 'power3.out'}, outro.start + .4);
+    const last = Film.caption({kicker: 'مُتَّكَأ', title: 'اشتراك واحد… *مكتبك في أي مكان*', sub: 'امسح الرمز وجرّبها الآن'}, 'narrow');
+    Film.reveal(last, outro.speak - .1);
+  }
 
   const duration = t;
   const veil = layer.querySelector('.veil');
   tl.fromTo(veil, {autoAlpha: 1}, {autoAlpha: 0, duration: .8, ease: 'sine.out', immediateRender: false}, 0);
-  Film.fadeOut(duration - .9, .9);
+  if (!DECK) Film.fadeOut(duration - .9, .9);
 
   // Scale the 1920 × 1080 stage to the window, as the deck does
   const fit = () => { document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')'; };

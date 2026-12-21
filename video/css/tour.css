@@ -37,3 +37,7 @@
 .qrcard .badge{display:inline-block;margin:0 0 26px;padding:10px 26px;border-radius:999px;background:var(--accent-soft);border:1px solid #9AD3CB;font:700 26px/1.3 var(--sans);color:var(--accent-dark)}
 .qrcard img.code{display:block;width:400px;height:400px;margin:0 auto}
 .qrcard img.lockup{display:block;height:64px;margin:28px auto 0}
+/* ?deck edition: no logo header, so the window and captions sit 44px higher to centre the picture */
+body.deck .brand,body.deck .brand-rule{display:none}
+body.deck .browser{top:134px}
+body.deck .caption.narrow{top:531px}

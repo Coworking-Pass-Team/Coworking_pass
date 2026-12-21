@@ -1,0 +1,116 @@
+/* Fonts and tokens mirror the Muttaka web app and the original deck */
+@font-face{font-family:Tajawal;font-weight:400;src:url('../assets/fonts/tajawal-arabic-400.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:500;src:url('../assets/fonts/tajawal-arabic-500.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:700;src:url('../assets/fonts/tajawal-arabic-700.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:800;src:url('../assets/fonts/tajawal-arabic-800.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Geist;font-weight:100 900;src:url('../assets/fonts/geist-latin.woff2') format('woff2')}
+@font-face{font-family:Jet;src:url('../assets/fonts/jetbrains-mono.woff2') format('woff2')}
+
+:root{
+  color-scheme:light;
+  --plaster:#F6F8FA;--plaster-dark:#E6EEF3;--surface:#FFFFFF;
+  --ink:#132B47;--ink-soft:#18456E;--mute:#4E677E;
+  --accent:#18867D;--accent-dark:#0D6D69;--accent-soft:#E4F4F2;--eucalyptus:#309C8F;--moss:#4E677E;
+  --navy:#18456E;--gold:#F2B03F;--gold-dark:#C0720E;--gold-soft:#FEF5E4;--edge:#D4E1EB;
+  --sans:Tajawal,Geist,'Segoe UI',Tahoma,sans-serif;--mono:Jet,Consolas,monospace;
+  --shadow-float:0 2px 6px rgba(19,43,71,.06),0 30px 60px -28px rgba(19,43,71,.30);
+}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#E9F0F5;color:var(--ink);font:18px/1.5 var(--sans)}
+button{color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:999px;padding:.55em 1.1em;cursor:pointer;font:500 16px var(--sans)}
+button:hover,button:focus-visible{border-color:var(--accent);outline-color:var(--accent)}
+[hidden]{display:none!important}
+
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center;overflow:hidden;isolation:isolate;background:#F9FBFD}
+#world{position:absolute;inset:0;width:100%;height:100%}
+#stage>img.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#sequence{position:absolute;inset:0;pointer-events:none;z-index:2}
+/* The tour film (click 12): a framed video over a plaster backdrop, under the brand header */
+#tour-film{position:absolute;inset:0;z-index:1;visibility:hidden;opacity:0;background:linear-gradient(160deg,var(--plaster) 0%,#E9F0F5 100%);pointer-events:none}
+#tour-film video{position:absolute;left:200px;top:160px;width:1520px;height:855px;border-radius:24px;background:var(--plaster);object-fit:cover;box-shadow:0 40px 80px -36px rgba(19,43,71,.45),0 0 0 1px rgba(19,43,71,.08)}
+#tour-film .cue{position:absolute;left:960px;top:820px;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:rgba(19,43,71,.78);box-shadow:0 18px 40px -16px rgba(19,43,71,.6);transition:opacity .35s,transform .35s}
+#tour-film .cue::after{content:"";position:absolute;left:50%;top:50%;margin:-22px 0 0 -12px;border-style:solid;border-width:22px 0 22px 36px;border-color:transparent transparent transparent #fff}
+#tour-film:not([data-state=ready]) .cue{opacity:0;transform:scale(.8)}
+/* Progress bar along the film's foot, left to right like any video: shown while paused, after the end, or while the mouse moves; click to seek */
+#tour-film .seek{position:absolute;left:236px;width:1448px;top:968px;height:34px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;direction:ltr;opacity:0;transition:opacity .3s}
+#tour-film .seek::before{content:"";position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:rgba(19,43,71,.16)}
+#tour-film .fill{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+#tour-film .time{position:absolute;right:0;bottom:26px;font:600 17px Geist,var(--sans);color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:3px 12px;box-shadow:0 6px 16px -10px rgba(19,43,71,.5)}
+#tour-film[data-state=paused] .seek,#tour-film[data-state=ended] .seek,body:not(.idle) #tour-film[data-state=playing] .seek{opacity:1}
+
+/* Header: Muttaka top-right from the first click, Wadi Makkah top-left */
+.brand{position:absolute;top:34px;z-index:3;pointer-events:none;display:block}
+.brand img{display:block;height:100%;width:auto}
+#brand-muttaka{right:64px;height:70px;transform-origin:center}
+#brand-wadi{left:60px;height:80px;top:29px}
+.brand-rule{position:absolute;top:134px;left:64px;right:64px;height:1px;z-index:2;pointer-events:none;transform-origin:right;
+  background:linear-gradient(90deg,transparent,rgba(19,43,71,.10) 18%,rgba(19,43,71,.10) 82%,transparent)}
+#page{position:absolute;left:64px;bottom:42px;z-index:3;font:600 18px Geist,var(--sans);letter-spacing:.14em;color:var(--moss)}
+#line{position:absolute;bottom:0;right:0;width:100%;height:4px;background:linear-gradient(270deg,var(--accent),var(--gold));transform-origin:right;z-index:3;transition:transform .5s}
+
+/* Narrative column on the right */
+.sequence{position:absolute;right:92px;width:820px;top:604px;direction:rtl;text-align:right;visibility:hidden}
+.sequence>*{position:relative}
+.chapter{display:flex;align-items:center;gap:14px;color:var(--moss);font:700 20px var(--sans);margin-bottom:18px}
+.chapter i{width:42px;height:3px;border-radius:3px;background:var(--accent);transform-origin:right}
+.chapter b{font:700 17px Geist,var(--sans);letter-spacing:.12em;color:var(--accent)}
+.sequence h1{font:800 64px/1.14 var(--sans);color:var(--ink);margin:0 0 10px;text-wrap:balance;perspective:900px}
+.sequence h1 span{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+.accent{position:relative;width:fit-content;max-width:100%;--w:100}
+.sequence em{display:block;font:700 34px/1.32 var(--sans);font-style:normal;color:var(--accent);text-wrap:balance;clip-path:inset(-12% -2% -12% calc(102% - var(--w)*1.04%))}
+.accent::after{content:'';position:absolute;top:2%;bottom:0;right:calc(var(--w)*1% - 88px);width:92px;pointer-events:none;opacity:var(--edge-light,0);
+  background:linear-gradient(270deg,rgba(242,176,63,0),rgba(242,176,63,.20) 60%,rgba(242,176,63,.55) 95%,#F2B03F 95.5%);border-radius:2px}
+/* The slide's one enumeration: numbered steps in a white band under the headline, with arrows when they run in order */
+.steps{position:relative;overflow:hidden;margin:30px 0 0;padding:12px;background:rgba(255,255,255,.95);border:1px solid var(--edge);border-radius:24px;
+  box-shadow:0 18px 38px -22px rgba(19,43,71,.42);transform-origin:100% 0;backface-visibility:hidden;--sweep:100}
+/* Grid columns grow evenly until each label fits on one line, so only the longest labels wrap */
+.steps ol{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:10px;list-style:none;margin:0;padding:0}
+.steps li{position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:13px 18px 14px;
+  border-radius:16px;background:var(--plaster);border:1px solid transparent;transition:background-color .4s,border-color .4s}
+.steps li b{font:800 17px/1 Geist,var(--sans);letter-spacing:.08em;color:var(--accent)}
+.steps li span{font:700 26px/1.32 var(--sans);color:var(--ink);text-wrap:balance}
+.steps li::after{content:'';position:absolute;right:0;left:0;bottom:0;height:4px;background:var(--gold);transform-origin:right;transform:scaleX(var(--p,0))}
+.steps li.on{background:var(--accent-soft);border-color:#B4DFDA}
+.steps.flow{width:fit-content;max-width:100%}
+.steps.flow ol{display:flex;align-items:center;gap:8px}
+.steps.flow li{flex:none}
+.steps.flow li span{white-space:nowrap}
+.steps svg{flex:none;width:24px;height:16px;fill:none;stroke:var(--eucalyptus);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* One light sweep across the band as it lands */
+.steps::after{content:'';position:absolute;top:-20%;bottom:-20%;width:22%;right:calc(var(--sweep)*1.3% - 30%);pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-14deg)}
+
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0;padding:0;list-style:none;perspective:1200px}
+.chips li{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;font:700 30px/1.25 var(--sans);color:var(--ink);background:rgba(255,255,255,.96);border:1px solid var(--edge);border-radius:999px;padding:14px 28px 12px;box-shadow:0 14px 30px -18px rgba(19,43,71,.32)}
+.chips li::before{content:'';flex:none;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.chips li:nth-child(2)::before{background:var(--gold)}
+.chips li:nth-child(3)::before{background:var(--navy)}
+.submeta{margin:28px 0 0;font:700 22px/1.5 var(--sans);color:var(--accent-dark);display:inline-flex;align-items:center;gap:10px;background:var(--accent-soft);border:1px solid #C2E5E0;border-radius:999px;padding:8px 20px}
+
+.eyebrow,small,output{font:500 16px var(--sans)}
+.eyebrow{color:var(--accent);display:flex;align-items:center;gap:14px}
+h2{font:700 34px var(--sans);margin:6px 0 18px}
+dialog{direction:rtl;color:var(--ink);background:var(--surface);border:1px solid var(--edge);border-radius:24px;width:min(760px,96vw);max-height:93vh;padding:clamp(16px,4vw,40px);box-shadow:var(--shadow-float)}
+dialog::backdrop{background:rgba(19,43,71,.45);backdrop-filter:blur(4px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#keys button{text-align:right;display:grid;gap:4px;font-size:16px;border-radius:14px}
+kbd,.meta{font:12px var(--mono);color:var(--accent);direction:ltr;text-align:right}
+#overview{width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;background:var(--plaster)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px;align-items:start}
+#cards section{max-width:570px;min-width:0}
+#cards h3{font:700 19px var(--sans);margin:8px 0}
+#cards button{width:100%;text-align:right;margin:5px 0;border-radius:14px;padding:.55em}
+#cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px;border-radius:9px}
+#cards [aria-current=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+
+#curtain,#flash,#loader{position:fixed;inset:0;pointer-events:none}
+#curtain,#flash{background:black;opacity:0;transition:opacity .14s}
+#flash{background:#F9FBFD}
+#loader{display:grid;place-content:center;justify-items:center;gap:26px;background:#F9FBFD;color:var(--accent);direction:rtl;font:500 18px var(--sans);transition:opacity .7s,visibility .7s;--load:0}
+#loader img{height:118px}
+#loader::after{content:'';width:260px;height:4px;border-radius:4px;background:linear-gradient(270deg,var(--accent),var(--gold)) right/calc(var(--load)*100%) 100% no-repeat,var(--plaster-dark);transition:background-size .3s}
+#loader.done{opacity:0;visibility:hidden}
+output{position:fixed;left:16px;bottom:16px;direction:rtl;background:var(--surface);border:1px solid var(--edge);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow-float)}
+#digits{bottom:66px}
+.idle,.idle *{cursor:none!important}
