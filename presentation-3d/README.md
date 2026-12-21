@@ -1,0 +1,60 @@
+# Muttaka · Coworking Pass — 3D edition
+
+This is the cinematic companion to [`../presentation`](../presentation). It has the same 9 pages, the same 14 clicks, the same slide copy and speaker notes and the same brand, but every click is a camera move through one continuous WebGL world. Keep this folder together. Double-click `index.html` in Microsoft Edge or Google Chrome. It runs from disk with no internet connection and no server.
+
+| Click | Page | What moves |
+| --- | --- | --- |
+| 0 | البداية | The 3D Muttaka emblem stands on a white plinth under its own lamp. |
+| 1 | اسم المشروع | The camera flies through the emblem's door onto a map of the Kingdom built from 2,105 hexagonal tiles; pins and arcs link Riyadh, Jeddah, Makkah and Dammam. |
+| 2 | المشكلة | One office building chained to a padlock, a contract scroll unrolling beside it. |
+| 3 | المشكلة | Through the keyhole into a real coworking photo with depth; the clock runs and the lights go out on empty desks. |
+| 4 | الحل | Back out through the keyhole: a golden key cut in the emblem's shape and the Universal Pass card. |
+| 5 | الحل | The card lays down as a platform: partners, Muttaka and people, with chairs and coins travelling both ways. |
+| 6 | دراسة السوق | Dusk over the map; Kingdom Centre, Al Faisaliah, the Jeddah tower, the Makkah clock tower and Ithra rise from the tiles while demand columns grow. |
+| 7 | دراسة السوق | The tiles fly up into a wall that holds the operating-model comparison and the three revenue streams. |
+| 8 | تجربة المستخدم | The table turns into a phone running the real app: search, compare, book and QR entry, step by step with the cards. |
+| 9 | تجربة المستخدم | A laptop opens on the partner dashboard: CR verification, listings, QR scan of the phone's ticket and monthly settlement. |
+| 10 | التصاميم | A dive into the screen comes out through the real home page, which separates into its layers beside the brand colours and the mobile view. |
+| 11 | التصاميم | Four real mobile screens in an arc; each steps forward with its card. |
+| 12 | رابط المنصة | The screens break into 716 cubes, one per dark module, that build the platform's real QR code, flat and square to the room so it scans from the seats. |
+| 13 | الفريق | The cubes turn gold and pour into the name مُتَّكَأ; its marks drop in and the lamp swings back on. |
+
+The speaker script of the original, [`../presentation/SPEAKER_SCRIPT.md`](../presentation/SPEAKER_SCRIPT.md), stays valid click by click. Only the opening note changes, to say that the camera flies through the emblem.
+
+## Rehearse
+
+Press **D** and tap both clicker buttons; each key name and its action appear in the lower right. Press **F** for full screen. Press **P** for the presenter console and allow the pop-up if asked. With Windows displays set to **Extend**, keep the console on your monitor and the show on the projector. The console mirrors the current click, the next click, blackout and white screen from still previews, so it costs the GPU nothing. The timer starts when you leave the opening.
+
+| Action | Key or button |
+| --- | --- |
+| Next | Right, Down, Page Down, Space, N, Enter, left click |
+| Back | Left, Up, Page Up, Backspace, right click |
+| Full screen | F or F5 |
+| Black screen | B or period |
+| White screen | W or comma |
+| Presenter | P |
+| Overview | G or O |
+| Go to a page | Type its number, then Enter |
+| First or last click | Home or End |
+| Replay the current click's motion | R |
+| Help | H or ? |
+| Test clicker keys | D |
+| Progress line | L |
+| Close an overlay | Esc |
+
+A click during a transition finishes it quickly and goes on from the new stop. Going back plays the motion in reverse. Jumps from the overview or by page number cut straight to the stop. The address remembers the current click, so a refresh returns to it; Home goes back to the beginning.
+
+## Quality and fallbacks
+
+The show starts at full quality (1080p, soft shadows, ambient occlusion, bloom) and steps down by itself if frames run long. Append `?medium` or `?lite` to the file address to start lower. On a machine without WebGL 2, or one that only has a software renderer, the show runs the same timeline, copy and controls over pre-rendered stills of each click that cross-fade with the playhead; append `?stills` to rehearse that mode, or `?gl` to force 3D on a software renderer. On the development laptop (Intel Arc integrated graphics) the full tier holds about 60 frames per second through every click and transition.
+
+## Refresh the previews and check the controls
+
+After editing the show, run these from the repository root on Windows with Node.js and Edge or Chrome installed:
+
+```powershell
+node presentation-3d/tools/make-thumbnails.js
+node presentation-3d/tools/verify.js
+```
+
+The first renders, into `assets/thumbs` only, a preview of every click with its copy (overview and presenter) and a still of its 3D layer (fallback). The second opens the same local file the audience sees and checks the structure, the copy layout of every click, the keyboard both ways through the whole show, the overview, help, key tester, the saved click, the presenter's mirroring of blackout and the upcoming click, the stills fallback, the lite tier, and that nothing was loaded from the network. Set `BROWSER_EXE` if the browser is installed elsewhere. See [CLAUDE.md](CLAUDE.md) for authoring and [vendor/SOURCES.md](vendor/SOURCES.md) for the bundled libraries.
